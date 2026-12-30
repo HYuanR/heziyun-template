@@ -1,0 +1,53 @@
+// Match Hezi's original reset skin; only overflowing containers render a bar.
+html.hezi-scrollbars,
+html.hezi-migrated,
+html.hezi-clientarea,
+body.hezi-migrated,
+body.hezi-clientarea,
+.clientarea-app,
+.commerce-page,
+.commerce-payment-dialog,
+.Heziyun-goodsList,
+.hz-catalog,
+.hz-catalog-popup {
+    --hz-scrollbar-track: transparent;
+    --hz-scrollbar-thumb: rgba(144,147,153,.3);
+    --hz-scrollbar-thumb-hover: rgba(144,147,153,.5);
+    --hz-scrollbar-thumb-active: rgba(144,147,153,.6);
+
+    &, * { scrollbar-width: thin !important; scrollbar-color: var(--hz-scrollbar-thumb) var(--hz-scrollbar-track) !important; }
+    &::-webkit-scrollbar, *::-webkit-scrollbar { width:6px !important; height:6px !important; }
+    &::-webkit-scrollbar-track, *::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner, *::-webkit-scrollbar-corner { background:var(--hz-scrollbar-track) !important; border:0 !important; border-radius:0 !important; }
+    &::-webkit-scrollbar-thumb, *::-webkit-scrollbar-thumb { background:var(--hz-scrollbar-thumb) !important; border:0 !important; border-radius:0 !important; }
+    &::-webkit-scrollbar-thumb:hover, *::-webkit-scrollbar-thumb:hover { background:var(--hz-scrollbar-thumb-hover) !important; cursor:pointer; }
+    &::-webkit-scrollbar-thumb:active, *::-webkit-scrollbar-thumb:active { background:var(--hz-scrollbar-thumb-active) !important; }
+
+    // Keep Arco's 15px hit tracks and drag calculations; unify the visible bar.
+    .arco-scrollbar-track { background:transparent !important; }
+    .arco-scrollbar-thumb, .el-scrollbar__bar { opacity:1 !important; }
+    .arco-scrollbar-thumb-bar, .el-scrollbar__thumb { background:var(--hz-scrollbar-thumb) !important; border-radius:0 !important; }
+    .arco-scrollbar-thumb:hover .arco-scrollbar-thumb-bar,
+    .el-scrollbar__thumb:hover { background:var(--hz-scrollbar-thumb-hover) !important; }
+    .arco-scrollbar-thumb.arco-scrollbar-thumb-dragging .arco-scrollbar-thumb-bar,
+    .el-scrollbar__thumb:active { background:var(--hz-scrollbar-thumb-active) !important; }
+    .arco-scrollbar-thumb-direction-vertical .arco-scrollbar-thumb-bar { width:6px !important; margin:0 4.5px !important; }
+    .arco-scrollbar-thumb-direction-horizontal .arco-scrollbar-thumb-bar { height:6px !important; margin:4.5px 0 !important; }
+    .el-scrollbar__bar.is-vertical { width:6px !important; }
+    .el-scrollbar__bar.is-horizontal { height:6px !important; }
+
+    @supports selector(::-webkit-scrollbar) {
+        // Standard thin/color would override Chromium's original 6px skin.
+        &, * { scrollbar-width:auto !important; scrollbar-color:auto !important; }
+    }
+    // Preserve the libraries' hidden native bars behind their custom controls.
+    .arco-scrollbar-container, .el-scrollbar__wrap--hidden-default,
+    .hz-catalog__rich-content { scrollbar-width:none !important; }
+    .el-scrollbar__wrap--hidden-default::-webkit-scrollbar { display:none !important; }
+
+    @media (forced-colors:active) {
+        &, * { scrollbar-width:auto !important; scrollbar-color:auto !important; }
+        &::-webkit-scrollbar-thumb, *::-webkit-scrollbar-thumb,
+        .arco-scrollbar-thumb-bar, .el-scrollbar__thumb { background:ButtonText !important; }
+    }
+}

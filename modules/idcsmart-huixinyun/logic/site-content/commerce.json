@@ -1,0 +1,51 @@
+[
+  {
+    "key": "domainIntro",
+    "label": "域名介绍",
+    "group": "官网内容",
+    "fields": [
+      {"key":"title","label":"标题","type":"text"},
+      {"key":"description","label":"说明","type":"textarea"},
+      {"key":"placeholder","label":"搜索提示","type":"text"},
+      {"key":"defaultSuffix","label":"默认后缀","type":"suffix"},
+      {"key":"recommendTitle","label":"推荐区标题","type":"text"},
+      {"key":"recommendDescription","label":"推荐区说明","type":"textarea"},
+      {"key":"empty","label":"无后缀时的提示","type":"text"},
+      {"key":"helpUrl","label":"帮助文档","type":"article"},
+      {
+        "key": "items",
+        "label": "推荐后缀",
+        "type": "list",
+        "hint": "从当前可售后缀中选择。停用推荐不影响下拉查询。",
+        "fields": [
+          {"key":"suffix","label":"域名后缀","type":"suffix"},
+          {"key":"reason","label":"适合的用途","type":"textarea"},
+          {"key":"tag","label":"标签文字","type":"text"}
+        ]
+      }
+    ]
+  },
+  {
+    "key": "domainCatalog",
+    "label": "域名选购",
+    "group": "官网内容",
+    "fields": [
+      {"key":"sample","label":"批量导入样例","type":"textarea","hint":"每行一个完整域名。"},
+      {"key":"register","label":"注册说明","type":"textarea"},
+      {"key":"renew","label":"续费说明","type":"textarea"},
+      {"key":"identity","label":"实名认证帮助","type":"article"},
+      {"key":"template","label":"信息模板帮助","type":"article"},
+      {
+        "key": "items",
+        "label": "常用后缀及说明",
+        "type": "list",
+        "fields": [
+          {"key":"suffix","label":"域名后缀","type":"suffix"},
+          {"key":"group","label":"常用组合名称","type":"text","hint":"同名后缀归为一组，可在批量查询中组合。"},
+          {"key":"description","label":"说明","type":"textarea"},
+          {"key":"helpUrl","label":"帮助文档","type":"article"}
+        ]
+      }
+    ]
+  }
+]

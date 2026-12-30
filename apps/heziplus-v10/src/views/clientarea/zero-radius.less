@@ -1,0 +1,41 @@
+// Import last. Include the member page and its Arco portals.
+@import '../migrated-interactions.less';
+
+.clientarea-app,
+@{clientarea-portals} {
+    --client-radius: 0 !important;
+
+    a:where(:not(.arco-btn-primary)):focus-visible {
+        background-color: var(--color-fill-2, #f0f1f5);
+    }
+
+    &, * {
+        --border-radius-none: var(--client-radius) !important;
+        --border-radius-small: var(--client-radius) !important;
+        --border-radius-medium: var(--client-radius) !important;
+        --border-radius-large: var(--client-radius) !important;
+        --border-radius-circle: var(--client-radius) !important;
+        border-radius: var(--client-radius) !important;
+    }
+
+    &::before, &::after, *::before, *::after {
+        border-radius: var(--client-radius) !important;
+    }
+
+    input[type='color']::-webkit-color-swatch,
+    input[type='color']::-webkit-color-swatch-wrapper {
+        border-radius: var(--client-radius) !important;
+    }
+
+    input[type='color']::-moz-color-swatch {
+        border-radius: var(--client-radius) !important;
+    }
+
+    input::file-selector-button {
+        border-radius: var(--client-radius) !important;
+    }
+
+    input::-webkit-file-upload-button {
+        border-radius: var(--client-radius) !important;
+    }
+}

@@ -1,0 +1,10 @@
+.home-banner-frame {
+    --home-banner-height: 35rem;
+}
+
+@media (max-width: 768px) {
+    .home-banner-frame {
+        --home-banner-height: 75vw;
+        --home-banner-mobile-offset: 15vw;
+    }
+}

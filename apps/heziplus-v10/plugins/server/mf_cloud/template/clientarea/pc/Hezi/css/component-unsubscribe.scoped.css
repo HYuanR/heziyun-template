@@ -1,0 +1,40 @@
+/* Plugin-owned stylesheet snapshot. Scoped to module content and its marked detached overlays; Rem dimensions converted at 100px per unit. */
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe { display: inline-flex; align-items: center; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .refund-msg { margin-top: 0px !important; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .refund-msg .refund-fail { padding-right: 16px; margin-top: 0px !important; width: auto !important; min-width: auto !important; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .refund-dialog i { font-size: 14px !important; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .refund-status { color: var(--color-danger); margin-right: 8px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .unsubscribe-btn .refund-btn { box-sizing: border-box; padding: 3px 15px; display: inline-block; border: 1px solid var(--color-primary); border-radius: 3px; font-size: 14px; margin-left: 10px; color: var(--color-primary); cursor: pointer; margin-right: 10px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .unsubscribe-btn .refund-stop-btn { height: 30px; line-height: 30px; display: inline-block; padding: 0px 10px; border-radius: 3px; font-size: 12px; color: var(--color-primary); border: 1px solid var(--color-primary); margin-right: 10px; cursor: pointer; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .host-content { background: rgb(243, 243, 245); border: 1px solid rgb(230, 231, 235); border-radius: 3px; margin-bottom: 30px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .host-content .host-item { display: flex; flex-direction: row; margin-top: 10px; margin-left: 30px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .host-content .host-item:first-child { margin-top: 20px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .host-content .host-item:last-child { margin-bottom: 20px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .host-content .host-item .left { min-width: 60px; color: rgb(134, 146, 176); }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .host-content .host-item .right { display: flex; flex-direction: column; margin-left: 34px; color: rgb(78, 82, 89); }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .dialog-main .label { font-size: 16px; color: rgb(30, 39, 54); margin-bottom: 10px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .dialog-main .host-content { background: rgba(102, 107, 128, 0.08); display: flex; flex-direction: column; font-size: 14px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .dialog-main .host-content .right.fee-amount { color: var(--color-danger); }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .dialog-main .host-content .right.net-amount { color: var(--color-primary); font-weight: 600; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .common-unsubscribe .dialog-main .el-select { width: 100%; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-title { font-size: 24px; color: rgb(30, 39, 54); }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-main { margin-top: 40px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-main .label { font-size: 16px; color: rgb(30, 39, 54); margin-bottom: 10px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-main .label:not(:first-child) { margin-top: 20px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-main .el-select { width: 100%; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-main .el-select .el-input { width: 100%; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .el-dialog__body { padding-left: 80px; padding-right: 80px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .host-content { border: 1px solid rgb(230, 231, 235); border-radius: 3px; margin-bottom: 30px; background: rgba(102, 107, 128, 0.08); display: flex; flex-direction: column; font-size: 14px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .host-content .host-item { display: flex; flex-direction: row; margin-top: 10px; margin-left: 30px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .host-content .host-item:first-child { margin-top: 20px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .host-content .host-item:last-child { margin-bottom: 20px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .host-content .host-item .left { color: rgb(134, 146, 176); }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .host-content .host-item .right { display: flex; flex-direction: column; margin-left: 34px; color: rgb(78, 82, 89); }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog i { font-size: 14px !important; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .host-content .right.fee-amount { color: var(--color-danger); }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .host-content .right.net-amount { color: var(--color-primary); font-weight: 600; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .demand-stop-tip { margin-top: 20px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-footer { margin-top: 40px; align-items: center; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-footer .refund-tip { color: var(--color-danger); margin-right: 10px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-footer .btn-ok { margin-right: 10px; }
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) .unsubscribe-dialog .dialog-footer .btn-no { cursor: pointer; color: rgb(96, 98, 102); height: 46px; display: flex; align-items: center; justify-content: center; }

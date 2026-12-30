@@ -1,0 +1,157 @@
+/* Plugin-owned stylesheet snapshot. Scoped to module content and its marked detached overlays; Rem dimensions converted at 100px per unit. */
+:where(#product_detail_cloud).template .el-main { padding-right: 210px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 { display: flex; align-items: end; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .host-status { width: 59px; height: 26px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 13px; margin-left: 10px; margin-bottom: 5px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .Active { color: var(--color-success); background: rgba(61, 213, 152, 0.12); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .Unpaid { color: var(--color-danger); background: rgb(255, 226, 229); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .Pending { color: var(--color-primary); background: rgb(225, 240, 255); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .Suspended { color: var(--color-warning); background: rgb(255, 244, 222); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .Deleted { color: var(--color-info); background: rgb(242, 242, 247); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .Failed { color: var(--color-warning); background: rgb(255, 244, 222); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .back-img { width: 24px; height: 24px; margin-right: 25px; align-self: center; cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .top-product-name { font-size: 28px; color: rgb(23, 23, 37); opacity: 1; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .top-area .country-img { width: 22px; height: 14px; margin-left: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .top-area .country,
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .top-area .city,
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row1 .top-area .area { font-size: 15px; color: rgb(30, 39, 54); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 { display: flex; justify-content: space-between; padding-left: 50px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-left { display: flex; align-items: center; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-left .ip { margin-right: 20px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-left .all-ip { padding: 0px 20px; height: 24px; line-height: 24px; background: var(--color-primary); font-size: 12px; color: rgb(255, 255, 255); cursor: pointer; border-radius: 3px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-left .name,
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-left .ip { font-size: 16px; color: rgb(134, 146, 176); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-left .name { padding-right: 21px; border-right: 1px solid rgb(230, 231, 235); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-action-group { display: flex; align-items: center; flex-shrink: 0; margin-left: 20px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-action-group .top-renew-btn,
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-action-group .top-renew-btn-disable { box-sizing: border-box; padding: 8px 16px; border-radius: 3px; font-size: 14px; white-space: nowrap; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-action-group .top-renew-btn { color: rgb(255, 255, 255); background: var(--color-primary); border: 1px solid var(--color-primary); cursor: pointer; margin-right: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-action-group .top-renew-btn-disable { color: rgb(117, 117, 117); background: rgba(102, 107, 128, 0.1); border: 1px solid transparent; cursor: not-allowed; margin-right: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right { display: flex; align-items: center; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .info-box { font-size: 14px; color: rgb(134, 146, 176); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .info-box .green-div { font-size: 0px; display: inline-block; width: 107px; height: 12px; background: rgb(236, 238, 245); margin-right: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .info-box .percentage-div { display: inline-block; height: 100%; width: 0px; background: var(--color-success); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .info-box .memory-box { margin-top: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .el-popover__reference-wrapper { display: flex; align-items: center; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .refund { display: flex; align-items: center; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .refund-status { height: 14px; line-height: 14px; padding: 4px 14px; display: inline-block; border: 1px solid var(--color-danger); border-radius: 3px; font-size: 12px; color: var(--color-danger); margin-left: 10px; margin-right: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .refund-stop-btn { font-size: 12px; color: var(--color-primary); cursor: pointer; margin-right: 30px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .refund-btn { box-sizing: border-box; padding: 8px 16px; display: inline-block; border: 1px solid var(--color-primary); border-radius: 3px; font-size: 14px; color: var(--color-primary); cursor: pointer; margin-left: 8px; margin-right: 30px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right img { cursor: pointer; width: 28px; height: 28px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right i { font-size: 28px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .console-img { margin-right: 30px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .on-off { margin-right: 30px; display: flex; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 .row2-right .fault { margin-left: 30px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row3 { padding-left: 50px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row3 .no-notes { color: var(--color-primary); cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row3 .yes-notes { cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row3 .yes-notes .notes-icon { color: var(--color-primary); }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row3 .yes-notes .notes-text { color: rgb(30, 39, 54); }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg { display: flex; justify-content: space-between; margin-top: 5px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l { min-width: 650px; flex: 1 1 0%; border: 1px solid rgb(230, 231, 235); opacity: 1; border-radius: 3px; display: flex; flex-direction: column; padding-left: 24px; padding-right: 24px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .l-t { margin-top: 24px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .l-t .l-t-l .l-t-l-text { color: rgb(30, 39, 54); font-size: 18px; margin-right: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .l-b { margin-top: 40px; display: grid; grid-template-columns: 33% 33% 33%; gap: 20px 10px; padding-bottom: 24px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .l-b .info-item { display: flex; align-items: center; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .l-b .info-item .eyes { vertical-align: text-top; cursor: pointer; margin-left: 3px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .l-b .info-item .red { color: var(--color-danger) !important; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .l-b .info-item .label { width: 80px; font-size: 14px; text-align: left; color: rgb(30, 39, 54); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex: 0 0 auto; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .l-b .info-item .value { font-size: 14px; color: rgb(30, 39, 54); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r { flex: 1 1 0%; border: 1px solid rgb(230, 231, 235); border-radius: 3px; display: flex; flex-direction: column; padding-left: 24px; padding-right: 24px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t { display: flex; flex-direction: row; justify-content: space-between; margin-top: 24px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-l { display: flex; flex-direction: row; align-items: center; width: 50%; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-l .r-t-l-text { color: rgb(30, 39, 54); font-size: 18px; margin-right: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-l .help { margin-left: 8px; width: 12px; height: 12px; border: 1px solid var(--color-primary); display: flex; align-items: center; justify-content: center; color: var(--color-primary); border-radius: 50%; font-size: 12px; cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r { display: flex; flex-direction: row; align-items: center; width: 50%; padding-left: 33px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .help { margin-left: 8px; width: 12px; height: 12px; border: 1px solid var(--color-primary); display: flex; align-items: center; justify-content: center; color: var(--color-primary); border-radius: 50%; font-size: 12px; cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .r-t-r-text { font-size: 14px; color: rgb(30, 39, 54); }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .renew-btn { font-size: 14px; color: var(--color-primary); cursor: pointer; margin-left: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .renew-btn-disable { height: 24px; background: rgba(102, 107, 128, 0.1); border-radius: 3px; font-size: 12px; color: rgb(117, 117, 117); display: flex; align-items: center; justify-content: center; margin-left: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .refund-status { height: 24px; border: 1px solid var(--color-danger); border-radius: 3px; font-size: 12px; color: var(--color-danger); display: flex; align-items: center; justify-content: center; margin-left: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .refund-stop-btn { font-size: 12px; color: var(--color-primary); cursor: pointer; margin-left: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .refund-btn { color: var(--color-primary); cursor: pointer; margin-left: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b { margin-top: 40px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row { margin-bottom: 20px; display: flex; column-gap: 33px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l { width: 50%; display: flex; flex-direction: row; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .red { color: var(--color-danger) !important; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .label { width: 110px; font-size: 14px; text-align: left; color: rgb(30, 39, 54); }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .value { font-size: 14px; margin-left: 30px; color: rgb(30, 39, 54); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .renew-btn { width: 50px; height: 24px; background: var(--color-primary); font-size: 12px; color: rgb(255, 255, 255); cursor: pointer; margin-left: 10px; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .renew-btn-disable { width: 50px; height: 24px; background: rgba(102, 107, 128, 0.1); border-radius: 3px; font-size: 12px; color: rgb(117, 117, 117); display: flex; align-items: center; justify-content: center; margin-left: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-r { display: flex; flex-direction: row; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-r .label { width: 110px; font-size: 14px; text-align: left; color: rgb(30, 39, 54); }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-r .value { font-size: 14px; margin-left: 10px; color: rgb(30, 39, 54); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-msg { display: flex; justify-content: flex-end; margin-top: 40px; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-msg .refund-success { width: 634px; height: 46px; background: rgb(225, 240, 255); border: 1px solid var(--color-primary); border-radius: 3px; color: var(--color-primary); display: flex; align-items: center; padding-left: 16px; margin-top: 4px; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-msg .refund-fail { width: 634px; height: 46px; background: rgb(253, 230, 233); border-radius: 3px; display: flex; align-items: center; padding-left: 16px; color: var(--color-danger); margin-top: 4px; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-msg .refund-fail .reason-text { color: var(--color-primary); text-decoration: underline; cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .tabs { margin-top: 60px; }
+:where(#product_detail_cloud).template .main-card .card-top .el-dialog__body { padding-left: 80px; padding-right: 80px; }
+:where(#product_detail_cloud).template .main-card .card-top .dialog-main { margin-top: 40px; }
+:where(#product_detail_cloud).template .main-card .card-top .dialog-main .el-input__inner { height: 52px; }
+:where(#product_detail_cloud).template .main-card .card-top .dialog-main .label { font-size: 16px; color: rgb(30, 39, 54); margin-bottom: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .dialog-main .label:not(:first-child) { margin-top: 20px; }
+:where(#product_detail_cloud).template .main-card .card-top .dialog-footer .btn-no { margin-left: 12px; cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .dialog-footer .btn-ok { cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .os-content { display: flex; flex-direction: row; justify-content: space-between; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .os-content .os-select { margin-left: 10px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .os-content .os-select .os-group-img { width: 48px; height: 48px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .os-content .os-group-select { margin-left: 0px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .os-content .os-group-select .el-input__inner { padding-left: 45px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .os-content .os-group-select .el-input__prefix { display: flex; align-items: center; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .os-content .os-group-select .el-input__prefix .os-group-img { width: 30px; height: 30px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .el-input__suffix { right: 0px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .pass-btn { width: 112px; height: calc(100% - 2px); background: rgb(238, 244, 255); border-radius: 0px 3px 3px 0px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: rgb(78, 82, 89); border-top: 1px solid rgb(230, 231, 235); border-right: 1px solid rgb(230, 231, 235); border-bottom: 1px solid rgb(230, 231, 235); cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .pass-content { display: flex; flex-direction: row; align-items: center; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .pass-content .pass-select .el-input__inner { width: 135px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .pass-content .help-icon { font-size: 14px; margin-left: 4px; margin-right: 4px; color: rgb(219, 219, 221); cursor: pointer; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .pass-content .key-select { width: 100%; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .pass-content .key-select .el-select { width: 100%; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .alert { margin-top: 20px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .alert .remind { height: 46px; width: calc(100% - 16px); background: rgb(253, 233, 203); border-radius: 3px; color: var(--color-warning); line-height: 46px; padding-left: 16px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .pay-img { display: flex; align-items: center; background: rgb(255, 244, 222); border: 1px solid var(--color-warning); border-radius: 4px; color: rgb(82, 86, 102); font-size: 14px; justify-content: space-between; padding: 12px 20px; margin-top: 20px; }
+:where(#product_detail_cloud).template .main-card .card-top .reinstall-dialog .pay-img .img-buy-btn { background: var(--color-warning); border-radius: 4px; color: rgb(255, 255, 255); cursor: pointer; display: inline-block; font-size: 14px; line-height: 1; padding: 13px 16px; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content { display: flex; flex-flow: wrap; width: 105%; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item { width: 160px; min-height: 83px; border: 1px solid rgb(230, 231, 235); border-radius: 3px; display: flex; flex-direction: column; align-items: center; margin-right: 20px; margin-bottom: 20px; cursor: pointer; position: relative; box-sizing: border-box; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item:nth-child(3) { margin-right: 0px; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item:nth-child(6) { margin-right: 0px; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item .item-top { font-size: 15px; color: rgb(30, 39, 54); margin-top: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item .item-bottom { font-size: 15px; color: var(--color-primary); margin-top: 4px; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item .check { position: absolute; right: 0px; bottom: 0px; z-index: 3; color: rgb(255, 255, 255); }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item .item-origin-price { text-decoration: line-through; font-size: 15px; color: rgb(134, 146, 176); }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-active { box-shadow: rgba(0, 0, 0, 0.12) 0px 0px 6px; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-active::after { content: ""; position: absolute; bottom: 0px; right: 0px; z-index: 2; width: 0px; height: 0px; border-bottom: 24px solid var(--color-primary); border-left: 24px solid transparent; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .pay-content { border: 1px solid rgb(230, 231, 235); border-radius: 3px; padding: 20px 30px 20px 0px; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .pay-content .pay-price { display: flex; text-align: right; flex-direction: row; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .pay-content .pay-price .text { font-size: 14px; color: rgb(30, 39, 54); margin-right: 8px; }
+:where(#product_detail_cloud).template .main-card .card-top .renew-dialog .dialog-main .pay-content .pay-price .money { width: 100%; font-size: 28px; font-family: Helvetica; font-weight: bold; color: var(--color-price-text); }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .host-content { background: rgba(102, 107, 128, 0.08); display: flex; flex-direction: column; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .host-content .host-item { display: flex; flex-direction: row; margin-top: 10px; margin-left: 30px; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .host-content .host-item:first-child { margin-top: 20px; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .host-content .host-item:last-child { margin-bottom: 20px; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .host-content .host-item .left { color: rgb(134, 146, 176); }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .host-content .host-item .right { display: flex; flex-direction: column; margin-left: 34px; color: rgb(78, 82, 89); }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .amount-content { height: 46px; background: rgba(102, 107, 128, 0.08); border: 1px solid rgb(230, 231, 235); padding-left: 16px; display: flex; align-items: center; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .el-select { width: 100%; }
+:where(#product_detail_cloud).template .main-card .card-top .refund-dialog .el-select .el-input { width: 100%; }
+:where(#product_detail_cloud).template .text-btn { cursor: pointer; color: var(--color-primary); }
+:where(#product_detail_cloud).template .sure-remind { display: flex; align-items: center; }
+:where(#product_detail_cloud).template .sure-remind .text { margin-right: 5px; margin-left: 10px; }
+:where(#product_detail_cloud).template .sure-remind .status { color: var(--color-primary); margin-right: 5px; }
+:where(#product_detail_cloud).template .sure-remind .sure-btn { width: 60px; height: 32px; background: var(--color-primary); opacity: 1; border-radius: 3px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgb(255, 255, 255); margin-left: 10px; }
+:where(#product_detail_cloud).template .option-label { display: flex; flex-direction: row; align-items: center; }
+:where(#product_detail_cloud).template .option-label .option-img { width: 24px; height: 24px; }
+:where(#product_detail_cloud).template .option-label .option-text { margin-left: 10px; }
+@media screen and (max-width: 750px) {
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .renew-btn { width: 80px; height: 48px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-l .system-t .btn-port .re-btn { height: 48px; }
+:where(#product_detail_cloud).template .main-card .manage-content .el-row .el-col:nth-child(2) .manage-item { margin: 0px !important; }
+:where(#product_detail_cloud).template .main-card .manage-content .manage-item .item-top-btn { height: 50px; }
+:where(#product_detail_cloud).template .manage-content .el-row .el-col-8 { width: 100%; }
+:where(#product_detail_cloud).template .main-card .manage-content .el-row .el-col:nth-child(3) .manage-item { float: none !important; }
+:where(#product_detail_cloud).template .main-card .card-top .tabs { width: 650px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .help { width: 24px; height: 24px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation { width: 650px; }
+:where(#product_detail_cloud).template .main-card .card-top .top-operation .operation-row2 { flex-wrap: wrap; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg { display: block; }
+:where(#product_detail_cloud).template .main-card .card-top .top-msg .msg-r { margin-top: 20px; }
+}

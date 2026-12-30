@@ -1,0 +1,649 @@
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/site_content_new.css?v=controls-1219-10">
+<script>if(new URLSearchParams(location.search).get("area")==="footerContacts")location.replace("footer_nav_new.htm"+location.search)</script>
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/group_new.css?v=arco-2">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="document group group-page" v-cloak>
+  <ha-content class="group-content">
+    <div class="huixin-back-row">
+      <ha-home-back></ha-home-back>
+    </div>
+      <ha-loading
+        :loading="loading"
+        text="加载配置中..."
+      >
+        <ha-tabs
+          :value="activeTab"
+          class="settings-tabs"
+          @change="handleTabChange"
+        >
+          <!-- 基本信息 -->
+          <ha-tab-panel key="1" title="基本信息">
+            <div class="tab-content">
+              <div class="section-heading">
+                <div class="section-title">站点与基础设施</div>
+                <div class="section-description">
+                  设置网站品牌名称、企业名称、基础设施展示参数和首页跳转行为。
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-item">
+                  <label class="form-label">网站名称</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.webname"
+                      placeholder="请输入网站名称"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">公司名称</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.groupname"
+                      placeholder="请输入公司名称"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">国家和地区</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model="data.map_param1"
+                      placeholder="请输入全球基础设施国家和地区数量"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">区域数量</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model="data.map_param2"
+                      placeholder="请输入全球基础设施区域数量"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">CDN 节点</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model="data.map_param3"
+                      placeholder="请输入 CDN 节点数量"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">可用区数量</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model="data.map_param4"
+                      placeholder="请输入可用区数量"
+                    ></ha-input>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-divider"></div>
+
+              <div class="section-heading compact">
+                <div class="section-title">行为与展示开关</div>
+              </div>
+
+              <div class="option-grid">
+                <div class="option-card">
+                  <div class="option-info">
+                    <div class="option-title">访问首页跳转地址</div>
+                    <div class="option-description">
+                      决定用户访问站点首页时默认进入的页面。
+                    </div>
+                  </div>
+
+                  <ha-radio-group
+                    v-model="data.is_client"
+                    variant="primary-filled"
+                  >
+                    <ha-radio-button :value="0">首页</ha-radio-button>
+                    <ha-radio-button :value="1">购物车</ha-radio-button>
+                    <ha-radio-button :value="2">会员中心</ha-radio-button>
+                  </ha-radio-group>
+                </div>
+
+                <div class="option-card">
+                  <div class="option-info">
+                    <div class="option-title">购物车显示平均每天价格</div>
+                    <div class="option-description">
+                      开启后，购物车商品将展示折算后的日均价格。
+                    </div>
+                  </div>
+
+                  <ha-radio-group
+                    v-model="otherNum.single"
+                    variant="primary-filled"
+                  >
+                    <ha-radio-button :value="1">开启</ha-radio-button>
+                    <ha-radio-button :value="0">关闭</ha-radio-button>
+                  </ha-radio-group>
+                </div>
+
+                <div class="option-card">
+                  <div class="option-info">
+                    <div class="option-title">是否使用盒子云购物车</div>
+                    <div class="option-description">
+                      决定用户访问站点购物车时默认使用的主题。
+                    </div>
+                  </div>
+
+                  <ha-radio-group
+                    v-model="setTheme.cart_url" :disabled="savedCart===null || saving"
+                    variant="primary-filled"
+                  >
+                    <ha-radio-button :value="0">盒子云主题</ha-radio-button>
+                    <ha-radio-button :value="1">其他主题</ha-radio-button>
+                  </ha-radio-group>
+                </div>
+
+                <div class="option-card">
+                  <div class="option-info">
+                    <div class="option-title">全球基础设施资质展示</div>
+                    <div class="option-description">
+                      控制全球基础设施相关展示区域是否启用。
+                    </div>
+                  </div>
+
+                  <ha-radio-group
+                    v-model="otherNum.animation_status"
+                    variant="primary-filled"
+                  >
+                    <ha-radio-button :value="1">开启</ha-radio-button>
+                    <ha-radio-button :value="0">关闭</ha-radio-button>
+                  </ha-radio-group>
+                </div>
+              </div>
+
+              <div class="tab-footer">
+                <ha-button
+                  theme="primary"
+                  :loading="saving"
+                  @click="updateGroups"
+                >
+                  保存基本信息
+                </ha-button>
+              </div>
+            </div>
+          </ha-tab-panel>
+
+          <!-- 联系方式 -->
+          <ha-tab-panel key="2" title="联系方式">
+            <div class="tab-content">
+              <div class="hx-native-options"><a class="hx-context-link" href="site_contacts_new.htm">管理联系资料与客服组 ↗</a></div>
+              <div class="section-heading">
+                <div class="section-title">客户联系方式</div>
+                <div class="section-description">
+                  设置前台展示的 QQ 客服账号和联系电话。
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-item">
+                  <label class="form-label">QQ 账号</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.qq"
+                      placeholder="请输入 QQ 客服账号"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">客服电话</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.phone"
+                      placeholder="请输入客服电话"
+                    ></ha-input>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-footer">
+                <ha-button
+                  theme="primary"
+                  :loading="saving"
+                  @click="updateGroups"
+                >
+                  保存联系方式
+                </ha-button>
+              </div>
+            </div>
+          </ha-tab-panel>
+
+          <!-- 备案信息 -->
+          <ha-tab-panel key="3" title="备案信息">
+            <div class="tab-content">
+              <div class="section-heading">
+                <div class="section-title">合规与备案资料</div>
+                <div class="section-description">
+                  设置站点底部展示的 ICP、公安备案和电信业务许可信息。
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-item">
+                  <label class="form-label">ICP 备案</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.icp"
+                      placeholder="例如：闽ICP备XXXXXXXX号"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">公安备案</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.police"
+                      placeholder="请输入公安备案号"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">电信许可</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.telecommunication"
+                      placeholder="请输入电信业务经营许可证"
+                    ></ha-input>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-footer">
+                <ha-button
+                  theme="primary"
+                  :loading="saving"
+                  @click="updateGroups"
+                >
+                  保存备案信息
+                </ha-button>
+              </div>
+            </div>
+          </ha-tab-panel>
+
+          <!-- 登录注册 -->
+          <ha-tab-panel key="4" title="登录注册">
+            <div class="tab-content">
+              <div class="hx-native-options"><hx-config section="authCommon" label="各页面文案与帮助" mode="modal" page="group"></hx-config></div>
+              <div class="section-heading">
+                <div class="section-title">登录注册引导</div>
+                <div class="section-description">
+                  配置登录注册区域的标题、提示文字、按钮名称和跳转地址。
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-item">
+                  <label class="form-label">标题</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.login_tit"
+                      placeholder="请输入登录注册区域标题"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">提示内容</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.login_tips"
+                      placeholder="请输入提示内容"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">按钮名称</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.login_urlname"
+                      placeholder="请输入按钮名称"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">跳转地址</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.login_url"
+                      placeholder="请输入站内地址或完整 URL"
+                    ></ha-input>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-footer">
+                <ha-button
+                  theme="primary"
+                  :loading="saving"
+                  @click="updateGroups"
+                >
+                  保存登录注册设置
+                </ha-button>
+              </div>
+            </div>
+          </ha-tab-panel>
+
+          <!-- 版权信息 -->
+          <ha-tab-panel key="5" title="版权信息">
+            <div class="tab-content">
+              <div class="section-heading">
+                <div class="section-title">底部版权信息</div>
+                <div class="section-description">
+                  设置网站底部展示的企业版权或品牌声明。
+                </div>
+              </div>
+
+              <div class="form-grid single-column">
+                <div class="form-item">
+                  <label class="form-label">底部版权</label>
+                  <div class="form-control">
+                    <ha-textarea
+                      v-model="data.copyright"
+                      :autosize="{ minRows: 4, maxRows: 8 }"
+                      placeholder="请输入底部版权内容"
+                    ></ha-textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-footer">
+                <ha-button
+                  theme="primary"
+                  :loading="saving"
+                  @click="updateGroups"
+                >
+                  保存版权信息
+                </ha-button>
+              </div>
+            </div>
+          </ha-tab-panel>
+
+          <!-- 底部卡片 -->
+          <ha-tab-panel key="6" title="底部卡片">
+            <div class="tab-content">
+              <div class="hx-native-options"><hx-config section="homeCard" label="手机素材与活动" mode="modal" page="group" only="skipCampaign,mobile,product"></hx-config></div>
+              <div class="section-heading">
+                <div class="section-title">底部推广卡片</div>
+                <div class="section-description">
+                  设置底部卡片的文案、按钮、媒体素材和标题对齐方式。
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-item">
+                  <label class="form-label">卡片标题</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.card_title"
+                      placeholder="请输入卡片标题"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">卡片描述</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.card_tips"
+                      placeholder="请输入卡片描述"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">按钮名称</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.card_btnname"
+                      placeholder="请输入按钮名称"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">按钮链接</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.card_btnurl"
+                      placeholder="请输入按钮跳转地址"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item form-item-full">
+                  <label class="form-label">图片或视频地址</label>
+                  <div class="form-control">
+                    <ha-input
+                      v-model.trim="data.card_img"
+                      placeholder="上传成功后自动写入，也可以手动填写媒体地址"
+                    ></ha-input>
+                  </div>
+                </div>
+
+                <div class="form-item form-item-full">
+                  <label class="form-label">上传图片或视频</label>
+                  <div class="form-control">
+                    <ha-upload
+                      :auto-upload="true"
+                      theme="file"
+                      :data="{ extra_data: 123, file_name: 'certificate' }"
+                      :abridge-name="[10, 8]"
+                      :action="uploadUrl"
+                      :headers="uploadHeaders"
+                      accept="image/*,video/*"
+                      :multiple="false"
+                      :max="1"
+                      draggable
+                      @success="uploadSuccess"
+                      @fail="uploadFail"
+                    ></ha-upload>
+                  </div>
+                </div>
+
+                <div v-if="data.card_img" class="form-item form-item-full">
+                  <label class="form-label">媒体预览</label>
+                  <div class="form-control">
+                    <div class="card-media-preview">
+                      <video
+                        v-if="isVideoUrl(data.card_img)"
+                        :src="data.card_img"
+                        controls
+                        preload="metadata"
+                      ></video>
+
+                      <img
+                        v-else
+                        :src="data.card_img"
+                        alt="底部卡片媒体预览"
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-item form-item-full">
+                  <label class="form-label">标题对齐方式</label>
+                  <div class="form-control">
+                    <ha-radio-group
+                      v-model="data.card_align"
+                      variant="primary-filled"
+                    >
+                      <ha-radio-button :value="1">左对齐</ha-radio-button>
+                      <ha-radio-button :value="2">右对齐</ha-radio-button>
+                      <ha-radio-button :value="3">居中对齐</ha-radio-button>
+                    </ha-radio-group>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-footer">
+                <ha-button
+                  theme="primary"
+                  :loading="saving"
+                  @click="updateGroups"
+                >
+                  保存底部卡片
+                </ha-button>
+              </div>
+            </div>
+          </ha-tab-panel>
+
+          <!-- LOGO 设置 -->
+          <ha-tab-panel key="8" title="品牌素材">
+            <div class="tab-content">
+              <div class="hx-native-options"><hx-config section="siteBrand" label="深色标识" mode="modal" page="group" only="headerDark,footerDark"></hx-config><a class="hx-context-link" href="footer_nav_new.htm?area=footerContacts">页脚联系与二维码 ↗</a></div>
+              <div class="section-heading">
+                <div class="section-title">LOGO 与二维码</div>
+                <div class="section-description">
+                  上传头部 LOGO、底部 LOGO 和底部二维码。图片将在保存设置时提交。
+                </div>
+              </div>
+
+              <div class="asset-grid">
+                <div class="asset-card">
+                  <div class="asset-title">头部 LOGO</div>
+                  <div class="asset-description">
+                    建议使用透明背景的横版 PNG、WebP 或 SVG。
+                  </div>
+
+                  <ha-upload
+                    v-if="!data.logo1"
+                    class="huixin-local-upload"
+                    theme="custom"
+                    accept="image/*"
+                    :before-upload="file => uploadImg(file, 0)"
+                  >
+                    <ha-button class="asset-upload" theme="default" variant="outline">
+                      <span class="upload-symbol" aria-hidden="true">＋</span>
+                      <span>选择头部 LOGO</span>
+                    </ha-button>
+                  </ha-upload>
+
+                  <div v-else class="asset-preview logo-preview">
+                    <img :src="data.logo1" alt="头部 LOGO 预览">
+                  </div>
+
+                  <ha-button
+                    v-if="data.logo1"
+                    theme="danger"
+                    variant="text"
+                    size="small"
+                    @click="removeImage(0)"
+                  >
+                    删除图片
+                  </ha-button>
+                </div>
+
+                <div class="asset-card">
+                  <div class="asset-title">底部 LOGO</div>
+                  <div class="asset-description">
+                    建议与头部 LOGO 保持相同品牌规范。
+                  </div>
+
+                  <ha-upload
+                    v-if="!data.logo"
+                    class="huixin-local-upload"
+                    theme="custom"
+                    accept="image/*"
+                    :before-upload="file => uploadImg(file, 1)"
+                  >
+                    <ha-button class="asset-upload" theme="default" variant="outline">
+                      <span class="upload-symbol" aria-hidden="true">＋</span>
+                      <span>选择底部 LOGO</span>
+                    </ha-button>
+                  </ha-upload>
+
+                  <div v-else class="asset-preview logo-preview">
+                    <img :src="data.logo" alt="底部 LOGO 预览">
+                  </div>
+
+                  <ha-button
+                    v-if="data.logo"
+                    theme="danger"
+                    variant="text"
+                    size="small"
+                    @click="removeImage(1)"
+                  >
+                    删除图片
+                  </ha-button>
+                </div>
+
+                <div class="asset-card">
+                  <div class="asset-title">底部二维码</div>
+                  <div class="asset-description">
+                    建议使用清晰的正方形二维码图片。
+                  </div>
+
+                  <ha-upload
+                    v-if="!data.wx"
+                    class="huixin-local-upload"
+                    theme="custom"
+                    accept="image/*"
+                    :before-upload="file => uploadImg(file, 2)"
+                  >
+                    <ha-button class="asset-upload" theme="default" variant="outline">
+                      <span class="upload-symbol" aria-hidden="true">＋</span>
+                      <span>选择二维码</span>
+                    </ha-button>
+                  </ha-upload>
+
+                  <div v-else class="asset-preview qrcode-preview">
+                    <img :src="data.wx" alt="底部二维码预览">
+                  </div>
+
+                  <ha-button
+                    v-if="data.wx"
+                    theme="danger"
+                    variant="text"
+                    size="small"
+                    @click="removeImage(2)"
+                  >
+                    删除图片
+                  </ha-button>
+                </div>
+              </div>
+
+              <div class="tab-footer">
+                <ha-button
+                  theme="primary"
+                  :loading="saving"
+                  @click="updateGroups"
+                >
+                  保存品牌素材
+                </ha-button>
+              </div>
+            </div>
+          </ha-tab-panel>
+        </ha-tabs>
+      </ha-loading>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/hx_help.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/site_content_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/group_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/legacy_help.js?v=controls-1219-10" data-page="group"></script>

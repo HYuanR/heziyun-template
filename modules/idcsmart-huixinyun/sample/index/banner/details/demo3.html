@@ -1,0 +1,44 @@
+<div class="promise-detail">
+    <span><i>✓</i>专属顾问一对一服务</span>
+    <span><i>✓</i>数据多重备份保护</span>
+    <span><i>✓</i>售后问题快速响应</span>
+</div>
+
+<style>
+    .promise-detail {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        max-width: 820px;
+    }
+
+    .promise-detail span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #426052;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .promise-detail i {
+        display: inline-grid;
+        place-items: center;
+        width: 21px;
+        height: 21px;
+        color: #ffffff;
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 900;
+        background: #12a66a;
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(18, 166, 106, 0.2);
+    }
+
+    @media (max-width: 600px) {
+        .promise-detail {
+            flex-direction: column;
+            gap: 8px;
+        }
+    }
+</style>

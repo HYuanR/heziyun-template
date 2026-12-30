@@ -1,0 +1,212 @@
+// Both JsonHtmlplus records and legacy Hezi HTML use the same product layout.
+.hz-catalog__rich-content {
+    color: #65718a;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+
+    :deep(p) {
+        margin: 0 0 8px;
+    }
+    :deep(strong),
+    :deep(b) {
+        font-weight: 600;
+    }
+    :deep(img) {
+        max-width: 100%;
+        height: auto;
+    }
+    :deep(a[href]) {
+        color: #0052d9;
+        text-decoration: none;
+    }
+    :deep(ul),
+    :deep(ol) {
+        margin: 8px 0;
+        padding-left: 22px;
+    }
+    :deep(pre) {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    :deep(table) {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    :deep(th),
+    :deep(td) {
+        padding: 6px 8px;
+        border: 1px solid #e5e9f0;
+        font-size: inherit;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    :deep(.hz-product-description) {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        font: inherit;
+    }
+
+    :deep(.hz-product-top-label) {
+        margin: 0;
+        padding: 5px 10px;
+        border: 1px solid #e8efdf;
+        color: #65718a;
+        background: #f9fff5;
+        font-size: inherit;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    :deep(.hz-product-specs),
+    :deep(.Hui-toConfigure),
+    :deep(.Hui-toConfigure2) {
+        display: grid;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    :deep(.hz-product-spec),
+    :deep(.Hui-titleIcon) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 8px 12px;
+        min-width: 0;
+    }
+
+    :deep(.hz-product-spec-title),
+    :deep(.Hui-textimg) {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        color: #7b8496;
+    }
+
+    :deep(.hz-product-spec-title img),
+    :deep(.Hui-textimg img) {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+
+    :deep(.hz-product-spec-title span),
+    :deep(.Hui-textimg span) {
+        min-width: 0;
+    }
+
+    :deep(.hz-product-spec-value),
+    :deep(.Hui-titleIcon > p) {
+        min-width: 0;
+        margin: 0;
+        color: #475569;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    :deep(.hz-product-description--theme-2 .hz-product-specs),
+    :deep(.Hui-toConfigure2) {
+        gap: 0;
+    }
+
+    :deep(.hz-product-description--theme-2 .hz-product-spec),
+    :deep(.Hui-toConfigure2 .Hui-titleIcon) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
+        padding: 8px 0;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    :deep(.hz-product-description--theme-2 .hz-product-spec-value),
+    :deep(.Hui-toConfigure2 .Hui-titleIcon > p) {
+        color: #7b8496;
+        text-align: left;
+    }
+
+    :deep(.hz-product-spec-note),
+    :deep(.Hui-toConfigure2 .Hui-titleIcon > i),
+    :deep(.Hui-toConfigure2 .Hui-titleIcon > em) {
+        min-width: 0;
+        padding: 3px 5px;
+        border: 1px solid #dce2ed;
+        color: #7b8496;
+        background: #f1f2f5;
+        font-style: normal;
+        font-size: inherit;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    :deep(.hz-product-tags),
+    :deep(.Hui-preview2) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    :deep(.hz-product-tags > span),
+    :deep(.Hui-preview2 > div) {
+        flex: 1 1 calc(25% - 6px);
+        min-width: 64px;
+        max-width: 100%;
+        padding: 3px 4px;
+        border: 1px solid #fff;
+        color: #7b8496;
+        background: #f3f5f8;
+        box-shadow: 0 1px 4px rgba(55, 99, 170, 0.08);
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    :deep(.hz-product-systems) {
+        display: grid;
+        min-width: 0;
+    }
+
+    :deep(.hz-product-systems > div),
+    :deep(.Hui-preview) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    :deep(.hz-product-systems > div > :last-child),
+    :deep(.Hui-preview > :last-child) {
+        margin: 0;
+        color: #475569;
+        text-align: right;
+    }
+
+    :deep(.hz-product-statement),
+    :deep(.Hui-thisStatement) {
+        padding: 8px 0;
+        color: #6b7280;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    :deep(.hz-product-recommendation) {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 72px;
+        height: 72px;
+        max-width: 28%;
+        object-fit: contain;
+        pointer-events: none;
+    }
+
+    :deep(.hz-product-recommendation img) {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}

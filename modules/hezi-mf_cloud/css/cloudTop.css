@@ -1,0 +1,848 @@
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 {
+  display: flex;
+  align-items: end;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .host-status {
+  width: 59px;
+  height: 26px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.13);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+  margin-bottom: calc(var(--mf-cloud-viewport-unit) * 0.05);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .Active {
+  color: var(--color-success);
+  background: rgba(61, 213, 152, 0.12);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .Unpaid {
+  color: var(--color-danger);
+  background: #FFE2E5;
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .Pending {
+  color: var(--color-primary);
+  background: #E1F0FF;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .Suspended {
+  color: var(--color-warning);
+  background: #FFF4DE;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .Deleted {
+  color: var(--color-info);
+  background: #F2F2F7;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .Failed {
+  color: var(--color-warning);
+  background: #FFF4DE;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .Grace {
+  color: var(--color-warning);
+  background: #fff9d9;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .Keep {
+  color: var(--color-warning);
+  background: #fff2d9;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .back-img {
+  width: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.25);
+  align-self: center;
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .top-product-name {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.28);
+  color: #171725;
+  opacity: 1;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .top-area .country-img {
+  width: calc(var(--mf-cloud-viewport-unit) * 0.22);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .top-area .country,
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .top-area .city,
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row1 .top-area .area {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.15);
+  color: #1E2736;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 {
+  display: flex;
+  justify-content: space-between;
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.5);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-left .name,
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-left .ip,
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-left .vpc-ip {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.16);
+  color: #8692B0;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-left .name {
+  padding-right: calc(var(--mf-cloud-viewport-unit) * 0.2);
+  border-right: 1px solid #E6E7EB;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-left .vpc-ip {
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.2);
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.2);
+  border-left: 1px solid #E6E7EB;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-left .ip {
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.2);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-action-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.2);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-action-group .top-renew-btn,
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-action-group .top-renew-btn-disable {
+  box-sizing: border-box;
+  padding: 8px 16px;
+  border-radius: 3px;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  white-space: nowrap;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-action-group .top-renew-btn {
+  color: #fff;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  cursor: pointer;
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-action-group .top-renew-btn-disable {
+  color: #757575;
+  background: rgba(102, 107, 128, 0.1);
+  border: 1px solid transparent;
+  cursor: not-allowed;
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right {
+  display: flex;
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .info-box {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  color: #8692B0;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .info-box .green-div {
+  font-size: 0;
+  display: inline-block;
+  width: calc(var(--mf-cloud-viewport-unit) * 1.07);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  background: #ECEEF5;
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .info-box .percentage-div {
+  display: inline-block;
+  height: 100%;
+  width: 0;
+  background: var(--color-success);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .info-box .memory-box {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .el-popover__reference-wrapper {
+  display: flex;
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .refund {
+  display: flex;
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .refund-status {
+  height: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  line-height: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  padding: 4px 14px;
+  display: inline-block;
+  border: 1px solid var(--color-danger);
+  border-radius: 3px;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  color: var(--color-danger);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .refund-stop-btn {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  color: var(--color-primary);
+  cursor: pointer;
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.3);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .refund-btn {
+  box-sizing: border-box;
+  padding: 8px 16px;
+  display: inline-block;
+  border: 1px solid var(--color-primary);
+  border-radius: 3px;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+  color: var(--color-primary);
+  cursor: pointer;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.08);
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.3);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right img {
+  cursor: pointer;
+  width: calc(var(--mf-cloud-viewport-unit) * 0.28);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.28);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right i {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.28);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .console-img {
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.3);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .on-off {
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.3);
+  display: flex;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 .row2-right .fault {
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.3);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row3 {
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.5);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row3 .no-notes {
+  color: var(--color-primary);
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row3 .yes-notes {
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row3 .yes-notes .notes-icon {
+  color: var(--color-primary);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row3 .yes-notes .notes-text {
+  color: #1E2736;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.05);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l {
+  flex: 1 0 0;
+  border: 1px solid #E6E7EB;
+  opacity: 1;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  padding-right: calc(var(--mf-cloud-viewport-unit) * 0.24);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-t {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  display: flex;
+  justify-content: space-between;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-t .l-t-l .l-t-l-text {
+  color: #1E2736;
+  font-size: 18px;
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-t .r-t-r {
+  display: flex;
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-b {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.4);
+  display: grid;
+  grid-template-columns: 33% 33% 33%;
+  grid-row-gap: calc(var(--mf-cloud-viewport-unit) * 0.2);
+  grid-column-gap: calc(var(--mf-cloud-viewport-unit) * 0.1);
+  padding-bottom: calc(var(--mf-cloud-viewport-unit) * 0.24);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-b .info-item {
+  display: flex;
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-b .info-item .eyes {
+  vertical-align: text-top;
+  cursor: pointer;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.03);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-b .info-item .red {
+  color: var(--color-danger) !important;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-b .info-item .label {
+  width: calc(var(--mf-cloud-viewport-unit) * 0.8);
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  text-align: left;
+  color: #1E2736;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 0 0 auto;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .l-b .info-item .value {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  color: #1E2736;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .help {
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.08);
+  width: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  border: 1px solid var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  border-radius: 50%;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r {
+  flex: 1 0 0;
+  width: calc(var(--mf-cloud-viewport-unit) * 6.02);
+  border: 1px solid #E6E7EB;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  padding-right: calc(var(--mf-cloud-viewport-unit) * 0.24);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .history-bill {
+  min-width: calc(var(--mf-cloud-viewport-unit) * 0.5);
+  padding: 0 calc(var(--mf-cloud-viewport-unit) * 0.08);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  background: var(--color-primary);
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+  line-height: calc(var(--mf-cloud-viewport-unit) * 0.24);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.24);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-l {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 50%;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-l .r-t-l-text {
+  color: #1E2736;
+  font-size: 18px;
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 50%;
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.33);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .help {
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.08);
+  width: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  border: 1px solid var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  border-radius: 50%;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .r-t-r-text {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  color: #1E2736;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .renew-btn {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  color: var(--color-primary);
+  cursor: pointer;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .renew-btn-disable {
+  width: calc(var(--mf-cloud-viewport-unit) * 0.4);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  background: rgba(102, 107, 128, 0.1);
+  border-radius: 3px;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  color: #757575;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .refund-status {
+  height: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  border: 1px solid var(--color-danger);
+  border-radius: 3px;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .refund-stop-btn {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  color: var(--color-primary);
+  cursor: pointer;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .refund-btn {
+  color: var(--color-primary);
+  cursor: pointer;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.4);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row {
+  margin-bottom: calc(var(--mf-cloud-viewport-unit) * 0.2);
+  display: flex;
+  column-gap: calc(var(--mf-cloud-viewport-unit) * 0.33);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l {
+  width: 50%;
+  display: flex;
+  flex-direction: row;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .red {
+  color: var(--color-danger) !important;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .label {
+  width: calc(var(--mf-cloud-viewport-unit) * 1.1);
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  text-align: left;
+  color: #1E2736;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .value {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+  color: #1E2736;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .renew-btn-disable {
+  width: calc(var(--mf-cloud-viewport-unit) * 0.5);
+  padding: 0 calc(var(--mf-cloud-viewport-unit) * 0.05);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  background: rgba(102, 107, 128, 0.1);
+  border-radius: 3px;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  color: #757575;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .renew-btn {
+  min-width: calc(var(--mf-cloud-viewport-unit) * 0.5);
+  padding: 0 calc(var(--mf-cloud-viewport-unit) * 0.05);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  background: var(--color-primary);
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  color: #fff;
+  cursor: pointer;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-r {
+  display: flex;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-r .label {
+  width: calc(var(--mf-cloud-viewport-unit) * 1.1);
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  text-align: left;
+  color: #1E2736;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-r .value {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+  color: #1E2736;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-msg {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.4);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-msg .refund-success {
+  width: calc(var(--mf-cloud-viewport-unit) * 6.34);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.46);
+  background: #E1F0FF;
+  border: 1px solid #3699FF;
+  border-radius: 3px;
+  color: #3699FF;
+  display: flex;
+  align-items: center;
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.16);
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.04);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-msg .refund-fail {
+  width: calc(var(--mf-cloud-viewport-unit) * 6.34);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.46);
+  background: #FDE6E9;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.16);
+  color: var(--color-danger);
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.04);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-msg .refund-fail .reason-text {
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .tabs {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.6);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .el-dialog__body {
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.8);
+  padding-right: calc(var(--mf-cloud-viewport-unit) * 0.8);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .dialog-main {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.4);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .dialog-main .el-input__inner {
+  height: calc(var(--mf-cloud-viewport-unit) * 0.52);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .dialog-main .label {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.16);
+  color: #1E2736;
+  margin-bottom: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .dialog-main .label:not(:first-child) {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.2);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .dialog-footer .btn-no {
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.12);
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .dialog-footer .btn-ok {
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .os-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .os-content .os-select {
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .os-content .os-select .os-group-img {
+  width: calc(var(--mf-cloud-viewport-unit) * 0.3);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.3);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.05);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .os-content .os-select .el-input__prefix {
+  display: flex;
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .os-content .os-group-select .el-input__inner {
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.5);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .el-input__suffix {
+  right: 0;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .pass-btn {
+  width: calc(var(--mf-cloud-viewport-unit) * 1.12);
+  height: calc(100% - calc(var(--mf-cloud-viewport-unit) * 0.02));
+  background: #EEF4FF;
+  border-radius: 0px 3px 3px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.16);
+  color: #4E5259;
+  border-top: 1px solid #E6E7EB;
+  border-right: 1px solid #E6E7EB;
+  border-bottom: 1px solid #E6E7EB;
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .pass-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .pass-content .pass-select .el-input__inner {
+  width: calc(var(--mf-cloud-viewport-unit) * 1.35);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .pass-content .help-icon {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.04);
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.04);
+  color: #DBDBDD;
+  cursor: pointer;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .pass-content .key-select {
+  width: 100%;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .pass-content .key-select .el-select {
+  width: 100%;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .alert {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.2);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .alert .remind {
+  height: calc(var(--mf-cloud-viewport-unit) * 0.46);
+  width: calc(100% - calc(var(--mf-cloud-viewport-unit) * 0.16));
+  background: #FDE9CB;
+  border-radius: 3px;
+  color: var(--color-warning);
+  line-height: calc(var(--mf-cloud-viewport-unit) * 0.46);
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.16);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .pay-img {
+  display: flex;
+  align-items: center;
+  background: #fff4de;
+  border: 1px solid var(--color-warning);
+  border-radius: calc(var(--mf-cloud-viewport-unit) * 0.04);
+  color: #525666;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  justify-content: space-between;
+  padding: calc(var(--mf-cloud-viewport-unit) * 0.12) calc(var(--mf-cloud-viewport-unit) * 0.2);
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.2);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .reinstall-dialog .pay-img .img-buy-btn {
+  background: var(--color-warning);
+  border-radius: calc(var(--mf-cloud-viewport-unit) * 0.04);
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  line-height: 1;
+  padding: calc(var(--mf-cloud-viewport-unit) * 0.13) calc(var(--mf-cloud-viewport-unit) * 0.16);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 105%;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item {
+  width: calc(var(--mf-cloud-viewport-unit) * 1.6);
+  min-height: calc(var(--mf-cloud-viewport-unit) * 0.83);
+  border: 1px solid #E6E7EB;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.2);
+  margin-bottom: calc(var(--mf-cloud-viewport-unit) * 0.2);
+  cursor: pointer;
+  position: relative;
+  box-sizing: border-box;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item:nth-child(3) {
+  margin-right: 0;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item:nth-child(6) {
+  margin-right: 0;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item .item-top {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.15);
+  color: #1E2736;
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item .item-bottom {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.15);
+  color: var(--color-primary);
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.04);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item .check {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  color: #FFF;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-item .item-origin-price {
+  text-decoration: line-through;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.15);
+  color: #8692B0;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-active {
+  box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.12);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .renew-content .renew-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  border-bottom: calc(var(--mf-cloud-viewport-unit) * 0.24) solid var(--color-primary);
+  border-left: calc(var(--mf-cloud-viewport-unit) * 0.24) solid transparent;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .pay-content {
+  border: 1px solid #E6E7EB;
+  border-radius: 3px;
+  padding: calc(var(--mf-cloud-viewport-unit) * 0.2) 0;
+  padding-right: calc(var(--mf-cloud-viewport-unit) * 0.3);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .pay-content .pay-price {
+  display: flex;
+  text-align: right;
+  flex-direction: row;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .pay-content .pay-price .text {
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.14);
+  color: #1E2736;
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.08);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .renew-dialog .dialog-main .pay-content .pay-price .money {
+  width: 100%;
+  font-size: calc(var(--mf-cloud-viewport-unit) * 0.28);
+  font-family: Helvetica;
+  font-weight: bold;
+  color: var(--color-price-text);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .host-content {
+  background: rgba(102, 107, 128, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .host-content .host-item {
+  display: flex;
+  flex-direction: row;
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.1);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.3);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .host-content .host-item:first-child {
+  margin-top: calc(var(--mf-cloud-viewport-unit) * 0.2);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .host-content .host-item:last-child {
+  margin-bottom: calc(var(--mf-cloud-viewport-unit) * 0.2);
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .host-content .host-item .left {
+  color: #8692B0;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .host-content .host-item .right {
+  display: flex;
+  flex-direction: column;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.34);
+  color: #4E5259;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .amount-content {
+  height: calc(var(--mf-cloud-viewport-unit) * 0.46);
+  background: rgba(102, 107, 128, 0.08);
+  border: 1px solid #E6E7EB;
+  padding-left: calc(var(--mf-cloud-viewport-unit) * 0.16);
+  display: flex;
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .el-select {
+  width: 100%;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .el-select .el-input {
+  width: 100%;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .dialog-footer {
+  align-items: center;
+}
+:where([data-hezi-module="mf_cloud"]).template .main-card .card-top .refund-dialog .dialog-footer .refund-tip {
+  color: var(--color-danger);
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .text-btn {
+  cursor: pointer;
+  color: var(--color-primary);
+}
+:where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .sure-remind {
+  display: flex;
+  align-items: center;
+}
+:where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .sure-remind .text {
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.05);
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .sure-remind .status {
+  color: var(--color-primary);
+  margin-right: calc(var(--mf-cloud-viewport-unit) * 0.05);
+}
+:where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .sure-remind .sure-btn {
+  width: calc(var(--mf-cloud-viewport-unit) * 0.6);
+  height: calc(var(--mf-cloud-viewport-unit) * 0.32);
+  background: var(--color-primary);
+  opacity: 1;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #FFF;
+  margin-left: calc(var(--mf-cloud-viewport-unit) * 0.1);
+}
+:where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"], .mf-cloud-os-group-popup) .option-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+:where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"], .mf-cloud-os-group-popup) .option-label .option-img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+:where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"], .mf-cloud-os-group-popup) .option-label .option-text {
+  margin-left: calc(var(--mf-cloud-viewport-unit, 100px) * 0.1);
+}
+.group-select-popup:where(.mf-cloud-detail-page *, [data-hezi-module-overlay="mf_cloud"], [data-hezi-module-overlay="mf_cloud"] *, .mf-cloud-os-group-popup) .el-select-dropdown__item {
+  padding: 0 10px;
+}
+@media screen and (max-width: 750px) {
+  :where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-b .row .row-l .renew-btn {
+    width: calc(var(--mf-cloud-viewport-unit) * 0.8);
+    height: calc(var(--mf-cloud-viewport-unit) * 0.48);
+  }
+  :where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-l .system-t .btn-port .re-btn {
+    height: calc(var(--mf-cloud-viewport-unit) * 0.48);
+  }
+  :where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .main-card .manage-content .el-row .el-col:nth-child(2) .manage-item {
+    margin: 0 !important;
+  }
+  :where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .main-card .manage-content .manage-item .item-top-btn {
+    height: calc(var(--mf-cloud-viewport-unit) * 0.5);
+  }
+  :where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .manage-content .el-row .el-col-8 {
+    width: 100%;
+  }
+  :where(.mf-cloud-detail-page, [data-hezi-module-overlay="mf_cloud"]) .main-card .manage-content .el-row .el-col:nth-child(3) .manage-item {
+    float: none !important;
+  }
+  :where([data-hezi-module="mf_cloud"]).template .main-card .card-top .tabs {
+    width: calc(var(--mf-cloud-viewport-unit) * 6.5);
+  }
+  :where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r .r-t .r-t-r .help {
+    width: calc(var(--mf-cloud-viewport-unit) * 0.24);
+    height: calc(var(--mf-cloud-viewport-unit) * 0.24);
+  }
+  :where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation {
+    width: calc(var(--mf-cloud-viewport-unit) * 6.5);
+  }
+  :where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-operation .operation-row2 {
+    flex-wrap: wrap;
+  }
+  :where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg {
+    display: block;
+  }
+  :where([data-hezi-module="mf_cloud"]).template .main-card .card-top .top-msg .msg-r {
+    margin-top: 20px;
+  }
+}

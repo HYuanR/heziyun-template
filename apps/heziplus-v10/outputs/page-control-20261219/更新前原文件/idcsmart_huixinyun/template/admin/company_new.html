@@ -1,0 +1,591 @@
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/company_new.css?v=arco-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="document newscreat company-page" v-cloak>
+  <ha-content class="company-content">
+
+    <!-- 页面头部 -->
+    <header class="page-header">
+      <div class="huixin-page-heading">
+        <ha-home-back></ha-home-back>
+        <div>
+          <h1 class="page-title">公司信息管理</h1>
+          <p class="page-description">
+            维护公司介绍、发展历程和荣誉资质。
+          </p>
+        </div>
+      </div>
+
+      <div class="page-actions">
+        <ha-button
+          v-if="Number(activeTab) === 1"
+          theme="primary"
+          :loading="baseSaving"
+          :disabled="baseLoading || !baseChanged"
+          @click="updateCompanyBases"
+        >
+          保存基本信息
+        </ha-button>
+      </div>
+    </header>
+
+    <!-- 主内容 -->
+    <section class="content-panel">
+      <ha-tabs
+        :value="activeTab"
+        @change="changeTabs"
+      >
+        <!-- 公司基本信息 -->
+        <ha-tab-panel :key="1" title="公司基本信息">
+          <ha-loading
+            :loading="baseLoading"
+            text="加载公司信息中..."
+          >
+            <div class="tab-body base-tab">
+              <div class="section-heading">
+                <div>
+                  <div class="section-title">介绍内容</div>
+                  <div class="section-description">
+                    配置公司介绍页顶部标题和说明内容。
+                  </div>
+                </div>
+
+                <span
+                  class="save-state"
+                  :class="{ changed: baseChanged }"
+                >
+                  <span class="state-dot"></span>
+                  {{ baseChanged ? '有未保存修改' : '已保存' }}
+                </span>
+              </div>
+
+              <div class="form-grid two-column">
+                <div class="form-item">
+                  <label class="form-label">介绍标题</label>
+                  <ha-input
+                    v-model="companyBase.title"
+                    placeholder="请输入公司介绍标题"
+                  ></ha-input>
+                </div>
+
+                <div class="form-item">
+                  <label class="form-label">介绍内容</label>
+                  <ha-input
+                    v-model="companyBase.tips"
+                    placeholder="请输入公司介绍内容"
+                  ></ha-input>
+                </div>
+              </div>
+
+              <div class="section-divider"></div>
+
+              <div class="section-heading compact">
+                <div>
+                  <div class="section-title">基础数据</div>
+                  <div class="section-description">
+                    用于展示企业规模、服务能力等四组核心信息。
+                  </div>
+                </div>
+              </div>
+
+              <div class="metric-grid">
+                <article
+                  v-for="index in 4"
+                  :key="'metric-' + index"
+                  class="metric-item"
+                >
+                  <div class="metric-index">0{{ index }}</div>
+
+                  <div class="metric-fields">
+                    <div class="form-item">
+                      <label class="form-label">
+                        数据标题 {{ index }}
+                      </label>
+                      <ha-input
+                        v-model="companyBase['param_tit' + index]"
+                        :placeholder="'请输入第 ' + index + ' 组标题'"
+                      ></ha-input>
+                    </div>
+
+                    <div class="form-item">
+                      <label class="form-label">
+                        数据说明 {{ index }}
+                      </label>
+                      <ha-input
+                        v-model="companyBase['param_tips' + index]"
+                        :placeholder="'请输入第 ' + index + ' 组说明'"
+                      ></ha-input>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="section-divider"></div>
+
+              <div class="section-heading compact">
+                <div>
+                  <div class="section-title">公司环境图片</div>
+                  <div class="section-description">
+                    建议上传清晰的办公环境或团队图片。
+                  </div>
+                </div>
+              </div>
+
+              <div class="image-setting">
+                <div class="image-preview">
+                  <img
+                    v-if="companyBase.img && !baseImageBroken"
+                    :src="companyBase.img"
+                    alt="公司环境图片"
+                    @error="baseImageBroken = true"
+                  >
+                  <div v-else class="image-placeholder">
+                    暂未上传公司环境图片
+                  </div>
+                </div>
+
+                <div class="image-control">
+                  <div class="form-item">
+                    <label class="form-label">图片地址</label>
+                    <ha-input
+                      v-model="companyBase.img"
+                      @change="baseImageBroken = false"
+                      placeholder="上传后自动填写，也可以手动输入图片地址"
+                    ></ha-input>
+                  </div>
+
+                  <ha-upload
+                    v-model="baseImageFiles"
+                    theme="image"
+                    :max="1"
+                    :multiple="false"
+                    :action="uploadUrl"
+                    :headers="uploadHeaders"
+                    accept="image/*"
+                    @success="uploadSuccess"
+                    @remove="removeBaseImage"
+                  >
+                    <ha-button
+                      theme="primary"
+                      variant="outline"
+                    >
+                      上传环境图片
+                    </ha-button>
+                  </ha-upload>
+                </div>
+              </div>
+
+              <div class="base-footer">
+                <div class="footer-note">
+                  修改后需要点击保存才会同步到前台。
+                </div>
+
+                <div class="footer-actions">
+                  <ha-button
+                    theme="default"
+                    variant="outline"
+                    :disabled="baseLoading || baseSaving || !baseChanged"
+                    @click="restoreCompanyBase"
+                  >
+                    撤销修改
+                  </ha-button>
+
+                  <ha-button
+                    theme="primary"
+                    :loading="baseSaving"
+                    :disabled="baseLoading || !baseChanged"
+                    @click="updateCompanyBases"
+                  >
+                    保存设置
+                  </ha-button>
+                </div>
+              </div>
+            </div>
+          </ha-loading>
+        </ha-tab-panel>
+
+        <!-- 公司荣誉之路 -->
+        <ha-tab-panel :key="2" title="公司荣誉之路">
+          <div class="tab-body">
+            <div class="list-toolbar">
+              <div>
+                <div class="section-title">发展历程</div>
+                <div class="section-description">
+                  按时间维护公司重要事件和阶段成果。
+                </div>
+              </div>
+
+              <div class="toolbar-actions">
+                <span class="total-text">共 {{ timeCount }} 条</span>
+
+                <ha-button
+                  theme="default"
+                  variant="outline"
+                  size="small"
+                  :loading="timeLoading"
+                  @click="refreshTimeList"
+                >
+                  刷新
+                </ha-button>
+
+                <ha-button
+                  theme="primary"
+                  size="small"
+                  @click="openTimeDialog"
+                >
+                  添加荣誉
+                </ha-button>
+              </div>
+            </div>
+
+            <div class="table-shell">
+              <ha-table
+                row-key="id"
+                :data="timeData"
+                :columns="timeColumns"
+                :loading="timeLoading"
+                lazy-load
+              >
+                <template #title="slotProps">
+                  <div class="title-cell">
+                    <div class="title-main">
+                      {{ slotProps.row.title || '-' }}
+                    </div>
+                    <div class="title-sub">
+                      ID：{{ slotProps.row.id }}
+                    </div>
+                  </div>
+                </template>
+
+                <template #tips="slotProps">
+                  <div
+                    class="ellipsis-text"
+                    :title="slotProps.row.tips || ''"
+                  >
+                    {{ slotProps.row.tips || '未填写' }}
+                  </div>
+                </template>
+
+                <template #op="slotProps">
+                  <div class="table-actions">
+                    <ha-button
+                      theme="primary"
+                      variant="text"
+                      size="small"
+                      @click="editorTimeParams(slotProps.row)"
+                    >
+                      编辑
+                    </ha-button>
+
+                    <ha-popconfirm
+                      content="删除后无法恢复，确认删除吗？"
+                      @confirm="delCompanyTimes(slotProps.row.id)"
+                    >
+                      <ha-button
+                        theme="danger"
+                        variant="text"
+                        size="small"
+                        :loading="Boolean(deletingTimeIds[slotProps.row.id])"
+                      >
+                        删除
+                      </ha-button>
+                    </ha-popconfirm>
+                  </div>
+                </template>
+
+                <template #empty>
+                  <div class="empty-state">
+                    <div class="empty-title">暂无发展历程</div>
+                    <div class="empty-description">
+                      点击“添加荣誉”创建第一条记录。
+                    </div>
+                  </div>
+                </template>
+              </ha-table>
+            </div>
+
+            <div class="pagination-wrap">
+              <ha-pagination
+                :current="timePages"
+                :total="timeCount"
+                :page-size="timePageSize"
+                :page-size-options="[5, 10, 20, 50]"
+                show-jumper
+                show-page-size
+                @change="page"
+              ></ha-pagination>
+            </div>
+          </div>
+        </ha-tab-panel>
+
+        <!-- 公司荣誉资质 -->
+        <ha-tab-panel :key="3" title="公司荣誉资质">
+          <div class="tab-body">
+            <div class="list-toolbar">
+              <div>
+                <div class="section-title">荣誉资质</div>
+                <div class="section-description">
+                  管理证书、奖项和企业资质图片。
+                </div>
+              </div>
+
+              <div class="toolbar-actions">
+                <span class="total-text">共 {{ certCount }} 条</span>
+
+                <ha-button
+                  theme="default"
+                  variant="outline"
+                  size="small"
+                  :loading="certLoading"
+                  @click="refreshCertList"
+                >
+                  刷新
+                </ha-button>
+
+                <ha-button
+                  theme="primary"
+                  size="small"
+                  @click="openCertDialog"
+                >
+                  添加荣誉资质
+                </ha-button>
+              </div>
+            </div>
+
+            <div class="table-shell">
+              <ha-table
+                row-key="id"
+                :data="certData"
+                :columns="certColumns"
+                :loading="certLoading"
+                lazy-load
+              >
+                <template #title="slotProps">
+                  <div class="title-cell">
+                    <div class="title-main">
+                      {{ slotProps.row.title || '-' }}
+                    </div>
+                    <div class="title-sub">
+                      ID：{{ slotProps.row.id }}
+                    </div>
+                  </div>
+                </template>
+
+                <template #tips="slotProps">
+                  <div
+                    class="ellipsis-text"
+                    :title="slotProps.row.tips || ''"
+                  >
+                    {{ slotProps.row.tips || '未填写' }}
+                  </div>
+                </template>
+
+                <template #image="slotProps">
+                  <div class="certificate-thumb">
+                    <img
+                      v-if="slotProps.row.img && !brokenCertImages[slotProps.row.id]"
+                      :src="slotProps.row.img"
+                      :alt="slotProps.row.title || '荣誉资质'"
+                      @error="markCertImageBroken(slotProps.row.id)"
+                    >
+                    <span v-else>无图</span>
+                  </div>
+                </template>
+
+                <template #op="slotProps">
+                  <div class="table-actions">
+                    <ha-button
+                      theme="primary"
+                      variant="text"
+                      size="small"
+                      @click="editorCertParams(slotProps.row)"
+                    >
+                      编辑
+                    </ha-button>
+
+                    <ha-popconfirm
+                      content="删除后无法恢复，确认删除吗？"
+                      @confirm="delCompanyCerts(slotProps.row.id)"
+                    >
+                      <ha-button
+                        theme="danger"
+                        variant="text"
+                        size="small"
+                        :loading="Boolean(deletingCertIds[slotProps.row.id])"
+                      >
+                        删除
+                      </ha-button>
+                    </ha-popconfirm>
+                  </div>
+                </template>
+
+                <template #empty>
+                  <div class="empty-state">
+                    <div class="empty-title">暂无荣誉资质</div>
+                    <div class="empty-description">
+                      点击“添加荣誉资质”上传第一份证书。
+                    </div>
+                  </div>
+                </template>
+              </ha-table>
+            </div>
+
+            <div class="pagination-wrap">
+              <ha-pagination
+                :current="certPages"
+                :total="certCount"
+                :page-size="certPageSize"
+                :page-size-options="[5, 10, 20, 50]"
+                show-jumper
+                show-page-size
+                @change="pageCert"
+              ></ha-pagination>
+            </div>
+          </div>
+        </ha-tab-panel>
+      </ha-tabs>
+    </section>
+
+    <!-- 发展历程弹窗 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="timeVisible"
+      :header="timeDialogTitle"
+      width="560px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="closeTimePop"
+    >
+      <div class="dialog-form">
+        <div class="dialog-form-item">
+          <label class="dialog-label is-required">所属日期</label>
+          <ha-input
+            v-model.trim="timeParam.date"
+            placeholder="例如：2026 或 2026-07"
+          ></ha-input>
+        </div>
+
+        <div class="dialog-form-item">
+          <label class="dialog-label is-required">荣誉标题</label>
+          <ha-input
+            v-model.trim="timeParam.title"
+            placeholder="请输入荣誉标题"
+          ></ha-input>
+        </div>
+
+        <div class="dialog-form-item">
+          <label class="dialog-label">荣誉描述</label>
+          <ha-textarea
+            v-model="timeParam.tips"
+            :autosize="{ minRows: 4, maxRows: 8 }"
+            placeholder="请输入荣誉描述"
+          ></ha-textarea>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          :disabled="timeSubmitting"
+          @click="timeVisible = false"
+        >
+          取消
+        </ha-button>
+
+        <ha-button
+          theme="primary"
+          :loading="timeSubmitting"
+          @click="addCompanyTimes"
+        >
+          {{ timeParam.id ? '保存修改' : '确认添加' }}
+        </ha-button>
+      </div>
+    </ha-dialog>
+
+    <!-- 荣誉资质弹窗 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="certVisible"
+      :header="certDialogTitle"
+      width="620px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="closeCertPop"
+    >
+      <div class="dialog-form">
+        <div class="dialog-form-item">
+          <label class="dialog-label is-required">荣誉标题</label>
+          <ha-input
+            v-model.trim="certParam.title"
+            placeholder="请输入荣誉资质标题"
+          ></ha-input>
+        </div>
+
+        <div class="dialog-form-item">
+          <label class="dialog-label">荣誉描述</label>
+          <ha-textarea
+            v-model="certParam.tips"
+            :autosize="{ minRows: 3, maxRows: 6 }"
+            placeholder="请输入荣誉资质说明"
+          ></ha-textarea>
+        </div>
+
+        <div class="dialog-form-item">
+          <label class="dialog-label is-required">资质图片</label>
+
+          <div class="certificate-upload">
+            <ha-input
+              v-model="certParam.img"
+              placeholder="上传后自动填写，也可以手动输入图片地址"
+            ></ha-input>
+
+            <ha-upload
+              v-model="certImageFiles"
+              theme="image"
+              :max="1"
+              :multiple="false"
+              :action="uploadUrl"
+              :headers="uploadHeaders"
+              accept="image/*"
+              @success="uploadSuccessCert"
+              @remove="removeCertImage"
+            >
+              <ha-button
+                theme="primary"
+                variant="outline"
+              >
+                上传资质图片
+              </ha-button>
+            </ha-upload>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          :disabled="certSubmitting"
+          @click="certVisible = false"
+        >
+          取消
+        </ha-button>
+
+        <ha-button
+          theme="primary"
+          :loading="certSubmitting"
+          @click="addCompanyCerts"
+        >
+          {{ certParam.id ? '保存修改' : '确认添加' }}
+        </ha-button>
+      </div>
+    </ha-dialog>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/company_new.js?v=arco-desc-1"></script>

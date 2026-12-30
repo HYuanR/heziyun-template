@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<script data-hezi-theme-init>(function(){var mode='light';try{if(localStorage.getItem('hezi.theme.mode')==='dark')mode='dark'}catch(e){}var root=document.documentElement;root.dataset.theme=mode;root.style.colorScheme=mode;if(mode==='dark')root.style.backgroundColor='#101218';function apply(){if(document.body)document.body.setAttribute('arco-theme',root.dataset.theme||mode)}apply();if(!document.body)document.addEventListener('DOMContentLoaded',apply,{once:true})})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {php}
+    $seoTitle = $data['seo']['title'] ?? $data['title'] ?? '';
+    $seoDescription = $data['seo']['description'] ?? $data['description'] ?? '';
+    {/php}
+    <title>{$seoTitle}</title>
+    <meta name="description" content="{$seoDescription}">
+    <meta name="robots" content="{$data.seo.robots|default='index, follow'}">
+    {if condition="!empty($data['seo']['canonical'])"}
+    <link rel="canonical" href="{$data.seo.canonical}">
+    <meta property="og:url" content="{$data.seo.canonical}">
+    {/if}
+    <meta property="og:type" content="{$data.seo.type|default='website'}">
+    <meta property="og:title" content="{$seoTitle}">
+    <meta property="og:description" content="{$seoDescription}">
+    <meta property="og:site_name" content="{$data.footer.webname|default=''}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{$seoTitle}">
+    <meta name="twitter:description" content="{$seoDescription}">
+    {if condition="!empty($data['seo']['image'])"}
+    <meta property="og:image" content="{$data.seo.image}">
+    <meta name="twitter:image" content="{$data.seo.image}">
+    {/if}
+    {if condition="!empty($data['seo']['json_ld'])"}
+    <script type="application/ld+json">{$data.seo.json_ld|raw}</script>
+    {/if}
+
+    <!--  全局添加代码  -->
+    {$data.globalcode.statistics_code|raw}
+
+    <!-- 预加载logo图片 -->
+    <link rel="preload" href="{$data.domain}{$data.footer.logo1}" as="image">
+
+    <script type="module" crossorigin src="/web/HeziPlus/assets/js/BXDVT1eE-e3881d44.js"></script>
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/6-NBx5UA-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DfMDLrgs-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/lVLBnnDO-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/kdsfJmNY-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/bQUe9efp-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/I-XxKrf2-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DXuwTXAu-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BjLvpT3a-e3881d44.js">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/D1MXcGsK-e3881d44.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BqxO6TXa-e3881d44.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/D_qKfnB0-e3881d44.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BUpzAVLi-e3881d44.css">
+</head>
+        <div id="header"></div>

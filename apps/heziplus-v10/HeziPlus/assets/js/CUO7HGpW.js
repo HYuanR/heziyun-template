@@ -1,0 +1,1 @@
+import{a1 as t}from"./CBF1TxRe.js";import{i}from"./DULXeX8l.js";import{i as o}from"./BPfgEYEI.js";function s(s,e="#app",r){const m=t(s);m.use(o),m.directive("intersect",i),r&&m.directive("skeleton",r),m.mount(e)}export{s as m};

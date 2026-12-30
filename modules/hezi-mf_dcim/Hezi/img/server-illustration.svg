@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200" viewBox="2 -11 244 244" fill="none" role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">三层云服务器</title>
+  <desc id="description">三层机箱右侧的格栅向外排出淡灰色气流，风迹逐渐扩散。顶盖下的风扇转动，金属后缘有轻微热扰动。上层机箱升起时露出蓝色数据板。</desc>
+  <style>
+    .upper-unit { animation: open-rack 4.2s ease-in-out infinite; }
+    .data-plane { animation: lift-plane 4.2s ease-in-out infinite; }
+    .signal { animation: transfer 4.2s linear infinite; }
+    .fan-rotor { transform-origin: 0 0; animation: blower-spin 1.6s linear infinite; }
+    .fan-right { animation-duration: 1.47s; animation-delay: -.34s; }
+    .exhaust-flow { animation: side-draft 1.35s linear infinite; }
+    .exhaust-middle { animation-duration: 1.56s; animation-delay: -.87s; }
+    .exhaust-lower { animation-duration: 1.72s; animation-delay: -.38s; }
+    @keyframes side-draft { to { transform: translateX(40px); } }
+    @keyframes blower-spin { to { transform: rotate(360deg); } }
+    @keyframes open-rack {
+      0%, 100% { transform: translateY(0); }
+      39%, 58% { transform: translateY(-29px); }
+      94% { transform: translateY(0); }
+    }
+    @keyframes lift-plane {
+      0%, 12%, 86%, 100% { transform: translateY(0); }
+      44%, 57% { transform: translateY(-12px); }
+    }
+    @keyframes transfer {
+      0%, 21% { stroke-dashoffset: 21; opacity: 0; }
+      29% { opacity: 1; }
+      67% { stroke-dashoffset: -100; opacity: 1; }
+      72%, 100% { stroke-dashoffset: -100; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .upper-unit, .data-plane, .signal, .fan-rotor, .exhaust-flow { animation: none; }
+      .upper-unit { transform: translateY(-16px); }
+      .data-plane { transform: translateY(-5px); }
+      .signal, .heat-shimmer, .side-exhaust { display: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="lid" x2=".85" y2="1">
+      <stop stop-color="#E6F0FA"/>
+      <stop offset=".56" stop-color="#CBDEEF"/>
+      <stop offset="1" stop-color="#AAC3DD"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2=".78" y2="1">
+      <stop stop-color="#FFFFFF"/><stop offset=".7" stop-color="#EDF3FA"/><stop offset="1" stop-color="#D1DDEC"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="1" x2=".9" y2="0">
+      <stop stop-color="#8CA5C5"/><stop offset=".6" stop-color="#B2C7DF"/><stop offset="1" stop-color="#D6E3F1"/>
+    </linearGradient>
+    <linearGradient id="bay" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#253B59"/><stop offset="1" stop-color="#49617D"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="70" y1="92" x2="161" y2="136" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AEF6FF"/><stop offset=".55" stop-color="#60CBFF"/><stop offset="1" stop-color="#2779EC"/>
+    </linearGradient>
+    <filter id="shadow" x="-22%" y="-45%" width="144%" height="190%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <!-- A seamless tile moves through a fixed, feathered outlet. -->
+    <filter id="air-texture" filterUnits="userSpaceOnUse" x="0" y="0" width="40" height="36" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055 .14" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .46  0 0 0 0 .48  0 0 0 0 .49  2.7 0 0 0 -.82"/>
+    </filter>
+    <pattern id="moving-air" width="40" height="36" patternUnits="userSpaceOnUse">
+      <rect width="40" height="36" fill="white" filter="url(#air-texture)"/>
+    </pattern>
+    <rect id="air-sheet" x="-44" y="-18" width="110" height="42" fill="url(#moving-air)" opacity=".55"/>
+    <linearGradient id="jet-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="0">
+      <stop stop-color="white" stop-opacity=".12"/>
+      <stop offset=".24" stop-color="white" stop-opacity=".68"/>
+      <stop offset=".51" stop-color="white" stop-opacity=".62"/>
+      <stop offset=".78" stop-color="white" stop-opacity=".36"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft-jet" filterUnits="userSpaceOnUse" x="-4" y="-16" width="70" height="36">
+      <feGaussianBlur stdDeviation="1.3"/>
+    </filter>
+    <mask id="exhaust-profile" maskUnits="userSpaceOnUse" x="-4" y="-16" width="70" height="36">
+      <g fill="url(#jet-fade)" filter="url(#soft-jet)">
+        <path d="M0-1C12 1 20 5 30 4 42 3 51-2 61-6V9C48 13 37 14 26 10 16 7 8 4 0 1Z"/>
+        <path d="M13-9C24-7 31-5 39-6c8-1 15-5 22-8v11c-9 4-18 5-26 3-8-2-15-5-22-7Z" opacity=".74"/>
+      </g>
+    </mask>
+    <g id="lid-panel">
+      <path d="M22 69 87 25 216 62" stroke="#BACCDC" stroke-linejoin="round"/>
+      <g transform="matrix(1 .287 -.72 .487 87 25)">
+        <rect x="2" y="2" width="125" height="86" rx="4" fill="url(#lid)" stroke="#B4C9DE" stroke-width="1.2"/>
+        <path d="M3 79V7q0-4 4-4h114" stroke="#F5FAFF" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    </g>
+    <radialGradient id="plume-falloff">
+      <stop offset=".44" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="warm-air" maskUnits="userSpaceOnUse" x="86" y="20" width="80" height="54">
+      <ellipse cx="126" cy="44" rx="38" ry="23" fill="url(#plume-falloff)"/>
+    </mask>
+    <filter id="refract" filterUnits="userSpaceOnUse" x="84" y="14" width="86" height="94" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".058 .09" numOctaves="1" stitchTiles="stitch" x="84" y="14" width="86" height="32"/>
+      <feTile x="84" y="14" width="86" height="94"/>
+      <feOffset result="rising-air">
+        <animate attributeName="dy" from="0" to="-32" dur="1.86s" repeatCount="indefinite"/>
+      </feOffset>
+      <feDisplacementMap in="SourceGraphic" in2="rising-air" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="lid-slots" d="M30 34v17 M39 28v29 M48 27v31 M57 31v23 M71 31v23 M80 27v31 M89 28v29 M98 34v17"/>
+    <mask id="grille-openings" maskUnits="userSpaceOnUse" x="25" y="22" width="80" height="42">
+      <use xlink:href="#lid-slots" stroke="white" stroke-width="6.5" stroke-linecap="round"/>
+    </mask>
+    <g id="fan-blade">
+      <path d="M1-3c2-5 4-11 10-13a19.5 19.5 0 0 1 7 9C11-8 7-5 3 0Z" fill="#8399A7"/>
+      <path d="M2-3c3-6 5-11 9-13" stroke="#B5C5CE" stroke-width="1.1"/>
+    </g>
+    <g id="impeller">
+      <use xlink:href="#fan-blade"/>
+      <use xlink:href="#fan-blade" transform="rotate(72)"/>
+      <use xlink:href="#fan-blade" transform="rotate(144)"/>
+      <use xlink:href="#fan-blade" transform="rotate(216)"/>
+      <use xlink:href="#fan-blade" transform="rotate(288)"/>
+      <circle r="4.2" fill="#63798B"/>
+      <circle r="1.5" fill="#A8BAC5"/>
+    </g>
+    <g id="chassis">
+      <path d="M22 69 87 25 216 62 151 106Z" fill="#E4EDF6" stroke="#CBDAE9" stroke-linejoin="round"/>
+      <path d="m22 69 129 37v28L24 98q-2-.6-2-3Z" fill="url(#face)" stroke="#BCCADB" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="m151 106 65-44v25q0 2-2 3l-63 44Z" fill="url(#side)" stroke="#9AAEC7" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="m23 70 127 36.5v1.5L23 71.5Z" fill="#FFFFFF"/>
+      <path d="m24 95 126 36" stroke="#CDD9E7" stroke-width="1.2"/>
+      <g transform="matrix(1 .287 0 1 28 76)">
+        <rect x="0" y="0" width="90" height="16" rx="2.5" fill="#B1C2D5"/>
+        <rect x="1" y="1" width="88" height="13.5" rx="1.8" fill="url(#bay)"/>
+        <path d="M45 2v11" stroke="#172C47" stroke-width="1.7"/>
+        <path d="M5.5 5h4v6h-4zm44 0h4v6h-4z" fill="#79BCFF"/>
+        <path d="M14 6h25m19 0h25" stroke="#90A7C2" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M14 9h18m26 0h18" stroke="#637E9B" stroke-linecap="round"/>
+        <circle cx="109" cy="7.5" r="4.6" fill="#E7EEF7" stroke="#94AAC4"/>
+        <circle cx="109" cy="7.5" r="1.6" fill="#5C7697"/>
+      </g>
+      <g transform="matrix(1 -.677 0 1 159 105)" stroke="#597695" stroke-width="2.1" stroke-linecap="round">
+        <path d="M4 5v10m5-10v10m5-10v10m5-10v10m5-10v10m5-10v10m5-10v10m5-10v10"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(0 3)">
+  <g transform="translate(0 34)">
+    <path d="m13 139 72-48 143 41-72 49Z" fill="#385170" opacity=".24" filter="url(#shadow)"/>
+    <path d="m12 130 72-48 142 41-72 49Z" fill="#F2F6FC" stroke="#D2DEEB" stroke-linejoin="round"/>
+    <path d="m12 130 142 42v5L12 136Z" fill="#D5E0EC"/>
+    <path d="m154 172 72-49v5l-72 49Z" fill="#9DB1CB"/>
+    <path d="m19 130 66-44 133 38-65 44Z" fill="#91A8BF" opacity=".3" filter="url(#shadow)"/>
+  </g>
+  <use xlink:href="#chassis" y="68"/>
+  <g class="side-exhaust" transform="translate(183 165) scale(.96 .92)" mask="url(#exhaust-profile)" opacity=".85">
+    <use class="exhaust-flow exhaust-lower" xlink:href="#air-sheet"/>
+  </g>
+  <use xlink:href="#chassis" y="34"/>
+  <g class="side-exhaust" transform="translate(183 131)" mask="url(#exhaust-profile)" opacity=".92">
+    <use class="exhaust-flow exhaust-middle" xlink:href="#air-sheet"/>
+  </g>
+  <!-- The stationary socket and the moving plane share the chassis perspective. -->
+  <path d="m32 102 56-38 118 34-56 38Z" fill="#3D5978"/>
+  <path d="m37 102 52-35 112 32-52 34Z" fill="#28476F"/>
+  <g stroke="#839DBA" stroke-width="3" stroke-linecap="round">
+    <path d="M39 103v-23m110 54v-23m52-12V76"/>
+  </g>
+  <g class="data-plane">
+    <path d="m31 101 56-38 120 34-56 39Z" fill="url(#glass)" stroke="#A2EBFA" stroke-width=".8" stroke-linejoin="round"/>
+    <path d="m31 101 120 35v4L31 105Z" fill="#2184E6"/>
+    <path d="m151 136 56-39v4l-56 39Z" fill="#1859AD"/>
+    <g stroke="#DBF8FF" stroke-width="1.2" stroke-linecap="round" opacity=".9">
+      <path d="m48 99 38 11 8-5 38 11m-86-15 41 12 8-5 24 7m12 8 15 4 18-12 15 4 17-12"/>
+    </g>
+    <path d="m33 103 118 34 54-37" stroke="#75DEFF" stroke-width="1.8" stroke-linejoin="round"/>
+    <path class="signal" d="m33 103 118 34 54-37" pathLength="100" stroke="#FFF" stroke-width="3.8" stroke-dasharray="21 140" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g class="upper-unit">
+  <use xlink:href="#chassis"/>
+  <g class="side-exhaust" transform="translate(183 97)" mask="url(#exhaust-profile)">
+    <use class="exhaust-flow" xlink:href="#air-sheet"/>
+  </g>
+  <use xlink:href="#lid-panel"/>
+  <g class="heat-shimmer" mask="url(#warm-air)">
+    <use xlink:href="#lid-panel" filter="url(#refract)"/>
+  </g>
+  <g transform="matrix(1 .287 -.72 .487 87 25)" stroke-linecap="round">
+    <use xlink:href="#lid-slots" transform="translate(0 1.5)" stroke="#F1F6FA" stroke-width="7"/>
+    <use xlink:href="#lid-slots" stroke="#2C4151" stroke-width="6.5"/>
+    <g mask="url(#grille-openings)">
+      <g transform="translate(43.5 43)">
+        <g class="fan-rotor"><use xlink:href="#impeller"/></g>
+      </g>
+      <g transform="translate(84.5 43)">
+        <g class="fan-rotor fan-right"><use xlink:href="#impeller"/></g>
+      </g>
+    </g>
+  </g>
+  <g transform="matrix(1 .287 0 1 28 76)">
+    <circle cx="109" cy="7.5" r="3.1" fill="#65D9F0" opacity=".38"/>
+    <circle cx="109" cy="7.5" r="1.7" fill="#A2FBFF"/>
+  </g>
+  </g>
+  </g>
+</svg>

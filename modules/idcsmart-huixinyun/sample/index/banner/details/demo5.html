@@ -1,0 +1,42 @@
+<div class="enterprise-detail">
+    <span class="enterprise-detail__line"></span>
+    <p>
+        为企业提供稳定、灵活、可持续演进的数字化基础设施，
+        让团队专注业务创新，把复杂的底层运维交给我们。
+    </p>
+</div>
+
+<style>
+    .enterprise-detail {
+        display: flex;
+        align-items: stretch;
+        gap: 13px;
+        max-width: 780px;
+    }
+
+    .enterprise-detail__line {
+        flex: 0 0 auto;
+        width: 3px;
+        background: #252b37;
+        border-radius: 999px;
+    }
+
+    .enterprise-detail p {
+        margin: 0;
+        color: #535862;
+        font-size: 15px;
+        line-height: 1.9;
+        letter-spacing: 0.1px;
+    }
+
+    @media (max-width: 600px) {
+        .enterprise-detail {
+            gap: 10px;
+        }
+
+        .enterprise-detail p {
+            font-size: 14px;
+            line-height: 1.75;
+        }
+    }
+</style>

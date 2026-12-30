@@ -1,0 +1,75 @@
+<div class="enterprise-title">
+    为企业增长提供
+    <strong>可靠底座</strong>
+</div>
+
+<style>
+.enterprise-title {
+    --title-color: #182230;
+    --title-primary: #1769e0;
+
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding: 0 0 12px;
+
+    color: var(--title-color);
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+/* 关键词强调 */
+.enterprise-title strong {
+    position: relative;
+    color: var(--title-primary);
+    font-weight: 800;
+}
+
+/* 关键词下方短线 */
+.enterprise-title strong::after {
+    position: absolute;
+    right: 2px;
+    bottom: -8px;
+    width: 46px;
+    height: 3px;
+
+    background: var(--title-primary);
+    border-radius: 10px;
+
+    content: "";
+}
+
+/* 标题整体底部浅线 */
+.enterprise-title::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(23, 105, 224, 0.2),
+        rgba(23, 105, 224, 0)
+    );
+
+    content: "";
+}
+
+@media (max-width: 600px) {
+    .enterprise-title {
+        padding-bottom: 10px;
+        font-size: 28px;
+        line-height: 1.3;
+        letter-spacing: -1px;
+    }
+
+    .enterprise-title strong::after {
+        bottom: -6px;
+        width: 36px;
+        height: 2px;
+    }
+}
+</style>

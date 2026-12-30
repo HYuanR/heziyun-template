@@ -1,0 +1,136 @@
+.news-list-page .seo-content {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    min-height: min(790px, 100vh);
+    background-color: #fff;
+    /* padding-top: 30px; */
+    /* padding-left: 30px; */
+    padding: 30px;
+}
+
+.news-list-heading, .news-list-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.news-list-heading { justify-content: space-between; }
+.news-list-heading .title { width: auto; margin: 0; }
+.news-list-page .headers .arco-table { width: 100%; min-width: 0; }
+@media (max-width: 768px) {
+    .news-list-page .seo-content { padding: 16px; }
+    .news-list-page .headers .arco-table-content table { min-width: 740px; }
+}
+
+.name {
+    width: 100px;
+}
+
+.phone {
+    width: 100px;
+}
+
+.headers {
+    /* width: 710px; */
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.keyword {
+    margin-bottom: 20px;
+}
+
+.keyword .keyword-input {
+    width: 710px;
+}
+
+.describe .describe-input {
+    width: 710px;
+}
+
+.tips {
+    margin-top: 30px;
+    font-size: 14px;
+    color: var(--color-text-3);
+}
+
+.title {
+    width: 100%;
+    margin: 0 auto;
+    /* border-bottom: 1px solid #999; */
+    padding-bottom: 12px;
+    padding-left: 6px;
+    font-size: 18px;
+}
+
+.imggg {
+    width: 290px;
+}
+
+.preview_img {
+    height: 100px;
+}
+
+.editBanner {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.editBanner_title {
+    font-size: 14px;
+    width: 50px;
+}
+
+.arco-table table {
+    overflow: hidden;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+    border: 1.5px solid rgb(229, 231, 235);
+}
+
+.arco-table td,
+.arco-table th {
+    font-size: 14.5px;
+    overflow: hidden;
+}
+
+.arco-table-body tr {
+    background-color: #F9FAFB;
+    transition: background-color .18s ease;
+}
+
+.arco-table-body tr:nth-child(2n+1) {
+    background-color: #fff;
+}
+
+.arco-table-body tr:hover {
+    background-color: #728daf14;
+}
+
+.arco-table table .arco-table-header tr th {
+    background-color: #F9FAFB;
+    color: #4B5563;
+}
+
+.arco-table-body tr:last-child td {
+    border-bottom: none;
+}
+
+.arco-table td {
+    color: #3f3e3c;
+}
+.Hui-hover div {
+    
+    transition: opacity .18s ease;
+    display: flex;
+    align-items: center;
+}
+.Hui-hover div:hover {
+    opacity: 0.5;
+}

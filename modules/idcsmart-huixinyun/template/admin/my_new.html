@@ -1,0 +1,253 @@
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/my_new.css?v=layout-1220-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=layout-1220-1">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="huixin-module-page document group my-page" v-cloak>
+  <ha-content class="my-content">
+    <div class="huixin-back-row">
+      <ha-home-back></ha-home-back>
+    </div>
+
+    <!-- 页面头部 -->
+    <!-- <header class="page-header">
+      <div>
+        <h1 class="page-title">个人中心页面配置</h1>
+        <p class="page-description">
+          维护页面介绍、服务承诺和二维码图片。
+        </p>
+      </div>
+
+      <div class="page-actions">
+        <span
+          class="save-state"
+          :class="{ changed: hasUnsavedChanges }"
+        >
+          <span class="state-dot"></span>
+          {{ hasUnsavedChanges ? '有未保存修改' : '配置已保存' }}
+        </span>
+
+      </div>
+    </header> -->
+
+    <ha-loading
+      :loading="loading"
+      text="加载页面配置中..."
+    >
+      <main class="settings-panel">
+
+        <!-- 基本信息 -->
+        <section class="settings-section">
+          <div class="section-index">01</div>
+
+          <div class="section-content">
+            <div class="section-heading">
+              <div>
+                <div class="section-title">基本信息</div>
+                <div class="section-description">
+                  设置二维码或图片在前台展示时使用的名称。
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-item">
+                <label class="form-label">图片名称</label>
+                <ha-input
+                  v-model="formData.introduce"
+                  placeholder="请输入图片名称"
+                ></ha-input>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 介绍信息 -->
+        <section class="settings-section">
+          <div class="section-index">02</div>
+
+          <div class="section-content">
+            <div class="section-heading">
+              <div>
+                <div class="section-title">介绍信息</div>
+                <div class="section-description">
+                  三条介绍内容会按照前台既定顺序展示。
+                </div>
+              </div>
+            </div>
+
+            <div class="intro-list">
+              <div
+                v-for="index in 3"
+                :key="'intro-' + index"
+                class="intro-item"
+              >
+                <div class="intro-order">{{ index }}</div>
+
+                <div class="intro-field">
+                  <label class="form-label">
+                    介绍 {{ index }}
+                  </label>
+
+                  <ha-input
+                    v-model="formData['tips' + index]"
+                    :placeholder="'请输入第 ' + index + ' 条介绍内容'"
+                  ></ha-input>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 服务承诺 -->
+        <section class="settings-section">
+          <div class="section-index">03</div>
+
+          <div class="section-content">
+            <div class="section-heading">
+              <div>
+                <div class="section-title">服务承诺</div>
+                <div class="section-description">
+                  用简洁文字说明服务原则或售后承诺。
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-item">
+                <label class="form-label">承诺内容</label>
+
+                <ha-textarea
+                  v-model="formData.commitment"
+                  :autosize="{ minRows: 3, maxRows: 6 }"
+                  placeholder="请输入服务承诺"
+                ></ha-textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 二维码图片 -->
+        <section class="settings-section">
+          <div class="section-index">04</div>
+
+          <div class="section-content">
+            <div class="section-heading">
+              <div>
+                <div class="section-title">二维码图片</div>
+                <div class="section-description">
+                  建议上传正方形高清二维码，确保手机端能够正常识别。
+                </div>
+              </div>
+            </div>
+
+            <div class="image-setting">
+              <div class="image-preview">
+                <img
+                  v-if="formData.img && !imageBroken"
+                  :src="formData.img"
+                  alt="二维码图片"
+                  @error="imageBroken = true"
+                >
+
+                <div v-else class="image-placeholder">
+                  <div class="placeholder-mark">QR</div>
+                  <div>暂未上传二维码图片</div>
+                </div>
+              </div>
+
+              <div class="image-control">
+                <div class="form-item">
+                  <label class="form-label">图片地址</label>
+
+                  <ha-input
+                    v-model="formData.img"
+                    @change="imageBroken = false"
+                    placeholder="上传后自动填写，也可以手动输入图片地址"
+                  ></ha-input>
+                </div>
+
+                <div class="upload-actions">
+                  <ha-upload
+                    v-model="imageFiles"
+                    theme="image"
+                    :max="1"
+                    :multiple="false"
+                    :action="uploadUrl"
+                    :headers="uploadHeaders"
+                    accept="image/*"
+                    @success="uploadSuccess"
+                    @remove="removeImage"
+                  >
+                    <ha-button
+                      theme="primary"
+                      variant="outline"
+                    >
+                      上传二维码
+                    </ha-button>
+                  </ha-upload>
+
+                  <ha-button
+                    v-if="formData.img"
+                    theme="danger"
+                    variant="text"
+                    @click="removeImage"
+                  >
+                    删除图片
+                  </ha-button>
+                </div>
+
+                <div class="upload-help">
+                  支持常见图片格式，建议上传留白充足、对比清晰的二维码。
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 吸底保存栏 -->
+      <footer class="sticky-footer">
+        <div class="footer-note">
+          <span
+            class="footer-dot"
+            :class="{ changed: hasUnsavedChanges }"
+          ></span>
+
+          <span v-if="hasUnsavedChanges">
+            当前有未保存的修改。
+          </span>
+          <span v-else>
+            当前配置已与服务器同步。
+          </span>
+        </div>
+
+        <div class="footer-actions">
+          <ha-button
+            theme="default"
+            variant="outline"
+            :disabled="loading || saving || !hasUnsavedChanges"
+            @click="restoreSavedData"
+          >
+            撤销修改
+          </ha-button>
+
+          <ha-button
+            theme="primary"
+            :loading="saving"
+            :disabled="loading || !hasUnsavedChanges"
+            @click="updateGroups"
+          >
+            保存设置
+          </ha-button>
+        </div>
+      </footer>
+    </ha-loading>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/my_new.js?v=arco-1"></script>

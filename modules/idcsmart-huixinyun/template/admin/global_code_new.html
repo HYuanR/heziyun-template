@@ -1,0 +1,204 @@
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/site_content_new.css?v=layout-1220-1">
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/global_code_new.css?v=arco-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=layout-1220-1">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="huixin-module-page document global_code global-code-page" v-cloak>
+  <ha-content class="global-code-content">
+    <div class="huixin-back-row">
+      <ha-home-back></ha-home-back>
+    </div>
+
+    <!-- 安全提示 -->
+    <section class="notice-bar">
+      <div class="notice-mark">!</div>
+      <div class="notice-content">
+        <div class="notice-title">修改前请备份原代码并确认来源</div>
+        <div class="notice-text">
+          保存后，引用全局动画或底部统计的页面将加载新代码。请在测试页面核对显示和性能。未知脚本可能引发 XSS 风险。 <a href="https://www.cnblogs.com/54chensongxia/p/11643787.html" target="_blank">点击了解XSS</a>
+        </div>
+      </div>
+    </section>
+
+    <ha-loading
+      :loading="loading"
+      text="加载全局代码中..."
+    >
+      <section class="editor-panel">
+        <ha-tabs
+          :value="activeTab"
+          @change="changeTab"
+        >
+          <!-- 全局动画代码 -->
+          <ha-tab-panel key="animation">
+            <template #title>
+              <div class="tab-label">
+                <span>全局动画代码</span>
+                <span
+                  v-if="animationChanged"
+                  class="tab-dot"
+                ></span>
+              </div>
+            </template>
+
+            <div class="editor-body">
+              <div class="editor-toolbar">
+                <div>
+                  <div class="editor-title">全局动画代码</div>
+                  <div class="editor-description">
+                    用于前台公共动画、交互脚本或全局样式。
+                  </div>
+                </div>
+
+                <div class="editor-meta">
+                  <span class="code-type">HTML / CSS</span>
+                  <span>{{ animationStats.lines }} 行</span>
+                  <span>{{ animationStats.characters }} 字符</span>
+                </div>
+              </div>
+
+              <div class="code-shell">
+                <div class="code-header">
+                  <div class="code-file">
+                    <span class="file-dot"></span>
+                    global_animation
+                  </div>
+
+                  <span
+                    class="code-status"
+                    :class="{ changed: animationChanged }"
+                  >
+                    {{ animationChanged ? '已修改' : '已保存' }}
+                  </span>
+                </div>
+
+                <ha-textarea
+                  v-model="formData.global_animation"
+                  class="code-textarea"
+                  :autosize="{ minRows: 18, maxRows: 34 }"
+                  placeholder="请输入全局动画代码"
+                  spellcheck="false"
+                ></ha-textarea>
+              </div>
+
+              <div class="editor-footer">
+                <div class="footer-note">
+                  保存时会同时提交两个代码区域的当前内容。
+                </div>
+
+                <div class="footer-actions">
+                  <ha-button
+                    theme="default"
+                    variant="outline"
+                    :disabled="saving || !animationChanged"
+                    @click="restoreCurrentTab"
+                  >
+                    撤销本页修改
+                  </ha-button>
+
+                  <ha-button
+                    theme="primary"
+                    :loading="saving"
+                    :disabled="loading || !hasAnyChanges"
+                    @click="updateGlobalCodes"
+                  >
+                    保存代码
+                  </ha-button>
+                </div>
+              </div>
+            </div>
+          </ha-tab-panel>
+
+          <!-- 底部统计代码 -->
+          <ha-tab-panel key="statistics">
+            <template #title>
+              <div class="tab-label">
+                <span>底部统计代码</span>
+                <span
+                  v-if="statisticsChanged"
+                  class="tab-dot"
+                ></span>
+              </div>
+            </template>
+
+            <div class="editor-body">
+              <div class="editor-toolbar">
+                <div>
+                  <div class="editor-title">底部统计代码</div>
+                  <div class="editor-description">
+                    用于网站统计、访问分析或底部公共脚本。
+                  </div>
+                </div>
+
+                <div class="editor-meta">
+                  <span class="code-type">SCRIPT / HTML</span>
+                  <span>{{ statisticsStats.lines }} 行</span>
+                  <span>{{ statisticsStats.characters }} 字符</span>
+                </div>
+              </div>
+
+              <div class="code-shell">
+                <div class="code-header">
+                  <div class="code-file">
+                    <span class="file-dot"></span>
+                    statistics_code
+                  </div>
+
+                  <span
+                    class="code-status"
+                    :class="{ changed: statisticsChanged }"
+                  >
+                    {{ statisticsChanged ? '已修改' : '已保存' }}
+                  </span>
+                </div>
+
+                <ha-textarea
+                  v-model="formData.statistics_code"
+                  class="code-textarea"
+                  :autosize="{ minRows: 18, maxRows: 34 }"
+                  placeholder="请输入底部统计代码"
+                  spellcheck="false"
+                ></ha-textarea>
+              </div>
+
+              <div class="editor-footer">
+                <div class="footer-note">
+                  统计代码通常包含第三方脚本，请确认域名和来源可信。
+                </div>
+
+                <div class="footer-actions">
+                  <ha-button
+                    theme="default"
+                    variant="outline"
+                    :disabled="saving || !statisticsChanged"
+                    @click="restoreCurrentTab"
+                  >
+                    撤销本页修改
+                  </ha-button>
+
+                  <ha-button
+                    theme="primary"
+                    :loading="saving"
+                    :disabled="loading || !hasAnyChanges"
+                    @click="updateGlobalCodes"
+                  >
+                    保存代码
+                  </ha-button>
+                </div>
+              </div>
+            </div>
+          </ha-tab-panel>
+        </ha-tabs>
+      </section>
+    </ha-loading>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/hx_help.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/global_code_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/legacy_help.js?v=controls-1219-10" data-page="global_code"></script>

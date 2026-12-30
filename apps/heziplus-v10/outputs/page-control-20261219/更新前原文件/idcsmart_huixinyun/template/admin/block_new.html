@@ -1,0 +1,249 @@
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/block_new.css?v=arco-2">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="document newscreat" v-cloak>
+  <ha-content class="block-content">
+
+    <!-- 列表区域 -->
+    <section class="content-panel">
+      <div class="panel-toolbar">
+        <div class="huixin-page-heading">
+          <ha-home-back></ha-home-back>
+          <div>
+            <div class="panel-title">快捷方块列表</div>
+            <div class="panel-subtitle">
+              可拖动调整前台展示顺序，修改完成后将自动同步服务端数据。
+            </div>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <ha-button
+            theme="primary"
+            @click="openVisible"
+          >
+            添加快捷方块
+          </ha-button>
+        </div>
+      </div>
+
+      <div class="sort-notice">
+        <span class="sort-notice-label">排序说明</span>
+        <span>
+          拖动只会改变快捷方块本身的展示顺序，不会修改标题、描述、图标或跳转地址。
+        </span>
+      </div>
+
+      <div class="table-shell">
+        <ha-table
+          :key="'block-table-' + tableKey"
+          row-key="id"
+          :columns="columns"
+          :data="blockList"
+          drag-sort="row-handler"
+          :loading="tableLoading"
+          lazy-load
+          @drag-sort="onDragSort"
+        >
+          <template #drag-col>
+            <span class="drag-handle" title="按住拖动排序">⋮⋮</span>
+          </template>
+
+          <template #img="slotProps">
+            <div class="icon-preview">
+              <img
+                v-if="slotProps.row.img && !brokenImages[slotProps.row.id]"
+                :src="slotProps.row.img"
+                :alt="slotProps.row.title || '快捷方块图标'"
+                @error="markImageError(slotProps.row.id)"
+              >
+              <div v-else class="icon-empty">暂无图标</div>
+            </div>
+          </template>
+
+          <template #title="slotProps">
+            <div class="title-cell">
+              <div class="title-main">{{ slotProps.row.title || '-' }}</div>
+              <div v-if="slotProps.row.url" class="title-sub">
+                {{ slotProps.row.url }}
+              </div>
+            </div>
+          </template>
+
+          <template #tips="slotProps">
+            <span
+              v-if="slotProps.row.tips"
+              class="description-cell"
+              :title="slotProps.row.tips"
+            >
+              {{ slotProps.row.tips }}
+            </span>
+            <span v-else class="empty-text">未填写</span>
+          </template>
+
+          <template #time="slotProps">
+            <span class="time-cell">{{ slotProps.row.time || '-' }}</span>
+          </template>
+
+          <template #op="slotProps">
+            <div class="table-actions">
+              <ha-button
+                theme="primary"
+                variant="text"
+                size="small"
+                @click="details(slotProps.row.id)"
+              >
+                编辑
+              </ha-button>
+
+              <ha-popconfirm
+                content="删除后无法恢复，确认删除吗？"
+                @confirm="deletes(slotProps.row.id)"
+              >
+                <ha-button
+                  theme="danger"
+                  variant="text"
+                  size="small"
+                  :loading="Boolean(deletingIds[slotProps.row.id])"
+                >
+                  删除
+                </ha-button>
+              </ha-popconfirm>
+            </div>
+          </template>
+
+          <template #empty>
+            <div class="empty-state">
+              <div class="empty-title">暂无快捷方块</div>
+              <div class="empty-description">
+                点击“添加快捷方块”创建第一条快捷入口。
+              </div>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+
+      <div class="table-footer">
+        <ha-pagination
+          :current="pages"
+          :total="pagination"
+          :page-size="pageSize"
+          :page-size-options="[5, 10, 20, 50]"
+          show-jumper
+          show-page-size
+          @change="page"
+        ></ha-pagination>
+      </div>
+    </section>
+
+    <!-- 添加 / 编辑弹窗 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="visible"
+      :header="dialogTitle"
+      width="640px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="closeVisible"
+    >
+      <div class="dialog-intro">
+        建议使用透明背景的 PNG、WebP 或 SVG 图标，并保持各入口图标尺寸和视觉风格统一。
+      </div>
+
+      <div class="form-grid">
+        <div class="form-item">
+          <label class="form-label is-required">标题</label>
+          <div class="form-control">
+            <ha-input
+              v-model.trim="newBanner.title"
+              placeholder="例如：云服务器"
+            ></ha-input>
+            <div class="form-help">用于展示快捷入口的主要名称。</div>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">描述</label>
+          <div class="form-control">
+            <ha-textarea
+              v-model.trim="newBanner.tips"
+              :autosize="{ minRows: 3, maxRows: 5 }"
+              placeholder="请输入简短说明"
+            ></ha-textarea>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">跳转地址</label>
+          <div class="form-control">
+            <ha-input
+              v-model.trim="newBanner.url"
+              placeholder="站内地址如 /product，或完整 https:// 地址"
+            ></ha-input>
+            <div class="form-help">不需要跳转时可填写“/”或留空。</div>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label is-required">图标</label>
+          <div class="form-control">
+            <ha-upload class="huixin-local-upload" theme="custom" accept="image/*" :before-upload="uploadImg">
+              <ha-button class="upload-box" theme="default" variant="outline">
+                <span class="upload-title">选择图标文件</span>
+                <span class="upload-description">支持 PNG、JPG、GIF、WebP、SVG 等图片格式</span>
+              </ha-button>
+            </ha-upload>
+
+            <div class="image-address">
+              <ha-input
+                v-model.trim="newBanner.img"
+                placeholder="选择文件后自动生成，也可以手动填写图标地址"
+              ></ha-input>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="newBanner.img" class="form-item">
+          <label class="form-label">图标预览</label>
+          <div class="form-control">
+            <div class="dialog-icon-preview">
+              <img
+                v-if="!previewImageError"
+                :src="newBanner.img"
+                alt="快捷方块图标预览"
+                @error="previewImageError = true"
+              >
+              <div v-else class="icon-empty">当前图标无法加载</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          :disabled="confirmLoading"
+          @click="visible = false"
+        >
+          取消
+        </ha-button>
+
+        <ha-button
+          theme="primary"
+          :loading="confirmLoading"
+          @click="addBanners"
+        >
+          {{ newBanner.id ? '保存修改' : '确认添加' }}
+        </ha-button>
+      </div>
+    </ha-dialog>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/block_new.js?v=arco-desc-1"></script>

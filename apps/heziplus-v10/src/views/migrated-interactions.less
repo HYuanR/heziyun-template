@@ -1,0 +1,46 @@
+// Shared by migrated pages, their portals, and server-owned module documents.
+@import '../theme/scrollbars.less';
+
+@clientarea-portals: ~'body.hezi-clientarea :is(.arco-modal-container, .arco-modal, .arco-drawer-container, .arco-drawer, .arco-trigger-popup, .arco-overlay)';
+
+body.hezi-migrated,
+.clientarea-app,
+@{clientarea-portals},
+.commerce-page,
+.commerce-payment-dialog,
+.Heziyun-goodsList,
+.hz-catalog,
+.hz-catalog-popup {
+    &, *, &::before, &::after, *::before, *::after {
+        text-decoration: none !important;
+    }
+
+    del, s { text-decoration: line-through !important; }
+
+    :where(a[href]:not([class]), button:enabled:not([class])) {
+        transition: background-color 180ms ease, color 180ms ease;
+    }
+    @media (hover:hover) and (pointer:fine) {
+        :where(a[href]:not([class]), button:enabled:not([class])):hover {
+            background-color: var(--hz-soft, #f2f4f8);
+            color: var(--hz-primary, #0052d9);
+        }
+    }
+
+    .column-id:hover,
+    .orderid_a:hover,
+    .f-order .link,
+    .main-card-menu .active,
+    .el-menu--horizontal > .el-menu-item,
+    .el-menu--horizontal > .el-submenu > .el-submenu__title {
+        border-bottom: 0 !important;
+    }
+
+    .el-link.is-underline::after,
+    .Heziyun-underline,
+    .Hui-underline,
+    .hy-navigation__item::after {
+        display: none !important;
+    }
+}
+

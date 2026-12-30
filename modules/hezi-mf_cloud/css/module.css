@@ -1,0 +1,13 @@
+@import "base.css?v=20261120-compact";
+@import "dialogs.css?v=20261124-pc-padding";
+
+/* Keep legacy lengths responsive without reading the client area's root font size. */
+:where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) {
+  --mf-cloud-viewport-unit: clamp(62.5px, 5.208333vw, 100px);
+}
+
+@media (max-width: 768px) {
+  :where([data-hezi-module="mf_cloud"], [data-hezi-module-overlay="mf_cloud"]) {
+    --mf-cloud-viewport-unit: 13.333333vw;
+  }
+}

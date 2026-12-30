@@ -1,0 +1,60 @@
+<!-- =======样式区域======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/news_editor_new.css?v=arco-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+<!-- =======内容区域======= -->
+<div id="content" data-huixin-admin class="document news_editor" v-cloak>
+    <ha-content class="seo-content">
+      <div class="huixin-back-row">
+        <ha-home-back></ha-home-back>
+      </div>
+        <div class="Hui-flex">
+            <div class="news-item">
+                <div style="width: 85px;">新闻标题</div>
+                <div style="width:100%;"><ha-input v-model="param.title"></ha-input></div>
+            </div>
+            <div class="news-item">
+                <div style="width: 85px;">新闻描述</div>
+                <div style="width:100%;"><ha-input v-model="param.sketch"></ha-input></div>
+            </div>
+            <div class="news-item">
+                <div style="width: 85px;">新闻关键词</div>
+                <div style="width:100%;"><ha-input v-model="param.keyword"></ha-input></div>
+            </div>
+            <div class="news-item">
+                <div style="width: 85px;">所属分类</div>
+                <div style="width:100%;">
+                    <ha-select v-model="param.type">
+                        <ha-option v-for="(item, index) in typeList" :key="index" :value="item.id" :label="item.title"></ha-option>
+                    </ha-select>
+                </div>
+            </div>
+            <div class="news-item">
+                <div style="width: 85px;">新闻标签</div>
+                <div style="width:100%;">
+                    <ha-select v-model="param.label">
+                        <ha-option v-for="(item, index) in newsLabelList" :key="index" :value="item.id"
+                            :label="item.title"></ha-option>
+                    </ha-select>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="news-item" style="align-items: normal;margin-top: 10px;">
+            <div style="width: 85px;">新闻正文</div>
+            <div style="width:100%;">
+                <textarea id="editor" v-model="param.content"></textarea>
+            </div>
+        </div>
+        <div class="news-editor-actions"><ha-button :loading="submitting" @click="addNewss">提交</ha-button></div>
+    </ha-content>
+
+</div>
+
+
+<!-- =======js区域======= -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/tinymce/tinymce.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/news_editor_new.js?v=arco-1"></script>

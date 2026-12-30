@@ -1,0 +1,435 @@
+<!--
+  盒子云 V10 模板 Pro - Vue 3 + Arco Design Vue
+  只负责右侧主内容区域，不包含系统头部和左侧菜单。
+-->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/index_new.css?v=hero-skyline-1" />
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<style>
+  .hy-dashboard {
+    --hy-icon-primary: #1677ff;
+    --hy-icon-primary-hover: #0f6fe8;
+    --hy-icon-soft: #edf5ff;
+    --hy-icon-soft-hover: #e3efff;
+    --hy-icon-border: #d7e8ff;
+    --hy-icon-muted: #6f7f95;
+  }
+
+  .hy-dashboard .hy-empty-state__icon {
+    color: var(--hy-icon-primary) !important;
+    background: linear-gradient(145deg, #f7fbff 0%, var(--hy-icon-soft) 100%) !important;
+    border-color: var(--hy-icon-border) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 6px 16px rgba(22, 119, 255, .08) !important;
+  }
+
+  .hy-dashboard .hy-module-icon svg,
+  .hy-dashboard .hy-empty-state__icon svg,
+  .hy-dashboard .hy-tab__icon svg,
+  .hy-dashboard .hy-button-icon,
+  .hy-dashboard .hy-icon-button svg,
+  .hy-dashboard .hy-card-action svg {
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* 选项卡图标：默认为柔和蓝灰，当前项统一品牌蓝/白色 */
+  .hy-dashboard .hy-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .hy-dashboard .hy-tab__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    border: 1px solid #e1e9f4;
+    border-radius: 7px;
+    background: #f5f8fc;
+    color: var(--hy-icon-muted);
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease,
+      box-shadow .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .hy-dashboard .hy-tab__icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hy-dashboard .hy-tab:not(.is-active):hover .hy-tab__icon {
+    color: var(--hy-icon-primary);
+    border-color: var(--hy-icon-border);
+    background: var(--hy-icon-soft);
+    transform: translateY(-1px);
+  }
+
+  .hy-dashboard .hy-tab.is-active .hy-tab__icon {
+    color: #ffffff;
+    border-color: transparent;
+    background-color: var(--hy-icon-primary);
+    box-shadow: 0 5px 13px rgba(22, 119, 255, .22);
+  }
+
+  @media (max-width: 768px) {
+    .hy-dashboard .hy-tab {
+      gap: 5px;
+    }
+
+    .hy-dashboard .hy-tab__icon {
+      width: 22px;
+      height: 22px;
+      flex-basis: 22px;
+      border-radius: 6px;
+    }
+
+    .hy-dashboard .hy-tab__icon svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+</style>
+
+<div id="content" data-huixin-admin class="document newscreat hy-dashboard" v-cloak>
+  <div class="hy-shell" :class="{ 'is-ready': pageReady }">
+    <section class="hy-hero" aria-labelledby="hy-page-title">
+      <div class="hy-hero__content">
+        <div class="hy-title-row">
+          <h1 id="hy-page-title" class="hy-page-title">盒子云V10模板Pro</h1>
+        </div>
+
+        <div class="hy-meta-grid">
+          <div class="hy-meta-item">
+            <span class="hy-meta-label">当前版本</span>
+            <div class="hy-meta-value">
+              <strong>{{ version.current || '--' }}</strong>
+              <span class="hy-soft-badge" :class="{ 'is-update': version.needUpdate }">
+                {{ version.needUpdate ? '发现新版本' : '旗舰版' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="hy-meta-item hy-meta-item--license">
+            <span class="hy-meta-label">授权码</span>
+            <div class="hy-license-line">
+              <ha-button class="hy-license-code" variant="text" html-type="button" :title="license || '未配置授权码'" @click="openLicenseDialog">
+                <span class="hy-license-text">{{ licenseLoading ? '正在读取...' : (license || '未配置授权码') }}</span>
+              </ha-button>
+              <ha-tooltip content="复制授权码" placement="top">
+                <ha-button class="hy-icon-button" variant="text" html-type="button" aria-label="复制授权码" @click="copyLicense">
+                  <svg aria-hidden="true"><use href="#hy-icon-copy"></use></svg>
+                </ha-button>
+              </ha-tooltip>
+            </div>
+          </div>
+
+          <div class="hy-meta-item hy-meta-item--address">
+            <span class="hy-meta-label">授权地址</span>
+            <strong class="hy-meta-address">上海市浦东新区陆家嘴街道花园石桥南路734号</strong>
+          </div>
+        </div>
+
+        <div class="hy-hero__footer">
+          <ha-button
+            class="hy-check-button"
+            theme="primary"
+            variant="base"
+            :loading="checking"
+            :disabled="updating"
+            @click="checkUpdate"
+          >
+            <svg v-if="!checking" class="hy-button-icon" aria-hidden="true"><use href="#hy-icon-refresh"></use></svg>
+            {{ checking ? '检查中...' : '检查更新' }}
+          </ha-button>
+          <span class="hy-updated-text">最近更新 <b>{{ version.updatedAt || '--' }}</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="hy-module-toolbar" aria-label="模块筛选与搜索">
+      <div class="hy-tabs" v-tab-slider="'[aria-selected=true]'" role="tablist" aria-label="模块分类">
+        <ha-button
+          v-for="category in categories"
+          :key="category.id"
+          variant="text" html-type="button"
+          role="tab"
+          class="hy-tab"
+          :class="{ 'is-active': activeCategory === category.id }"
+          :aria-selected="activeCategory === category.id ? 'true' : 'false'"
+          @click="activeCategory = category.id"
+        >
+          <span class="hy-tab__icon" aria-hidden="true">
+            <svg>
+              <use :href="
+                category.id === 'all' || category.name.indexOf('全部') !== -1
+                  ? '#hy-icon-grid'
+                  : category.name.indexOf('模板') !== -1 || category.name.indexOf('页面') !== -1
+                    ? '#hy-icon-template'
+                    : category.name.indexOf('导航') !== -1 || category.name.indexOf('菜单') !== -1
+                      ? '#hy-icon-navigation'
+                      : category.name.indexOf('图片') !== -1 || category.name.indexOf('视觉') !== -1 || category.name.indexOf('轮播') !== -1
+                        ? '#hy-icon-image'
+                        : category.name.indexOf('商城') !== -1 || category.name.indexOf('营销') !== -1 || category.name.indexOf('商品') !== -1
+                          ? '#hy-icon-shop'
+                          : category.name.indexOf('用户') !== -1 || category.name.indexOf('会员') !== -1
+                            ? '#hy-icon-users'
+                            : category.name.indexOf('数据') !== -1 || category.name.indexOf('统计') !== -1
+                              ? '#hy-icon-chart'
+                              : '#hy-icon-settings'
+              "></use>
+            </svg>
+          </span>
+          <span>{{ category.name }}</span>
+          <span class="hy-tab-count">{{ categoryCounts[category.id] || 0 }}</span>
+        </ha-button>
+      </div>
+
+      <div class="hy-filter-group">
+        <div class="hy-search-control">
+          <svg class="hy-control-icon" aria-hidden="true"><use href="#hy-icon-search"></use></svg>
+          <ha-input ref="moduleSearch" v-model="query" class="hy-search-input" clearable autocomplete="off" placeholder="搜索模块名称..."></ha-input>
+        </div>
+      </div>
+    </section>
+
+    <transition-group name="hy-section" tag="main" class="hy-module-groups" :class="{ 'is-category-view': activeCategory !== 'all' }" appear>
+      <section v-for="group in groupedModules" :key="group.id" class="hy-module-section" :aria-labelledby="'hy-group-' + group.id">
+        <h2 :id="'hy-group-' + group.id" class="hy-module-section__title">{{ group.name }}</h2>
+        <transition-group name="hy-card" tag="div" class="hy-card-grid" appear>
+          <article v-for="(item, index) in group.items" :key="item.id" class="hy-module-card" :style="{ '--hy-delay': Math.min(index, 8) * 26 + 'ms' }">
+            <div class="hy-module-icon" :class="'is-' + item.icon"><svg aria-hidden="true"><use :href="'#hy-icon-' + item.icon"></use></svg></div>
+            <div class="hy-module-card__head">
+              <h3 class="hy-module-card__title" :title="item.name">{{ item.name }}</h3>
+            </div>
+            <p class="hy-module-card__description">{{ item.desc }}</p>
+            <div class="hy-card-actions">
+              <a class="hy-card-action" :href="item.href">管理</a>
+              <a class="hy-card-action" :href="item.href">立即前往<svg aria-hidden="true"><use href="#hy-icon-chevron-right"></use></svg></a>
+            </div>
+          </article>
+        </transition-group>
+      </section>
+    </transition-group>
+
+    <transition name="hy-fade">
+      <div v-if="!groupedModules.length" class="hy-empty-state">
+        <div class="hy-empty-state__icon"><svg aria-hidden="true"><use href="#hy-icon-search"></use></svg></div>
+        <h3>没有找到相关模块</h3>
+        <p>换个关键词，或者清除筛选条件再试试。</p>
+        <ha-button variant="outline" @click="clearFilters">清除筛选</ha-button>
+      </div>
+    </transition>
+  </div>
+
+  <!-- 检查更新 -->
+  <ha-dialog
+    class="huixin-admin-dialog hy-update-modal"
+    v-model:visible="updateDialogVisible"
+    :header="false"
+    :footer="!checking && !updating"
+    :close-btn="false"
+    width="656px"
+    aria-labelledby="hy-update-title"
+    aria-describedby="hy-update-description"
+    :close-on-overlay-click="!checking && !updating"
+    :close-on-esc-keydown="!checking && !updating"
+  >
+    <ha-button
+      v-if="!checking && !updating"
+      class="hy-update-close"
+      variant="text"
+      html-type="button"
+      aria-label="关闭更新弹窗"
+      @click="closeUpdateDialog"
+    >
+      <svg aria-hidden="true"><use href="#hy-icon-close"></use></svg>
+    </ha-button>
+
+    <header class="hy-update-heading" aria-live="polite">
+      <div class="hy-update-heading__title">
+        <h2 id="hy-update-title">{{ updateDialogTitle }}</h2>
+        <ha-loading v-if="checking" size="small" aria-hidden="true"></ha-loading>
+      </div>
+      <p id="hy-update-description">{{ updateDialogDescription }}</p>
+    </header>
+
+    <div v-if="updateDialogState === 'available' || updateDialogState === 'latest'" class="hy-update-panel">
+      <div class="hy-update-versions">
+        <dl class="hy-version-path"
+            :class="{ 'has-target is-update': updateDialogState === 'available' && version.latest }">
+          <div><dt>当前版本</dt><dd>{{ version.current || '--' }}</dd></div>
+          <div v-if="updateDialogState === 'available' && version.latest">
+            <dt>最新版本</dt><dd>{{ version.latest }}</dd>
+          </div>
+        </dl>
+        <dl v-if="version.updatedAt && version.updatedAt !== '--'">
+          <dt>更新时间</dt><dd>{{ version.updatedAt }}</dd>
+        </dl>
+      </div>
+      <div v-if="updateDialogState === 'available' && version.explanation" class="hy-update-notes">
+        <h3>更新说明</h3>
+        <p>{{ version.explanation }}</p>
+      </div>
+    </div>
+
+    <div v-if="updateDialogState === 'available'" class="hy-update-options">
+      <span id="hy-update-node-label">下载节点</span>
+      <ha-radio-group
+        v-model="downloadNode"
+        variant="primary-filled"
+        aria-labelledby="hy-update-node-label"
+      >
+        <ha-radio-button v-for="node in downloadNodes" :key="node.value" :value="node.value">
+          {{ node.label }}
+        </ha-radio-button>
+      </ha-radio-group>
+    </div>
+
+    <div v-if="updateTaskStarted" class="hy-update-panel hy-update-progress">
+      <div class="hy-update-progress__header">
+        <span>{{ updateProgress.status_text || '正在准备更新' }}</span>
+        <strong>{{ updateProgress.progress || 0 }}%</strong>
+      </div>
+      <div
+        role="progressbar"
+        aria-label="插件更新进度"
+        :aria-valuenow="updateProgress.progress || 0"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <ha-progress
+          :percent="(updateProgress.progress || 0) / 100"
+          :show-text="false"
+          :stroke-width="6"
+          :status="updateDialogState === 'error' ? 'danger' : undefined"
+          aria-hidden="true"
+        ></ha-progress>
+      </div>
+      <div v-if="updateProgress.origin_size || updateProgress.moment_size" class="hy-update-progress__size">
+        已下载 {{ updateProgress.moment_size || 0 }}MB / {{ updateProgress.origin_size || 0 }}MB
+      </div>
+      <p v-if="updateProgress.error && updateProgress.error !== updateDialogDescription" class="hy-update-progress__error">
+        {{ updateProgress.error }}
+      </p>
+    </div>
+
+    <template #footer>
+      <div class="hy-update-footer">
+        <ha-button
+          v-if="updateDialogState === 'available' || updateDialogState === 'error'"
+          theme="default"
+          variant="outline"
+          @click="closeUpdateDialog"
+        >
+          {{ updateDialogState === 'available' ? '稍后更新' : '关闭' }}
+        </ha-button>
+        <ha-button v-if="updateDialogState === 'available'" theme="primary" @click="runUpdateAction">立即更新</ha-button>
+        <ha-button
+          v-else-if="updateDialogState === 'error'"
+          theme="primary"
+          @click="updateTaskStarted ? runUpdateAction() : checkUpdate()"
+        >
+          {{ updateTaskStarted ? '重新更新' : '重新检查' }}
+        </ha-button>
+        <ha-button v-else theme="primary" @click="closeUpdateDialog">我知道了</ha-button>
+      </div>
+    </template>
+  </ha-dialog>
+
+  <!-- 授权码 -->
+  <ha-dialog
+    class="huixin-admin-dialog hy-td-dialog"
+    v-model:visible="licenseDialogVisible"
+    :header="false"
+    :footer="false"
+    width="500px"
+    :close-on-overlay-click="!savingLicense"
+    :close-on-esc-keydown="!savingLicense"
+  >
+    <section class="hy-dialog-card" role="dialog" aria-modal="true" aria-labelledby="hy-license-title">
+      <header class="hy-dialog-header">
+        <div><h2 id="hy-license-title">更新授权码</h2><p>更新后将立即重新校验当前插件授权。</p></div>
+        <ha-button v-if="!savingLicense" class="hy-icon-button hy-dialog-close" variant="text" html-type="button" aria-label="关闭" @click="closeLicenseDialog">
+          <svg aria-hidden="true"><use href="#hy-icon-close"></use></svg>
+        </ha-button>
+      </header>
+      <div class="hy-dialog-body">
+        <label class="hy-field-label" for="hy-license-input">授权码</label>
+        <ha-input
+          id="hy-license-input"
+          ref="licenseInput"
+          v-model="licenseForm.code"
+          clearable
+          autocomplete="off"
+          placeholder="请输入新的授权码"
+          :status="licenseError ? 'error' : 'default'"
+          @input="licenseError = ''"
+          @keyup.enter="saveLicense"
+        ></ha-input>
+        <transition name="hy-fade"><p v-if="licenseError" class="hy-field-error">{{ licenseError }}</p></transition>
+      </div>
+      <footer class="hy-dialog-footer">
+        <ha-button variant="outline" :disabled="savingLicense" @click="closeLicenseDialog">取消</ha-button>
+        <ha-button theme="primary" :loading="savingLicense" @click="saveLicense">确认更新</ha-button>
+      </footer>
+    </section>
+  </ha-dialog>
+
+  <!-- 内置 SVG 精灵，避免额外图标依赖和网络请求 -->
+  <svg class="hy-svg-sprite" aria-hidden="true">
+    <symbol id="hy-icon-copy" viewBox="0 0 24 24"><path d="M8 8.5A2.5 2.5 0 0 1 10.5 6h7A2.5 2.5 0 0 1 20 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 8 15.5v-7Z"/><path d="M16 6V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v7A2.5 2.5 0 0 0 6.5 15H8"/></symbol>
+    <symbol id="hy-icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.35 5.65"/><path d="M20 5v6h-6"/></symbol>
+    <symbol id="hy-icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="hy-icon-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="hy-icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="hy-icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="hy-icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06L7.06 4.2l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9c.14.37.36.7.65.96.3.25.67.4 1.05.44h.1v4h-.1a1.7 1.7 0 0 0-1.7.6Z"/></symbol>
+    <symbol id="hy-icon-template" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/><path d="M13 13h5M13 16h4"/></symbol>
+    <symbol id="hy-icon-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/><path d="m4 8 5-4 5 4 6-5"/></symbol>
+    <symbol id="hy-icon-navigation" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h8"/><circle cx="19" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
+    <symbol id="hy-icon-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m21 15-5-5L5 20"/></symbol>
+    <symbol id="hy-icon-header-nav" viewBox="0 0 24 24">
+      <rect x="2.5" y="4" width="19" height="16" rx="2"/>
+      <path d="M3 11h18M6 7.5h3m4 0h1m3 0h1"/>
+    </symbol>
+    <symbol id="hy-icon-carousel" viewBox="0 0 24 24">
+      <rect x="6" y="5" width="12" height="13" rx="2"/>
+      <path d="M2.5 7.5v8m19-8v8M6.5 15l3.5-3.5 2.5 2 2-2 3.5 3.5M10 21h4"/>
+    </symbol>
+    <symbol id="hy-icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="hy-icon-shop" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-5h6v5"/></symbol>
+    <symbol id="hy-icon-building" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="1.5"/>
+      <path d="M3 21h18M9 7h1m4 0h1m-6 4h1m4 0h1m-5 9v-5h4v5"/>
+    </symbol>
+    <symbol id="hy-icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M15 15c3 0 5 1.7 5 5"/></symbol>
+    <symbol id="hy-icon-map" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 11.5-7.5 11.5S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="hy-icon-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></symbol>
+    <symbol id="hy-icon-window" viewBox="0 0 24 24">
+      <path d="M20 7V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2M3 8h8"/>
+      <rect x="15" y="9" width="6" height="8" rx="1.5"/>
+    </symbol>
+    <symbol id="hy-icon-seo" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 5.3 5.3M6.5 12l2.4-2.7 2 1.4L13.5 8"/></symbol>
+    <symbol id="hy-icon-page" viewBox="0 0 24 24">
+      <rect x="4" y="2.5" width="16" height="19" rx="2"/>
+      <path d="m12 5 3.5 2-3.5 2-3.5-2L12 5Zm-3.5 2v4l3.5 2 3.5-2V7M12 9v4M8 16h8M8 19h5"/>
+    </symbol>
+    <symbol id="hy-icon-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1.5 3 3 4.5 6 6l2-3 5 2v4c0 1.1-.9 2-2 2C10.2 21 3 13.8 3 5c0-1.1.9-2 2-2Z"/></symbol>
+    <symbol id="hy-icon-level" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="m9 12-2 9 5-3 5 3-2-9"/></symbol>
+    <symbol id="hy-icon-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+    <symbol id="hy-icon-cloud" viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 0 0 .8-7.9A7 7 0 0 0 5.2 8.3 5 5 0 0 0 7 18Z"/></symbol>
+    <symbol id="hy-icon-history" viewBox="0 0 24 24">
+      <path d="M10 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M7 7h7M7 11h3M7 15h1"/>
+      <circle cx="16.5" cy="16.5" r="5"/><path d="M16.5 13.7v3l1.8 1"/>
+    </symbol>
+  </svg>
+</div>
+
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/index_new.js?v=arco-1"></script>

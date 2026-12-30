@@ -1,0 +1,16 @@
+[
+  {"key":"siteNotice","label":"官网维护预告","group":"网站管理","fields":[
+    {"key":"enabled","label":"开启预告","type":"switch","hint":"仅在官网页头展示，不会开启维护模式，也不影响用户登录或会员中心。"},
+    {"key":"title","label":"预告标题","type":"text","hint":"如“华东节点网络维护”。留空时使用「维护预告」。"},
+    {"key":"startAt","label":"开始展示（北京时间）","type":"datetime","hint":"可在维护前提前展示，留空则立即展示。"},
+    {"key":"endAt","label":"停止展示（北京时间）","type":"datetime","hint":"建议填写预计维护结束时间，届时自动撤下。"},
+    {"key":"maintenanceStart","label":"公开维护开始时间","type":"datetime"},
+    {"key":"maintenanceEnd","label":"预计恢复时间","type":"datetime"},
+    {"key":"zone","label":"公开维护时区","type":"select","options":[{"label":"北京时间","value":"Asia/Shanghai"},{"label":"东京","value":"Asia/Tokyo"},{"label":"新加坡","value":"Asia/Singapore"},{"label":"伦敦","value":"Europe/London"},{"label":"纽约","value":"America/New_York"},{"label":"洛杉矶","value":"America/Los_Angeles"},{"label":"UTC","value":"UTC"}],"hint":"这两项公开时间按此时区原样显示，默认北京时间，不影响上面的展示起止时间。"},
+    {"key":"impact","label":"影响范围","type":"textarea","hint":"说明涉及的地区、服务和用户，未受影响的服务也可在此说明。"},
+    {"key":"description","label":"维护说明与建议","type":"textarea"},
+    {"key":"url","label":"公告详情链接","type":"url"},
+    {"key":"statusUrl","label":"服务状态页","type":"url"},
+    {"key":"persistent","label":"不允许关闭预告条","type":"switch","hint":"默认允许访客关闭，关闭后本次浏览期间不再提示。更新公告内容后会重新展示。"}
+  ]}
+]

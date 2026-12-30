@@ -1,0 +1,111 @@
+.hz-catalog {
+    --catalog-blue: #0052d9;
+    --primary-1: 237, 244, 255;
+    --primary-2: 190, 218, 255;
+    --primary-5: 38, 111, 232;
+    --primary-6: 0, 82, 217;
+    --primary-7: 0, 65, 171;
+    --catalog-line: #e5e9f0;
+    --catalog-muted: #798394;
+    color: #1d2536;
+    font: 14px/1.5 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+}
+.hz-catalog *, .hz-catalog-popup * { box-sizing: border-box; }
+.hz-catalog button, .hz-catalog input, .hz-catalog-popup button { font: inherit; }
+.hz-catalog button, .hz-catalog a, .hz-catalog-popup button {
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+.hz-catalog button, .hz-catalog-popup button { cursor: pointer; }
+.hz-catalog a { text-decoration: none; }
+.hz-catalog button:not(.arco-btn):disabled { cursor: not-allowed; opacity: .45; }
+.hz-catalog :is(button, a, input, summary, [tabindex]):focus-visible,
+.hz-catalog-popup button:focus-visible { outline: none; outline-offset: 0; }
+.hz-catalog :deep(:is(button, a, input, textarea, [tabindex]):focus),
+.hz-catalog :deep(:is(button, a, input, textarea, [tabindex]):focus-visible),
+.hz-catalog-popup :deep(:is(button, a, [tabindex]):focus) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+.hz-catalog :deep(.arco-btn-outline:focus-visible), .hz-catalog-popup button:not(.hz-catalog__region):focus-visible {
+    border-color: var(--catalog-blue, #0052d9);
+    color: var(--catalog-blue, #0052d9);
+    background-color: #edf4ff;
+}
+.hz-catalog :deep(.arco-btn-primary:focus-visible) { background-color: rgb(var(--primary-7)); }
+.hz-catalog :deep(.arco-btn-text:focus-visible) { background-color: rgb(var(--primary-1)); }
+.hz-catalog__filters { background: #fff; border-radius: 4px; padding: 6px 26px; }
+.hz-catalog__filter-row { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 0; }
+.hz-catalog__filter-row + .hz-catalog__filter-row { border-top: 1px solid var(--catalog-line); }
+.hz-catalog__filter-label { flex: 0 0 100px; font-weight: 600; }
+.hz-catalog__regions { display: grid; grid-template-columns: repeat(auto-fill, 200px); flex: 1; gap: 12px; min-width: 0; }
+.hz-catalog__series-list { display: grid; grid-template-columns: repeat(auto-fill, 180px); flex: 1; gap: 10px; min-width: 0; }
+.hz-catalog__series:not(.hz-catalog__region) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 36px;
+    border: 1px solid var(--catalog-line);
+    border-radius: 3px;
+    padding: 7px 22px;
+    background: #fff;
+    color: #27334d;
+}
+.hz-catalog__series:not(.hz-catalog__region):hover { color: var(--catalog-blue); border-color: #9bbaff; }
+.hz-catalog__series:not(.hz-catalog__region)[aria-pressed='true'] {
+    color: var(--catalog-blue);
+    background: #eaf1ff;
+    border-color: #a9c3fa;
+    font-weight: 600;
+}
+.hz-catalog__search { width: 320px; max-width: 100%; min-width: 0; }
+.hz-catalog__search :deep(.arco-input-outer) { width: 100%; }
+.hz-catalog__overview { display: flex; justify-content: space-between; gap: 20px; align-items: center; min-height: 62px; padding: 20px 2px 12px; }
+.hz-catalog__selection { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; min-width: 0; }
+.hz-catalog__selection strong { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+.hz-catalog__slash { color: #596780; }
+.hz-catalog__sort { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.hz-catalog__sort button { background: none; border: 0; padding: 4px 10px; color: #46516a; display: flex; gap: 7px; align-items: center; }
+.hz-catalog__sort button[aria-pressed='true'] { color: var(--catalog-blue); }
+.hz-catalog__state {
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 32px;
+    color: var(--catalog-muted);
+    background: #fff;
+}
+.hz-catalog__error { max-width: 620px; text-align: left; }
+.hz-catalog__state strong { color: #27334d; font-size: 18px; font-weight: 600; }
+.hz-catalog__state p { margin: 0; }
+.hz-catalog__primary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 20px; border: 1px solid var(--catalog-blue); border-radius: 3px; color: #fff; background: var(--catalog-blue); white-space: nowrap; }
+.hz-catalog__primary-button:hover { color: #fff; background: #1768e8; border-color: #1768e8; }
+.hz-catalog__body { position: relative; }
+.hz-catalog__append-status { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 16px; border: 1px solid #e2e9f4; background: rgb(255 255 255 / 96%); color: #65718a; font-size: 13px; }
+.catalog-loading-enter-active, .catalog-loading-leave-active { transition: opacity .16s ease, transform .16s ease; }
+.catalog-loading-enter-from, .catalog-loading-leave-to { opacity: 0; transform: translateY(4px); }
+.hz-catalog__more-retry { margin-left: 8px; padding: 4px 8px; border: 1px solid #b8cdf6; border-radius: 3px; color: var(--catalog-blue); background: #fff; }
+.hz-catalog__sentinel { height: 1px; }
+@media (max-width: 1100px) {
+    .hz-catalog__filter-label { flex-basis: 86px; }
+}
+@media (max-width: 640px) {
+    .hz-catalog__filters { padding: 4px 14px; }
+    .hz-catalog__filter-row { align-items: flex-start; flex-direction: column; gap: 10px; padding: 14px 0; }
+    .hz-catalog__filter-label { flex-basis: auto; }
+    .hz-catalog__regions, .hz-catalog__series-list { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hz-catalog__series:not(.hz-catalog__region) { padding: 8px 14px; min-height: 40px; }
+    .hz-catalog__search { width: 100%; min-width: 0; }
+    .hz-catalog__overview { flex-wrap: wrap; gap: 8px; padding: 18px 0 12px; }
+    .hz-catalog__selection { gap: 8px; }
+    .hz-catalog__selection strong { font-size: 16px; }
+    .hz-catalog__state { padding: 24px 16px; min-height: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hz-catalog :deep(.arco-icon-loading) { animation: none; }
+    .hz-catalog *, .hz-catalog-popup * { transition: none; animation: none; }
+}

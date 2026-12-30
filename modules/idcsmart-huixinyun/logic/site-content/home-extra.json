@@ -1,0 +1,20 @@
+[
+  {"key":"homeMap","label":"全球基础设施","group":"首页运营", "fields":[
+    {"key":"hidden","label":"隐藏整个板块","type":"switch"},
+    {"key":"title","label":"板块标题","type":"text"},
+    {"key":"subtitle","label":"板块副标题","type":"text"},
+    {"key":"heading","label":"地图介绍标题","type":"text"},
+    {"key":"intro","label":"地图介绍正文","type":"textarea"},
+    {"key":"buttonLabel","label":"按钮文字","type":"text"},
+    {"key":"buttonUrl","label":"按钮地址","type":"url"},
+    {"key":"buttonHidden","label":"隐藏介绍按钮","type":"switch"},
+    {"key":"stat1","label":"第 1 项统计名称","type":"text","hint":"数字取自原有全局统计，留空沿用原名称。"},
+    {"key":"stat2","label":"第 2 项统计名称","type":"text","hint":"数字取自原有全局统计，留空沿用原名称。"},
+    {"key":"stat3","label":"第 3 项统计名称","type":"text","hint":"数字取自原有全局统计，留空沿用原名称。"},
+    {"key":"stat4","label":"第 4 项统计名称","type":"text","hint":"数字取自原有全局统计，留空沿用原名称。"},
+    {"key":"customNodes","label":"按下方配置展示节点与地区筛选","type":"switch"},
+    {"key":"nodes","label":"地图节点","type":"list","hint":"经纬位置和原名称来自原地图设置。可将多个节点分配到同一地区。","fields":[{"key":"node","label":"选择已有地图节点","type":"mapNode"},{"key":"title","label":"对外展示名称（可选）","type":"text"},{"key":"region","label":"销售地区","type":"text"},{"key":"description","label":"适用业务与说明","type":"textarea"},{"key":"category","label":"推荐产品分类","type":"category"},{"key":"categoryParent","label":"一级分类","type":"text","hidden":true},{"key":"product","label":"推荐商品","type":"product"},{"key":"contacts","label":"负责团队","type":"refs","source":"contacts.items"}]},
+    {"key":"customCertificates","label":"用公司公开资质替换原认证图标","type":"switch"},
+    {"key":"certificates","label":"公开资质","type":"refs","source":"company.certificates"}
+  ]}
+]

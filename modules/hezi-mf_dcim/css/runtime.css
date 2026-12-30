@@ -1,0 +1,50 @@
+/* Plugin-owned baseline. The surrounding client-area shell keeps its own theme. */
+@font-face {
+  font-family: "HeziDcimEmphasis";
+  src: url("../Hezi/font/HeziSans-Bold.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:is(#product_detail_cloud, #cloudList):where([data-hezi-module]),
+[data-hezi-module-overlay] {
+  --color-primary: #1556f0;
+  --color-success: #059669;
+  --color-warning: #faad10;
+  --color-danger: #f13939;
+  --color-info: #8c8c8c;
+  --color-text1: #142247;
+  --color-text2: #69758e;
+  --color-text3: #7e879e;
+  --color-text-tips: #606266;
+  --color-price-text: #f0142f;
+  --color-discount-num: #f99600;
+  --color-cash-num: #f0142f;
+  --hezi-font: "Microsoft YaHei", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+  --hezi-font-emphasis: "HeziDcimEmphasis", var(--hezi-font);
+  color: #142247;
+  font: 14px/1.6 var(--hezi-font);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* Element uses the wrapper's text alignment to center its inline-block panel. */
+.el-message-box__wrapper[data-hezi-module-overlay] {
+  text-align: center;
+}
+
+:where([data-hezi-module], [data-hezi-module-overlay]) *,
+:where([data-hezi-module], [data-hezi-module-overlay]) *::before,
+:where([data-hezi-module], [data-hezi-module-overlay]) *::after {
+  box-sizing: border-box;
+}
+:where([data-hezi-module], [data-hezi-module-overlay]) :is(div, dl, dt, dd, ul, ol, li, h1, h2, h3, h4, h5, h6, p, form) {
+  margin: 0;
+  padding: 0;
+}
+:where([data-hezi-module], [data-hezi-module-overlay]) :is(ul, ol, li) { list-style: none; }
+:where([data-hezi-module], [data-hezi-module-overlay]) a { text-decoration: none; }
+:where([data-hezi-module], [data-hezi-module-overlay]) img { border: 0; }
+:where([data-hezi-module], [data-hezi-module-overlay]) :is(button, input, select, textarea) { font-family: var(--hezi-font); }
+:is(#product_detail_cloud, #cloudList):where([data-hezi-module]) [v-cloak] { display: none; }

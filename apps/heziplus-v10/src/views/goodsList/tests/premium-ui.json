@@ -1,0 +1,6 @@
+{
+    "sourceRoots": ["src/views/goodsList", "src/components/index", "src/components/catalog", "src/composables/catalog"],
+    "ownership": {
+        "Select/Listbox": "authored"
+    }
+}

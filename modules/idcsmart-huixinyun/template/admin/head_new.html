@@ -1,0 +1,541 @@
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/site_content_new.css?v=layout-1220-1">
+<!-- =======样式区域======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/head_new.css?v=arco-2">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=layout-1220-1">
+
+<!-- =======内容区域======= -->
+<div id="content" data-huixin-admin class="huixin-module-page document newscreat" v-cloak>
+  <ha-content class="seo-content">
+
+    <!-- 导航列表 -->
+    <section class="content-panel">
+      <div class="panel-toolbar">
+        <div class="huixin-page-heading">
+          <ha-home-back></ha-home-back>
+          <div>
+            <div class="panel-title">导航列表</div>
+            <div class="panel-subtitle">
+              拖动左侧排序手柄即可调整顺序；编辑和删除操作位于表格右侧
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="page-actions">
+          <ha-button theme="default" variant="outline" @click="openPrimaryTypeDialog">
+            一级导航分类
+          </ha-button>
+  
+          <ha-button theme="default" variant="outline" @click="openSecondaryTypeDialog">
+            二级导航分类
+          </ha-button>
+  
+          <ha-button theme="primary" @click="openCreateDialog">
+            添加导航内容
+          </ha-button>
+        </div>
+      </div>
+
+      <div class="navigation-filter">
+        <div class="filter-mode">
+          <span class="filter-label">列表分类</span>
+
+          <ha-radio-group
+            v-model="listScope"
+            variant="default-filled"
+            :disabled="mainTableLoading || sortLocks.navigation"
+            @change="onListScopeChange"
+          >
+            <ha-radio-button value="primary">一级分类</ha-radio-button>
+            <ha-radio-button value="secondary">二级分类</ha-radio-button>
+          </ha-radio-group>
+        </div>
+
+        <div class="filter-selects">
+          <ha-select
+            v-if="listScope === 'primary'"
+            v-model="selectedPrimaryType"
+            class="category-filter-select"
+            placeholder="请选择一级分类"
+            :disabled="mainTableLoading || sortLocks.navigation"
+            @change="onCategoryFilterChange"
+          >
+            <ha-option
+              v-for="item in primaryFilterOptions"
+              :key="'primary-filter-' + item.value"
+              :value="item.value"
+              :label="item.label"
+            ></ha-option>
+          </ha-select>
+
+          <ha-select
+            v-if="listScope === 'secondary'"
+            v-model="selectedSecondaryType"
+            class="category-filter-select"
+            placeholder="请选择二级分类"
+            :disabled="mainTableLoading || sortLocks.navigation"
+            @change="onCategoryFilterChange"
+          >
+            <ha-option
+              v-for="item in secondaryFilterOptions"
+              :key="'secondary-filter-' + item.value"
+              :value="item.value"
+              :label="item.label"
+            ></ha-option>
+          </ha-select>
+
+          <span class="active-filter-summary">{{ activeFilterText }}</span>
+        </div>
+      </div>
+
+      <div class="filter-note">
+        当前为分类视图，拖拽排序只调整当前筛选结果中的导航顺序。
+      </div>
+
+      <div class="table-shell">
+        <ha-table
+          :key="'main-table-' + mainTableKey"
+          row-key="id"
+          :columns="columns"
+          :data="shopData"
+          drag-sort="row-handler"
+          @drag-sort="onDragSort"
+          :loading="mainTableLoading || sortLocks.navigation"
+          lazy-load
+        >
+          <template #drag-col>
+            <span class="drag-handle" title="按住拖拽排序">⋮⋮</span>
+          </template>
+
+          <template #category="slotProps">
+            <span class="category-cell">
+              {{ getNavigationCategoryName(slotProps.row) }}
+            </span>
+          </template>
+
+          <template #op="slotProps">
+            <div class="table-actions">
+              <ha-button
+                theme="primary"
+                variant="text"
+                size="small"
+                @click="details(slotProps.row.id)"
+              >
+                编辑
+              </ha-button>
+
+              <ha-popconfirm
+                content="删除后无法恢复，确认删除该导航吗？"
+                @confirm="delShops(slotProps.row.id)"
+              >
+                <ha-button theme="danger" variant="text" size="small">
+                  删除
+                </ha-button>
+              </ha-popconfirm>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+
+      <div class="table-footer">
+        <ha-pagination
+          :total="pagination"
+          :current="pages"
+          :page-size="pageSize"
+          :disabled="mainTableLoading || sortLocks.navigation"
+          @change="page"
+        ></ha-pagination>
+      </div>
+    </section>
+  </ha-content>
+
+  <!-- 添加 / 编辑导航 -->
+  <ha-dialog class="huixin-admin-dialog"
+    v-model:visible="visible"
+    :header="dialogTitle"
+    :footer="false"
+    width="640"
+    @close="closeVisible"
+  >
+    <ha-loading :loading="editShopLoading">
+      <div class="dialog-intro">
+        新建导航时已自动填写常用默认值，保存前请确认标题、分类和跳转地址。
+      </div>
+
+      <div class="form-grid">
+        <div class="form-item">
+          <div class="form-label is-required">导航标题</div>
+          <div class="form-control">
+            <ha-input
+              v-model="editShop.title"
+              maxlength="50"
+              placeholder="例如：产品中心"
+              clearable
+            ></ha-input>
+            <div class="form-help">建议控制在 2-8 个汉字，便于前台导航展示。</div>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <div class="form-label">导航说明</div>
+          <div class="form-control">
+            <ha-input
+              v-model="editShop.tips"
+              maxlength="100"
+              placeholder="例如：查看全部产品与解决方案"
+              clearable
+            ></ha-input>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <div class="form-label is-required">跳转地址</div>
+          <div class="form-control">
+            <ha-input
+              v-model="editShop.url"
+              placeholder="例如：/product 或 https://example.com"
+              clearable
+            ></ha-input>
+            <div class="form-help">默认值为“/”，支持站内相对地址或完整网址。</div>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <div class="form-label is-required">所属分类</div>
+          <div class="form-control">
+            <ha-tree-select
+              v-model="editShop.typeid"
+              :data="selectType"
+              placeholder="请选择所属分类"
+              clearable
+            ></ha-tree-select>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <div class="form-label">是否推荐</div>
+          <div class="form-control">
+            <nav-choice-slider field="recommend" v-model="editShop.recommend"
+              :disabled="editShopLoading || confirmLoading"></nav-choice-slider>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <div class="form-label">子菜单样式</div>
+          <div class="form-control">
+            <nav-choice-slider field="style" v-model="editShop.style"
+              :disabled="editShopLoading || confirmLoading"></nav-choice-slider>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          :disabled="confirmLoading"
+          @click="visible = false"
+        >
+          取消
+        </ha-button>
+
+        <ha-button
+          theme="primary"
+          :loading="confirmLoading"
+          @click="addShops"
+        >
+          {{ submitButtonText }}
+        </ha-button>
+      </div>
+    </ha-loading>
+  </ha-dialog>
+
+  <!-- 二级分类管理 -->
+  <ha-dialog class="huixin-admin-dialog"
+    :visible="typeVisible && !categoryEditor"
+    @update:visible="typeVisible = $event"
+    header="二级导航分类"
+    :footer="false"
+    width="980"
+  >
+    <div class="dialog-intro">
+      二级分类可关联到一级分类。
+    </div>
+
+    <div class="sort-notice">
+      <span class="sort-notice-label">注意</span>
+      <span>调整排序只会改变二级分类本身的显示顺序，子级不会发生位置变化。</span>
+    </div>
+
+    <div class="dialog-table-shell">
+      <ha-table
+        :key="'secondary-table-' + secondaryTableKey"
+        row-key="id"
+        :data="typeShopList"
+        :columns="columns1"
+        drag-sort="row-handler"
+        @drag-sort="onDragSort3"
+        :loading="typeTableLoading || sortLocks.secondary"
+        lazy-load
+      >
+        <template #drag-col>
+          <span class="drag-handle" title="按住拖拽排序">⋮⋮</span>
+        </template>
+
+        <template #title="slotProps">
+          <span>{{ slotProps.row.title || '-' }}</span>
+        </template>
+
+        <template #types="slotProps">
+          <span>{{ slotProps.row.types_title || '-' }}</span>
+        </template>
+
+        <template #recommend="slotProps">
+          <span
+            class="status-text"
+            :class="{ 'is-primary': Number(slotProps.row.recommend) === 1 }"
+          >
+            {{ Number(slotProps.row.recommend) === 1 ? '推荐' : '不推荐' }}
+          </span>
+        </template>
+
+        <template #style="slotProps">
+          <span class="status-text">
+            {{ Number(slotProps.row.style) === 2 ? '样式二' : '样式一' }}
+          </span>
+        </template>
+
+        <template #op="slotProps">
+          <div class="table-actions">
+            <ha-button
+              theme="primary"
+              variant="text"
+              size="small"
+              @click="openCategoryEditor('secondary', slotProps.row)"
+            >
+              编辑
+            </ha-button>
+            <ha-popconfirm content="确认删除该二级分类吗？" @confirm="delShopTypes(slotProps.row.id)">
+              <ha-button theme="danger" variant="text" size="small">删除</ha-button>
+            </ha-popconfirm>
+          </div>
+        </template>
+      </ha-table>
+    </div>
+
+    <div class="dialog-list-footer">
+      <ha-pagination
+        :total="count"
+        :page-size="typePageSize"
+        :current="typePages"
+        @change="typePage"
+      ></ha-pagination>
+
+      <div class="dialog-list-actions">
+        <ha-button
+          theme="default"
+          variant="outline"
+          @click="openCategoryEditor('secondary')"
+        >
+          添加二级分类
+        </ha-button>
+
+        <ha-button theme="primary" @click="typeVisible = false">
+          完成
+        </ha-button>
+      </div>
+    </div>
+  </ha-dialog>
+
+  <!-- 一级分类管理 -->
+  <ha-dialog class="huixin-admin-dialog"
+    :visible="typeNewVisible && !categoryEditor"
+    @update:visible="typeNewVisible = $event"
+    header="一级导航分类"
+    :footer="false"
+    width="980"
+  >
+    <div class="dialog-intro">
+      一级分类决定导航的顶层结构。下拉类型默认使用“下拉菜单”，推荐状态默认关闭。
+    </div>
+
+    <div class="sort-notice">
+      <span class="sort-notice-label">注意</span>
+      <span>调整排序只会改变一级分类本身的显示顺序，子级不会发生位置变化。</span>
+    </div>
+
+    <div class="dialog-table-shell">
+      <ha-table
+        :key="'primary-table-' + primaryTableKey"
+        row-key="id"
+        :data="headTypeNewList"
+        :columns="columns2"
+        drag-sort="row-handler"
+        @drag-sort="onDragSort2"
+        :loading="primaryTableLoading || sortLocks.primary"
+        lazy-load
+      >
+        <template #drag-col>
+          <span class="drag-handle" title="按住拖拽排序">⋮⋮</span>
+        </template>
+
+        <template #title="slotProps">
+          <span>{{ slotProps.row.title || '-' }}</span>
+        </template>
+
+        <template #url="slotProps">
+          <span>{{ slotProps.row.url || '/' }}</span>
+        </template>
+
+        <template #jump="slotProps">
+          <span class="status-text">
+            {{ Number(slotProps.row.isJump) === 1 ? '下拉菜单' : '直接跳转' }}
+          </span>
+        </template>
+
+        <template #recommend="slotProps">
+          <span
+            class="status-text"
+            :class="{ 'is-primary': Number(slotProps.row.recommend) === 1 }"
+          >
+            {{ Number(slotProps.row.recommend) === 1 ? '推荐' : '不推荐' }}
+          </span>
+        </template>
+
+        <template #op="slotProps">
+          <div class="table-actions">
+            <ha-button
+              theme="primary"
+              variant="text"
+              size="small"
+              @click="openCategoryEditor('primary', slotProps.row)"
+            >
+              编辑
+            </ha-button>
+            <ha-popconfirm content="确认删除该一级分类吗？" @confirm="delTypeNew(slotProps.row.id)">
+              <ha-button theme="danger" variant="text" size="small">删除</ha-button>
+            </ha-popconfirm>
+          </div>
+        </template>
+      </ha-table>
+    </div>
+
+    <div class="dialog-list-footer">
+      <div></div>
+
+      <div class="dialog-list-actions">
+        <ha-button
+          theme="default"
+          variant="outline"
+          @click="openCategoryEditor('primary')"
+        >
+          添加一级分类
+        </ha-button>
+
+        <ha-button theme="primary" @click="typeNewVisible = false">
+          完成
+        </ha-button>
+      </div>
+    </div>
+  </ha-dialog>
+
+  <ha-dialog
+    v-if="categoryEditor"
+    class="huixin-admin-dialog"
+    visible
+    :header="categoryEditorTitle"
+    :footer="false"
+    width="520"
+    :close-btn="!categorySaving"
+    :close-on-overlay-click="false"
+    :close-on-esc-keydown="!categorySaving"
+    @opened="$refs.categoryTitle?.focus()"
+    @close="closeCategoryEditor"
+  >
+    <form @submit.prevent="saveCategory">
+      <div class="form-grid">
+        <div class="form-item">
+          <label class="form-label is-required" for="head-category-title">分类名称</label>
+          <div class="form-control">
+            <ha-input
+              id="head-category-title"
+              ref="categoryTitle"
+              v-model="categoryEditor.title"
+              maxlength="50"
+              :disabled="categorySaving"
+              :placeholder="'请输入' + categoryEditor.levelName + '分类名称'"
+            ></ha-input>
+          </div>
+        </div>
+
+        <template v-if="categoryEditor.level === 'primary'">
+          <div class="form-item">
+            <span class="form-label">导航类型</span>
+            <div class="form-control">
+              <nav-choice-slider field="isJump" v-model="categoryEditor.isJump"
+                :disabled="categorySaving"></nav-choice-slider>
+            </div>
+          </div>
+          <div class="form-item">
+            <label class="form-label" for="head-category-url">跳转地址</label>
+            <div class="form-control">
+              <ha-input
+                id="head-category-url"
+                v-model="categoryEditor.url"
+                :disabled="categorySaving"
+                placeholder="/ 或 https://example.com"
+              ></ha-input>
+            </div>
+          </div>
+        </template>
+
+        <div v-else class="form-item">
+          <span class="form-label is-required">所属一级分类</span>
+          <div class="form-control">
+            <ha-select
+              v-model="categoryEditor.types"
+              :disabled="categorySaving"
+              aria-label="所属一级分类"
+              placeholder="请选择一级分类"
+            >
+              <ha-option
+                v-for="item in primaryFilterOptions"
+                :key="item.value"
+                :value="item.value"
+                :label="item.label"
+              ></ha-option>
+            </ha-select>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <span class="form-label">是否推荐</span>
+          <div class="form-control">
+            <nav-choice-slider field="recommend" v-model="categoryEditor.recommend"
+              :disabled="categorySaving"></nav-choice-slider>
+          </div>
+        </div>
+
+        <div v-if="categoryEditor.level === 'secondary'" class="form-item">
+          <span class="form-label">子菜单样式</span>
+          <div class="form-control">
+            <nav-choice-slider field="style" v-model="categoryEditor.style"
+              :disabled="categorySaving"></nav-choice-slider>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button theme="default" variant="outline" :disabled="categorySaving" @click="closeCategoryEditor">取消</ha-button>
+        <ha-button theme="primary" html-type="submit" :loading="categorySaving">{{ categoryEditor.id ? '保存修改' : '确认添加' }}</ha-button>
+      </div>
+    </form>
+  </ha-dialog>
+</div>
+
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/hx_help.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/head_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/legacy_help.js?v=controls-1219-10" data-page="head"></script>

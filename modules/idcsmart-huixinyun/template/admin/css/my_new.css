@@ -1,0 +1,486 @@
+/* =========================================================
+ * 个人中心页面配置 - 企业级后台样式
+ * 风格克制、紧凑，不使用夸张渐变或大圆角
+ * ========================================================= */
+
+[v-cloak] {
+    display: none !important;
+}
+
+.my-page {
+    --my-primary: #246bfd;
+    --my-primary-soft: #edf3ff;
+    --my-text-1: #17233d;
+    --my-text-2: #4e5969;
+    --my-text-3: #86909c;
+    --my-border: #e5e8ef;
+    --my-border-light: #eef1f5;
+    --my-bg: #f4f6f9;
+    --my-card: #ffffff;
+    --my-danger: #e34d59;
+    --my-success: #00a870;
+    --my-warning: #d46b08;
+    --my-radius: 4px;
+    --my-shadow: 0 3px 12px rgba(31, 35, 41, 0.05);
+
+    min-height: 100vh;
+    padding: 18px;
+    color: var(--my-text-1);
+    background: var(--my-bg);
+}
+
+.my-page,
+.my-page *,
+.my-page *::before,
+.my-page *::after {
+    box-sizing: border-box;
+}
+
+.my-content {
+    display: block;
+    width: 100%;
+    min-height: calc(100vh - 36px);
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+}
+
+/* 页面头部 */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 82px;
+    padding: 16px 20px;
+    background: var(--my-card);
+    border: 1px solid var(--my-border);
+    border-radius: var(--my-radius);
+    box-shadow: var(--my-shadow);
+}
+
+.page-title {
+    margin: 0;
+    font-size: 21px;
+    line-height: 30px;
+    font-weight: 600;
+    color: var(--my-text-1);
+}
+
+.page-description {
+    margin: 3px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--my-text-3);
+}
+
+.page-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.page-actions .arco-btn {
+    min-width: 104px;
+    margin: 0;
+    border-radius: var(--my-radius);
+}
+
+.save-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    color: var(--my-success);
+    background: #e8ffea;
+    border: 1px solid #b7ebc0;
+    border-radius: 2px;
+}
+
+.save-state.changed {
+    color: var(--my-warning);
+    background: #fff7e8;
+    border-color: #ffd591;
+}
+
+.state-dot {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* 设置主体 */
+
+.settings-panel {
+    /* margin-top: 10px; */
+    overflow: hidden;
+    background: var(--my-card);
+    border: 1px solid var(--my-border);
+    border-radius: var(--my-radius);
+    box-shadow: var(--my-shadow);
+}
+
+.settings-section {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    border-bottom: 1px solid var(--my-border-light);
+}
+
+.settings-section:last-child {
+    border-bottom: 0;
+}
+
+.section-index {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 22px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--my-primary);
+    background: #fafbfc;
+    border-right: 1px solid var(--my-border-light);
+}
+
+.section-content {
+    min-width: 0;
+    container-type: inline-size;
+    padding: 20px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 15px;
+    line-height: 23px;
+    font-weight: 600;
+    color: var(--my-text-1);
+}
+
+.section-description {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 19px;
+    color: var(--my-text-3);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+}
+
+.form-item {
+    min-width: 0;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--my-text-2);
+}
+
+.form-item .arco-input-wrapper,
+.form-item .arco-textarea-wrapper {
+    width: 100%;
+}
+
+/* 三条介绍 */
+
+.intro-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.intro-item {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 12px;
+    background: #fafbfc;
+    border: 1px solid var(--my-border);
+    border-radius: var(--my-radius);
+}
+
+.intro-order {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--my-primary);
+    background: var(--my-primary-soft);
+    border-radius: 3px;
+}
+
+.intro-field {
+    min-width: 0;
+}
+
+/* 图片设置 */
+
+.image-setting {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.image-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 220px;
+    overflow: hidden;
+    background: #f7f8fa;
+    border: 1px solid var(--my-border);
+    border-radius: var(--my-radius);
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    object-fit: contain;
+    background: #ffffff;
+}
+
+.image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--my-text-3);
+}
+
+.placeholder-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--my-primary);
+    background: var(--my-primary-soft);
+    border: 1px solid #bed1ff;
+    border-radius: 3px;
+}
+
+.image-control {
+    min-width: 0;
+}
+
+.upload-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.upload-actions .arco-btn {
+    margin: 0;
+    border-radius: var(--my-radius);
+}
+
+.upload-help {
+    margin-top: 7px;
+    font-size: 11px;
+    line-height: 18px;
+    color: var(--my-text-3);
+}
+
+/* 吸底保存栏 */
+
+.sticky-footer {
+    position: sticky;
+    bottom: 8px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 58px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--my-border);
+    border-radius: var(--my-radius);
+    box-shadow: 0 7px 24px rgba(31, 35, 41, 0.1);
+    backdrop-filter: blur(8px);
+}
+
+.footer-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--my-text-3);
+}
+
+.footer-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    background: var(--my-success);
+    border-radius: 50%;
+}
+
+.footer-dot.changed {
+    background: var(--my-warning);
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.footer-actions .arco-btn {
+    min-width: 94px;
+    margin: 0;
+    border-radius: var(--my-radius);
+}
+
+/* 兼容旧样式 */
+
+.seo-content {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.Hui-information,
+.Hui-grid,
+.content-item,
+.Hui-file,
+.Hui-delede,
+.Hui-baocun,
+.isIndes {
+    box-sizing: border-box;
+}
+
+/* 不再全局覆盖 .arco-input-wrapper，避免污染其他页面 */
+
+/* 响应式 */
+
+@container (max-width: 800px) {
+    .intro-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .my-page {
+        padding: 10px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .settings-section {
+        grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+    .section-content {
+        padding: 16px;
+    }
+
+    .section-index {
+        padding-top: 18px;
+    }
+
+    .image-setting {
+        grid-template-columns: 1fr;
+    }
+
+    .image-preview {
+        width: 100%;
+        max-width: 320px;
+        height: 260px;
+    }
+}
+
+@media (max-width: 520px) {
+    .page-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-actions .arco-btn {
+        width: 100%;
+    }
+
+    .settings-section {
+        grid-template-columns: 1fr;
+    }
+
+    .section-index {
+        justify-content: flex-start;
+        padding: 8px 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--my-border-light);
+    }
+
+    .sticky-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-actions {
+        width: 100%;
+    }
+
+    .footer-actions .arco-btn {
+        flex: 1;
+    }
+
+    .upload-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .my-page *,
+    .my-page *::before,
+    .my-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

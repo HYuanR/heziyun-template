@@ -1,0 +1,65 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "6565",
+      "name": "地区浮层弹出警告",
+      "font_class": "diqufucengdanchujinggao",
+      "unicode": "346f",
+      "unicode_decimal": 13423
+    },
+    {
+      "icon_id": "844603",
+      "name": "勾1",
+      "font_class": "gou1",
+      "unicode": "e714",
+      "unicode_decimal": 59156
+    },
+    {
+      "icon_id": "1004606",
+      "name": "错误-关闭2",
+      "font_class": "cuowuguanbi2",
+      "unicode": "e62d",
+      "unicode_decimal": 58925
+    },
+    {
+      "icon_id": "3401331",
+      "name": "错误",
+      "font_class": "cuowu",
+      "unicode": "e6a8",
+      "unicode_decimal": 59048
+    },
+    {
+      "icon_id": "7335473",
+      "name": "向右箭头",
+      "font_class": "xiangyoujiantou",
+      "unicode": "eb21",
+      "unicode_decimal": 60193
+    },
+    {
+      "icon_id": "7708058",
+      "name": "右箭头02",
+      "font_class": "youjiantou",
+      "unicode": "e622",
+      "unicode_decimal": 58914
+    },
+    {
+      "icon_id": "14666096",
+      "name": "右箭头",
+      "font_class": "youjiantou1",
+      "unicode": "e733",
+      "unicode_decimal": 59187
+    },
+    {
+      "icon_id": "40870777",
+      "name": "删除错误",
+      "font_class": "a-appround6",
+      "unicode": "e939",
+      "unicode_decimal": 59705
+    }
+  ]
+}

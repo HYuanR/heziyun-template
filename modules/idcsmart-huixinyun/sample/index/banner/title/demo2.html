@@ -1,0 +1,80 @@
+<h2 class="opening-sale-title">
+    <span class="opening-sale-title__year">2025</span>
+    <span class="opening-sale-title__text">开年大促</span>
+</h2>
+
+<style>
+.opening-sale-title {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 8px 2px 12px;
+
+    color: #172b4d;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* 年份 */
+.opening-sale-title__year {
+    color: #246bfd;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+/* 主标题 */
+.opening-sale-title__text {
+    position: relative;
+}
+
+/* 底部简洁装饰线 */
+.opening-sale-title::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #246bfd 0%,
+        rgba(36, 107, 253, 0.12) 100%
+    );
+    border-radius: 10px;
+
+    content: "";
+}
+
+/* 年份左侧小方块 */
+.opening-sale-title::before {
+    width: 7px;
+    height: 24px;
+
+    background: #246bfd;
+    border-radius: 2px;
+
+    content: "";
+}
+
+@media (max-width: 768px) {
+    .opening-sale-title {
+        gap: 8px;
+        font-size: 25px;
+    }
+
+    .opening-sale-title__year {
+        font-size: 31px;
+    }
+
+    .opening-sale-title::before {
+        width: 5px;
+        height: 19px;
+    }
+}
+</style>

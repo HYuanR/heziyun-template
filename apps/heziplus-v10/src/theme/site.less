@@ -1,0 +1,530 @@
+.hezi-seo-preview {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 5rem 1.25rem 2rem;
+    color: var(--hz-text);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+
+    h1 { margin: 0 0 0.75rem; font-size: 1.75rem; font-weight: 700; }
+    p, nav, time, ul, ol { margin: 0.75rem 0; }
+    ul, ol { padding-left: 1.5rem; }
+    ul > li { list-style: disc; }
+    ol > li { list-style: decimal; }
+    nav ul { display: flex; flex-wrap: wrap; padding-left: 0; }
+    nav li { list-style: none; margin: 0 1rem 0.25rem 0; }
+    a { color: var(--hz-primary); text-decoration: underline; }
+    a:focus { outline: 2px solid var(--hz-primary); outline-offset: 2px; }
+    img { max-width: 100%; height: auto; }
+    pre { overflow-x: auto; }
+}
+
+// 地图区域沿用页面底色。
+body .Heziyun-build.Heziyun-padding { background: transparent; }
+
+// 平面图按图片本身的尺寸计算百分比，节点中心对准经纬度。
+.Heziyun-build .Heziyun-constructionContent .Heziyun-map {
+    align-self: center;
+    margin-bottom: clamp(16px, 1.5vw, 24px);
+    > img { display: block; height: auto; mix-blend-mode: multiply; }
+    > .Heziyun-item { transform: translate(-50%, -50%); }
+}
+
+// 主题一原版地图的水域为白色，深色模式下让水域融入页面。
+html[data-theme='dark'] .Heziyun-build .Heziyun-constructionContent .Heziyun-map {
+    background: var(--hz-bg);
+    > img { filter: invert(1) brightness(3); mix-blend-mode: screen; }
+    .Heziyun-backs { background: var(--hz-surface) !important; color: var(--hz-text); }
+}
+
+// Site and commerce overrides only. Light mode keeps the components' original CSS.
+html[data-theme='dark'] {
+    body:not(.hezi-clientarea) { background: var(--hz-bg) !important; color: var(--hz-text); }
+
+    .commerce-page,
+    .Heziyun-goodsList,
+    .hz-catalog,
+    .hz-catalog-popup {
+        --commerce-blue: var(--hz-primary) !important;
+        --commerce-line: var(--hz-border) !important;
+        --commerce-muted: var(--hz-muted) !important;
+        --catalog-blue: var(--hz-primary) !important;
+        --catalog-line: var(--hz-border) !important;
+        --catalog-muted: var(--hz-muted) !important;
+        color: var(--hz-text) !important;
+    }
+    .commerce-page,.Heziyun-goodsList { background: var(--hz-bg) !important; }
+    .commerce-page,
+    body:has(.commerce-page .cart-panel) :is(.arco-select-dropdown, .arco-message) {
+        --primary-1: 32,52,86;
+        --primary-2: 43,67,109;
+        --primary-5: 154,188,255;
+        --primary-6: var(--hz-primary-rgb);
+        --primary-7: 110,158,249;
+        --commerce-danger: #ff98a0;
+    }
+    .commerce-page {
+        .arco-input:not(:disabled)::placeholder { color: var(--hz-muted); }
+        .arco-checkbox:not(.arco-checkbox-checked, .arco-checkbox-indeterminate, .arco-checkbox-disabled, :hover, :focus-within) .arco-checkbox-icon,
+        .arco-radio:not(.arco-radio-checked, .arco-radio-disabled, :hover, :focus-within) .arco-radio-icon {
+            border-color: var(--color-border-4);
+        }
+        .arco-checkbox:not(.arco-checkbox-checked, .arco-checkbox-indeterminate, .arco-checkbox-disabled):hover .arco-checkbox-icon,
+        .arco-radio:not(.arco-radio-checked, .arco-radio-disabled):is(:hover, :focus-within) .arco-radio-icon {
+            border-color: var(--hz-primary);
+        }
+        :is(.arco-checkbox-checked, .arco-checkbox-indeterminate) .arco-checkbox-icon,
+        .arco-radio-checked .arco-radio-icon { --color-white: var(--hz-bg); }
+        :is(.arco-checkbox-checked, .arco-checkbox-indeterminate):not(.arco-checkbox-disabled):focus-within .arco-checkbox-icon {
+            background-color: var(--hz-primary);
+        }
+    }
+
+    // Shared marketing navigation, including panels teleported to body.
+    .hy-header {
+        --hy-text: var(--hz-text) !important;
+        --hy-text-secondary: var(--hz-muted) !important;
+        --hy-border: var(--hz-border) !important;
+        --hy-primary: var(--hz-primary) !important;
+    }
+    .Heziyun-header .Heziyun-default,
+    .Heziyun-header .Heziyun-integration,
+    .Heziyun-header .Heziyun-dropDownContent,
+    .Heziyun-header .Heziyun-informationDropdown,
+    .Heziyun-header .Heziyun-closes,
+    .Heziyun-moveDropdown,
+    .Heziyun-moveDropdown .Heziyun-closeDropdownMenu,
+    .Heziyun-moveDropdown .Heziyun-userInfo,
+    .Heziyun-moveDropdown .Heziyun-informationDropdown,
+    .Heziyun-moveDropdown .Heziyun-search,
+    .Heziyun-moveDropdown .Heziyun-moveMenuTow-item,
+    .hy-header::before,.hy-header::after,
+    .hy-mega-menu,.hy-mega-menu__aside,.hy-mega-menu__product,
+    .hy-mobile-panel,.hy-mobile-language-sheet,
+    .hy-mobile-language-sheet__list > button {
+        background: var(--hz-surface) !important;
+        color: var(--hz-text) !important;
+        border-color: var(--hz-border) !important;
+    }
+    .Heziyun-header .Heziyun-rightMenu,
+    .Heziyun-moveDropdown .Heziyun-moveMenu,
+    .Heziyun-moveDropdown .Heziyun-search input,
+    .Heziyun-moveDropdown .Heziyun-itemProduct,
+    .hy-mobile-nav__products,
+    .hy-mobile-language-check {
+        background: var(--hz-soft) !important;
+        border-color: var(--hz-border) !important;
+    }
+    .Heziyun-header .Heziyun-navjumpTo,
+    .Heziyun-header .Heziyun-console,
+    .Heziyun-header .Heziyun-letter span,
+    .Heziyun-header .Heziyun-navigationList .Heziyun-item,
+    .Heziyun-header .Heziyun-drawDescription span,
+    .Heziyun-header .Heziyun-rightMenu li a > span,
+    .Heziyun-moveDropdown .Heziyun-closeDropdownMenu span,
+    .Heziyun-moveDropdown .Heziyun-letter span,
+    .Heziyun-moveDropdown .Heziyun-titles span,
+    .Heziyun-moveDropdown .Heziyun-itemProduct > span,
+    .Heziyun-moveDropdown .Heziyun-search input,
+    .hy-actions__link,.hy-user,.hy-user__name,.hy-mobile-nav__main,.hy-mobile-nav__second,
+    .hy-mobile-nav__products a,.hy-mobile-language-sheet__option strong,
+    .hy-mega-menu__category,.hy-mega-menu__product-title {
+        color: var(--hz-text) !important;
+    }
+    .Heziyun-header .Heziyun-drawDescription p,
+    .Heziyun-header .Heziyun-rightMenu li a > p,
+    .hy-mega-menu__product-description,.hy-mega-menu__empty,
+    .hy-mobile-nav__products small,.hy-mobile-language-sheet__option small {
+        color: var(--hz-muted) !important;
+    }
+    .Heziyun-header .Heziyun-informationDropdown .Heziyun-item:hover,
+    .Heziyun-header .Heziyun-console:hover,
+    .Heziyun-header .Heziyun-navigationList .Heziyun-style1,
+    .Heziyun-header .Heziyun-navigationList .Heziyun-style2,
+    .hy-mega-menu__category:hover,.hy-mega-menu__category.is-active,
+    .hy-mega-menu__category.is-style-2.is-active,.hy-mega-menu__product:hover,
+    .hy-mobile-nav__main.is-active,.hy-mobile-nav__second.is-open,.hy-mobile-nav__products a:hover,
+    .hy-mobile-language-sheet__list > button.is-active {
+        background: var(--hz-soft) !important;
+        color: var(--hz-primary) !important;
+    }
+    .hy-mobile-menu-button span,.hy-mobile-panel__close span { background: var(--hz-text) !important; }
+    .hy-mobile-nav__second-list { background: var(--hz-bg) !important; }
+    .hy-mobile-nav__products a { background: var(--hz-surface) !important; }
+    .hy-mobile-nav__group,.hy-mobile-nav__second-group { border-color: var(--hz-border) !important; }
+
+    .Heziyun-whiteFooter,.Heziyun-footer .Heziyun-bottomFooter {
+        background: var(--hz-surface) !important;
+        color: var(--hz-text) !important;
+    }
+    .Heziyun-whiteFooter .Heziyun-explanationBlock span,
+    .Heziyun-whiteFooter .Heziyun-itemLink > span { color: var(--hz-text) !important; }
+    .Heziyun-whiteFooter .Heziyun-itemLink a,
+    .Heziyun-whiteFooter .Heziyun-title p,
+    .Heziyun-whiteFooter .Heziyun-keepOnRecord a,
+    .Heziyun-whiteFooter .Heziyun-keepOnRecord p,
+    .Heziyun-whiteFooter .Heziyun-copyright p,
+    .Heziyun-footer .Heziyun-keepOnRecord a,
+    .Heziyun-footer .Heziyun-keepOnRecord p,
+    .Heziyun-footer .Heziyun-copyright p { color: var(--hz-muted) !important; }
+    .Heziyun-whiteFooter .Heziyun-itemLink a:hover { background: var(--hz-soft) !important; color: var(--hz-primary) !important; }
+    .Heziyun-whiteFooter .Heziyun-friendship,
+    .Heziyun-footer .Heziyun-hotline .Heziyun-small p { color: var(--hz-primary) !important; }
+    body:has(.commerce-page) .Heziyun-whiteFooter {
+        .Heziyun-friendship a { color: var(--hz-primary) !important; }
+        :is(.Heziyun-explanationBlock, .Heziyun-bottomMiddle) { border-color: var(--hz-border); }
+        .arco-collapse-item-content-box a.Heziyun-item {
+            color: var(--hz-muted) !important;
+            border-color: var(--hz-border);
+        }
+        .Heziyun-logo { box-shadow: none !important; }
+        .Heziyun-explanationBlock .Heziyun-item {
+            &:nth-child(1) { --commerce-footer-icon: url('../static/img/footer/kuai1.svg'); }
+            &:nth-child(2) { --commerce-footer-icon: url('../static/img/footer/kuai2.svg'); }
+            &:nth-child(3) { --commerce-footer-icon: url('../static/img/footer/kuai3.svg'); }
+            &:nth-child(4) { --commerce-footer-icon: url('../static/img/footer/kuai4.svg'); }
+            > img { display: none; }
+            &::before {
+                content: '';
+                flex: none;
+                width: 3rem;
+                height: 3rem;
+                background: var(--hz-primary);
+                -webkit-mask: var(--commerce-footer-icon) center / contain no-repeat;
+                mask: var(--commerce-footer-icon) center / contain no-repeat;
+                @media (max-width: 768px) { width: 9vw; height: 9vw; }
+            }
+        }
+    }
+    .Heziyun-contact .Heziyun-contact-content { background: var(--hz-surface-raised) !important; color: var(--hz-text) !important; }
+    .Heziyun-contact .Heziyun-contact-content a:hover { background: var(--hz-soft) !important; }
+    .Heziyun-header .Heziyun-informationDropdown a,
+    .Heziyun-moveDropdown .Heziyun-informationDropdown a { color: var(--hz-text) !important; }
+    .Heziyun-whiteFooter .arco-collapse-item-active > .arco-collapse-item-header,
+    .Heziyun-commonProblem .arco-collapse-item-active > .arco-collapse-item-header { background: var(--hz-soft) !important; }
+
+    // Homepage variants. Blue feature cards, badges, and image/video pixels retain their meaning.
+    .hz-banner2 {
+        --banner-blue: var(--hz-primary) !important;
+        --banner-surface: var(--hz-bg) !important;
+        --banner-ink: var(--hz-text) !important;
+        --banner-muted: var(--hz-muted) !important;
+        --banner-tab-highlight: var(--hz-soft);
+        --banner-wash: linear-gradient(90deg, rgba(16, 18, 24, .88), rgba(16, 18, 24, .81) 36%, rgba(16, 18, 24, .67) 56%, rgba(16, 18, 24, .14) 76%, transparent 94%);
+        --banner-mobile-wash: linear-gradient(105deg, rgba(16, 18, 24, .88), rgba(16, 18, 24, .75) 70%, rgba(16, 18, 24, .65));
+    }
+    @media (max-width: 768px) {
+        .hz-banner2__tab:hover { background: var(--hz-soft) !important; }
+    }
+    .creative-fullpage--slider,.creative-fullpage--slider .slider-inner { background: var(--hz-bg) !important; }
+    .creative-fullpage--slider .slider-inner::after {
+        content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: linear-gradient(90deg,rgba(16,18,24,.94),rgba(16,18,24,.75) 40%,rgba(16,18,24,.12) 85%);
+    }
+    .creative-fullpage--slider .slider-inner .swiper-content { z-index: 2; }
+    .creative-fullpage--slider .swiper-content .title,
+    .creative-fullpage--slider .swiper-content p.disc { color: var(--hz-text) !important; }
+    .Heziyun-blockBackground,.Heziyun-blockBackground .Heziyun-quick,
+    .Heziyun-blockBackground .Heziyun-quick2,.Heziyun-blockBackground .Heziyun-quick3,
+    .Heziyun-commodityTwo,.Heziyun-commodity .Heziyun-height,
+    .Heziyun-commodityTwo .Heziyun-mainBodyCommodity,
+    .Heziyun-journalism { background: var(--hz-bg) !important; }
+    .Heziyun-blockBackground .Heziyun-itemBlock,
+    .Heziyun-blockBackground .Heziyun-itemBlock:hover,
+    .Heziyun-primaryCoverage .Heziyun-itemServer,
+    .Heziyun-convention .Heziyun-itemServer,
+    .Heziyun-journalism .Heziyun-elaborate,
+    .Heziyun-choice .Heziyun-selectContent .Heziyun-itemChoose,
+    .Heziyun-solution .Heziyun-tabar {
+        background: var(--hz-surface) !important;
+        border-color: var(--hz-border) !important;
+    }
+    .Heziyun-commodity .Heziyun-backgroundBlock,
+    .Heziyun-commodity .Heziyun-setUp,
+    .Heziyun-convention .Heziyun-setUp,
+    .Heziyun-choice .Heziyun-label .Heziyun-item,
+    .Heziyun-solution .Heziyun-tabar .Heziyun-item:not(.Heziyun-item-active),
+    .Heziyun-journalism .t-tabs__nav-container,
+    .Heziyun-cloudMarket .Heziyun-quartile .Heziyun-item { background: var(--hz-soft) !important; }
+    .Heziyun-blockBackground .Heziyun-text span,
+    .Heziyun-blockBackground .Heziyun-picture span,
+    .Heziyun-primaryCoverage .Heziyun-itemServer .Heziyun-title,
+    .Heziyun-convention .Heziyun-itemServer .Heziyun-title,
+    .Heziyun-choice .Heziyun-selectContent .Heziyun-itemChoose > span,
+    .Heziyun-choice .Heziyun-label .Heziyun-item,
+    .Heziyun-build .Heziyun-titleDescription span,
+    .Heziyun-build .Heziyun-words .Heziyun-item p,
+    .Heziyun-build .Heziyun-backs span,
+    .Heziyun-cloudMarket .Heziyun-quartile,
+    .Heziyun-commodity-title > span { color: var(--hz-text) !important; }
+    .Heziyun-blockBackground .Heziyun-text p,
+    .Heziyun-primaryCoverage .Heziyun-describe,
+    .Heziyun-convention .Heziyun-describe,
+    .Heziyun-primaryCoverage .Heziyun-setUp span,
+    .Heziyun-convention .Heziyun-setUp span,
+    .Heziyun-itemServer .Heziyun-price,
+    .Heziyun-choice .Heziyun-selectContent .Heziyun-itemChoose > p,
+    .Heziyun-build .Heziyun-titleDescription p,
+    .Heziyun-build .Heziyun-words .Heziyun-item span,
+    .Heziyun-build .Heziyun-itemMark span,
+    .Heziyun-cloudMarket .Heziyun-sketch .Heziyun-text { color: var(--hz-muted) !important; }
+    .Heziyun-commodity .Heziyun-labelColumn .Heziyun-select { color: var(--hz-text) !important; }
+    :is(.Heziyun-commodity,.Heziyun-commodityTwo,.Heziyun-build,.Heziyun-cloudMarket,
+        .Heziyun-open-product,.Heziyun-cooperation-process,.Heziyun-cooperation-support,
+        .Heziyun-commonProblem,.Heziyun-concise,.Heziyun-corporateCulture,
+        .Heziyun-qualifications,.Heziyun-pathwayToGlory,.Heziyun-consultationFeedback,
+        .Heziyun-cloudPushOfficial,.Heziyun-extensionWay,.Heziyun-serviceAdvantages,
+        .Heziyun-framework,.Heziyun-painPoints,.Heziyun-serviceSupport,
+        .Heziyun-zeroYuanFiling,.Heziyun-Refund,.Heziyun-FaultCompensation,.Heziyun-journalism)
+        .Heziyun-commodity-title p { color: var(--hz-muted) !important; }
+    .Heziyun-journalism .t-tabs__nav-item { color: var(--hz-muted) !important; }
+    .Heziyun-journalism .t-tabs__nav-item--active { color: var(--hz-text) !important; }
+    .Heziyun-journalism .t-tabs__active-bar { background: var(--hz-surface-raised) !important; }
+    .news-showcase,.news-showcase__shell { background: linear-gradient(180deg,#102a59,var(--hz-bg) 62%) !important; }
+    .news-showcase__tabs,.news-showcase__tab.is-active,.featured-card,.news-item,
+    .news-showcase__more,.news-loading__featured,.news-loading__item {
+        background: var(--hz-surface) !important; border-color: var(--hz-border) !important;
+    }
+    .news-showcase__tab,.featured-card__copy > p,.featured-card__date-side,.news-item__content time { color: var(--hz-muted) !important; }
+    .featured-card__title-row h3,.featured-card__date-main,.news-item__content h3 { color: var(--hz-text) !important; }
+    .news-item__icon,.news-item__arrow { background: var(--hz-soft) !important; color: var(--hz-primary) !important; }
+    .news-showcase__tab.is-active,.featured-card__detail,.news-showcase__more { color: var(--hz-primary) !important; }
+
+    // Shared catalog and checkout surfaces, including the home catalog and teleported popup.
+    .commerce-panel,.hz-catalog__filters,.hz-catalog__state,.hz-catalog__card,
+    .hz-catalog__append-status,.hz-catalog__more-retry,.hz-catalog-popup,
+    .hz-ssl__filters,.hz-ssl__state,.hz-ssl__table-scroll,.hz-ssl__configuration,
+    .domain-search-panel,.domain-results,.domain-cart,.domain-state,
+    .commerce-page .product-panel,.commerce-page .summary-panel,
+    .commerce-page .state-panel,.commerce-page .empty-panel {
+        background: var(--hz-surface) !important;
+        border-color: var(--hz-border) !important;
+        color: var(--hz-text) !important;
+    }
+    .hz-catalog__card-heading,.hz-ssl__configuration h3,
+    .domain-price-list,.domain-whois,
+    .commerce-page .product-panel .arco-table-th,
+    .hz-ssl__table-scroll .arco-table-th,
+    .hz-ssl__table-scroll .arco-table-tr.is-selected .arco-table-td,
+    .hz-catalog__rich-content:focus-visible { background: var(--hz-soft) !important; }
+    .hz-catalog__series:not(.hz-catalog__region),
+    .hz-catalog-popup .hz-catalog__series,.hz-catalog__region:not(.is-selected) {
+        background: var(--hz-soft) !important; border-color: var(--hz-border) !important; color: var(--hz-text) !important;
+    }
+    .hz-catalog__series[aria-pressed='true'],
+    .hz-catalog-popup .hz-catalog__series[aria-pressed='true'],.hz-catalog__region.is-selected {
+        background: #203456 !important; border-color: var(--hz-primary) !important; color: var(--hz-primary) !important;
+    }
+    .hz-catalog__region:not(.is-selected):is(:hover, :focus-visible) {
+        background-color: #fff !important; border-color: #347dff !important; color: #1670ff !important;
+    }
+    .hz-catalog__region:not(.is-selected):is(:hover, :focus-visible) .hz-catalog__region-description { color: #667085 !important; }
+    .hz-catalog__region-badges > span:not(.is-hot) { background: var(--hz-soft) !important; color: var(--hz-muted) !important; }
+    .commerce-heading h1,.commerce-panel h2,.catalog-heading h1,
+    .hz-catalog__card h3,.hz-catalog__state strong,.hz-ssl,.hz-ssl__configuration h3,
+    .hz-ssl__product-radio,.domain-catalog,.domain-catalog h3,.domain-name,
+    .commerce-page .cart-product-name,.commerce-page .summary-totals dd,
+    .commerce-page .grand-total dt,.commerce-page .arco-card-header-title { color: var(--hz-text) !important; }
+    .catalog-heading p,.hz-catalog__rich-content,.hz-catalog__fallback,
+    .hz-catalog__slash,.hz-catalog__sort button,.hz-catalog__price span,
+    .hz-catalog__region-description,.hz-catalog-popup__title,
+    .hz-ssl__state,.hz-ssl__table-hint,.hz-ssl__quote-loading,.hz-ssl__quote del,
+    .domain-catalog .muted,.domain-state,.domain-suffix-filter,.domain-whois,
+    .commerce-page .cart-config,.commerce-page .cart-muted,.commerce-page .cart-stock,
+    .commerce-page .cart-discount-line,.commerce-page .cart-scroll-hint,.commerce-page .cart-total,
+    .commerce-page .section-label,.commerce-page .cycle,.commerce-page .promo-code,
+    .commerce-page .summary-product,.commerce-page .summary-product small,
+    .commerce-page .summary-totals dt,.commerce-page .agreement-region,
+    .commerce-page .payment-hint,.commerce-page .empty-panel p,
+    .commerce-page .product-panel .arco-table-th,.commerce-page .product-panel .arco-table-td { color: var(--hz-muted) !important; }
+    .commerce-money,.commerce-page .cart-subtotal,.commerce-page .cart-total strong,
+    .domain-amount,.domain-cart-total strong,.domain-prices summary,.file-button { color: var(--hz-primary) !important; }
+    .commerce-page {
+        :is(.cart-item-error, .validation-error, .summary-totals .discount) { color: var(--commerce-danger) !important; }
+        .grand-total dd { color: var(--hz-primary) !important; }
+        :is(.product-panel, .summary-panel) .arco-card-header { border-bottom-color: var(--hz-border); }
+        .cart-panel {
+            .arco-table-th { background: var(--hz-soft); }
+            :is(.arco-table-th, .arco-table-td) { border-color: var(--hz-border); }
+            .arco-tag-arcoblue { color: var(--hz-primary); background-color: rgb(var(--primary-1)); }
+            .arco-tag-red { color: var(--commerce-danger); }
+        }
+    }
+    body:has(.commerce-page .cart-panel) {
+        :is(.arco-select-dropdown, .arco-message) {
+            --color-bg-popup: var(--hz-surface-raised);
+            border-color: var(--hz-border);
+        }
+        .arco-select-dropdown { --color-fill-2: var(--hz-soft); }
+        .arco-modal {
+            :is(.arco-modal-header, .arco-modal-footer) { border-color: var(--hz-border); }
+            .arco-btn-primary.arco-btn-status-danger:not(:disabled):not(.arco-btn-disabled) { color: var(--hz-bg); }
+        }
+    }
+    .domain-result:hover,.domain-cart-item:hover { background: var(--hz-soft) !important; border-color: var(--hz-border) !important; }
+    .domain-tabs .is-selected { background: #203456 !important; color: var(--hz-primary) !important; }
+    .hz-ssl__filter .arco-radio-button { background: var(--hz-surface) !important; }
+    .hz-ssl__filter .arco-radio-button:hover,.hz-ssl__filter .arco-radio-checked { background: var(--hz-soft) !important; }
+    .hz-catalog__rich-content :is(.hz-product-top-label,.hz-product-spec-note,.hz-product-tags > span,.Hui-preview2 > div,.Hui-titleIcon > i,.Hui-titleIcon > em) {
+        background: var(--hz-soft) !important; border-color: var(--hz-border) !important; color: var(--hz-muted) !important;
+    }
+    .hz-catalog__rich-content :is(.hz-product-spec-title,.hz-product-spec-value,.Hui-textimg,.Hui-titleIcon > p,.Hui-preview,.Hui-preview > p,.Hui-thisStatement) { color: var(--hz-muted) !important; }
+    .hz-catalog__rich-content :is(th,td,.hz-product-spec,.Hui-titleIcon,.Hui-preview) { border-color: var(--hz-border) !important; }
+    .hz-catalog__rich-content a[href] { color: var(--hz-primary) !important; }
+    .hz-catalog__primary-button,.hz-banner2__action,
+    .hy-register,.hy-mobile-register {
+        color: #101218 !important; background: var(--hz-primary) !important; border-color: var(--hz-primary) !important;
+    }
+    .hz-catalog__primary-button:hover,.hz-banner2__action:hover,
+    .hy-register:hover,.hy-mobile-register:hover { background: #9abcff !important; color: #101218 !important; }
+    .payment-dialog { color: var(--hz-text) !important; }
+    .payment-amounts strong { color: var(--hz-primary) !important; }
+    .payment-amounts small,.payment-method small,.payment-dialog .payment-hint,
+    .payment-qr > p,.payment-redirect > p { color: var(--hz-muted) !important; }
+    .payment-method.selected { background: #203456 !important; color: var(--hz-primary) !important; border-color: var(--hz-primary) !important; }
+    .payment-instructions { background: var(--hz-soft) !important; }
+    .payment-instructions a { color: var(--hz-primary) !important; }
+    .payment-expiry { color: #f4c76c !important; }
+    .payment-summary,.payment-method,.payment-gateway,.payment-actions,
+    .payment-instructions th,.payment-instructions td { border-color: var(--hz-border) !important; }
+
+    // Marketing content sections shared by the solution, company, and service pages.
+    .Heziyun-banners { box-shadow: inset 0 0 0 100vmax rgba(16,18,24,.6); }
+    .Heziyun-banners .Heziyun-banner-title > h1,
+    .Heziyun-banners .Heziyun-banner-title > span:not(.btn-shine),
+    .Heziyun-banners .Heziyun-banner-title > p { color: var(--hz-text) !important; }
+    .Heziyun-corporateCulture,.Heziyun-cloudPushOfficial,.Heziyun-extensionWay,
+    .Heziyun-serviceAdvantages,.Heziyun-painPoints,.Heziyun-zeroYuanFiling,
+    .Heziyun-Refund,.Heziyun-serviceSupport,.Heziyun-commonProblem {
+        background: var(--hz-bg) !important;
+    }
+    .Heziyun-cooperation-support,.Heziyun-framework,.Heziyun-FaultCompensation,
+    .Heziyun-function,.Heziyun-custome,.Heziyun-characteristics,.Heziyun-quickStart,
+    .Heziyun-newsList,.Heziyun-detailsContent .Heziyun-primaryColor,
+    .Heziyun-detailsContent .Heziyun-upAndDownPages .Heziyun-left,
+    .Heziyun-detailsContent .Heziyun-upAndDownPages .Heziyun-right,
+    .Heziyun-detailsContent .Heziyun-right .Heziyun-item,
+    .Heziyun-domainSearch .Heziyun-search,.Heziyun-domainSearch .Heziyun-suffix,
+    .Heziyun-domainSearch .Heziyun-recommend,
+    .Heziyun-keepOnRecord .Heziyun-problemText,.Heziyun-refund .Heziyun-refundIssue,
+    .Heziyun-cooperation .Heziyun-itemSolid,.Heziyun-cooperation .Heziyun-itemSupport,
+    .Heziyun-capacity .Heziyun-itemAbility,.Heziyun-extension .Heziyun-itemPush,
+    .Heziyun-corporateCulture .Heziyun-content .Heziyun-item,
+    .Heziyun-consultationFeedback .Heziyun-left input,
+    .Heziyun-consultationFeedback .Heziyun-left textarea,
+    .Heziyun-serviceAdvantages .Heziyun-itemSolve,
+    .Heziyun-compensationType .Heziyun-itemType,
+    .Heziyun-serviceSupport .Heziyun-contents .Heziyun-item {
+        background: var(--hz-surface) !important;
+        border-color: var(--hz-border) !important;
+        color: var(--hz-text) !important;
+    }
+    .Heziyun-applicationScenarios .swiper-slide { background: var(--hz-surface) !important; }
+    .Heziyun-applicationScenarios .swiper-slide > span { color: var(--hz-text) !important; }
+    .Heziyun-custome .partners-track .Heziyun-item { background: var(--hz-soft) !important; }
+    .Heziyun-function .Heziyun-content .Heziyun-item,
+    .Heziyun-quickStart .Heziyun-content .Heziyun-item,
+    .Heziyun-keepOnRecord .Heziyun-itemSketch,
+    .Heziyun-refund .Heziyun-itemSketch,
+    .Heziyun-domainSearch .Heziyun-listWithin .Heziyun-item,
+    .Heziyun-hostList .Heziyun-switchingClasses .Heziyun-active,
+    .Heziyun-newsList .Heziyun-itemNews:hover,
+    .Heziyun-detailsContent .Heziyun-describe,
+    .Heziyun-detailsContent .Heziyun-slogan {
+        background: var(--hz-soft) !important;
+        color: var(--hz-text) !important;
+        border-color: var(--hz-border) !important;
+    }
+    .Heziyun-concise .Heziyun-title,.Heziyun-consultationFeedback .Heziyun-title,
+    .Heziyun-pathwayToGlory .Heziyun-time,
+    .Heziyun-cooperation .Heziyun-itemSolid > span,
+    .Heziyun-capacity .Heziyun-itemAbility > span,
+    .Heziyun-itemSupport .Heziyun-move > span,
+    .Heziyun-promotionAdvantages .Heziyun-majorHeading > span,
+    .Heziyun-itemExtension > span,.Heziyun-extension .Heziyun-itemPush .Heziyun-titles,
+    .Heziyun-serviceAdvantages .Heziyun-title > span,
+    .Heziyun-framework .Heziyun-titleStructure,
+    .Heziyun-painPoints .Heziyun-item > span,
+    .Heziyun-function .Heziyun-title,.Heziyun-function .Heziyun-Qte,
+    .Heziyun-zeroYuanFiling .Heziyun-itemTrot > span,
+    .Heziyun-keepOnRecord .Heziyun-titles,.Heziyun-keepOnRecord .Heziyun-itemSketch > span,
+    .Heziyun-FaultCompensation .Heziyun-title,.Heziyun-FaultCompensation .Heziyun-itemType > span,
+    .Heziyun-refund .Heziyun-titles,.Heziyun-refund .Heziyun-itemSketch > span,
+    .Heziyun-serviceSupport .Heziyun-heades > span,
+    .Heziyun-serviceSupport .Heziyun-title > span,
+    .Heziyun-itemProblem .Heziyun-titles > span,
+    .Heziyun-domainSearch .Heziyun-itemSelect > span,
+    .Heziyun-domainSearch .Heziyun-recommend .Heziyun-title,
+    .Heziyun-newsList .Heziyun-newsDisplay .Heziyun-label,
+    .Heziyun-newsList .Heziyun-time,
+    .Heziyun-headLabel > p,
+    .Heziyun-detailsContent .Heziyun-primaryColor .Heziyun-title,
+    .Heziyun-detailsContent .Heziyun-subheading,
+    .Heziyun-detailsContent .Heziyun-describe span,
+    .Heziyun-detailsContent .Heziyun-describe p:nth-child(2n + 1) { color: var(--hz-text) !important; }
+    .Heziyun-concise .Heziyun-left > p,.Heziyun-option .Heziyun-item > p,
+    .Heziyun-corporateCulture .Heziyun-text > p,
+    .Heziyun-cooperation .Heziyun-itemSolid > p,.Heziyun-capacity .Heziyun-itemAbility > p,
+    .Heziyun-technologicalProcess .Heziyun-itemFlow > p,
+    .Heziyun-promotionAdvantages .Heziyun-itemPower:not(:first-child) > p,
+    .Heziyun-itemExtension > p,.Heziyun-extension .Heziyun-itemPush > p,
+    .Heziyun-serviceAdvantages .Heziyun-title > p,
+    .Heziyun-framework .Heziyun-describe,.Heziyun-framework .Heziyun-itemMatch > p,
+    .Heziyun-painPoints .Heziyun-item > p,
+    .Heziyun-function .Heziyun-content .Heziyun-item > p,
+    .Heziyun-zeroYuanFiling .Heziyun-itemTrot > p,
+    .Heziyun-keepOnRecord .Heziyun-itemSketch > p,
+    .Heziyun-FaultCompensation .Heziyun-itemType > p,
+    .Heziyun-refund .Heziyun-itemSketch > p,
+    .Heziyun-serviceSupport .Heziyun-heades > p,
+    .Heziyun-itemProblem .Heziyun-assemble > p,
+    .Heziyun-itemProblem .Heziyun-assembleGrid > p,
+    .Heziyun-itemProblem .Heziyun-column > p,
+    .Heziyun-hostList .Heziyun-itemClass,
+    .Heziyun-headLabel > a,.Heziyun-headLabel > i,
+    .Heziyun-detailsContent .Heziyun-keyWord,
+    .Heziyun-detailsContent .Heziyun-time,
+    .Heziyun-detailsContent .Heziyun-describe p:nth-child(2n) { color: var(--hz-muted) !important; }
+    .Heziyun-melt :is(th,td) { border-color: var(--hz-border) !important; }
+    .Heziyun-melt th { background: var(--hz-soft) !important; color: var(--hz-text) !important; }
+    .Heziyun-melt td { color: var(--hz-muted) !important; }
+    .Heziyun-detailsContent .Heziyun-shareLink .Heziyun-item { color: var(--hz-muted) !important; }
+    .Heziyun-detailsContent .Heziyun-shareLink .Heziyun-item:hover { background: var(--hz-soft) !important; }
+    .Heziyun-quickJump { background: var(--hz-surface) !important; border-color: var(--hz-border) !important; }
+    .Heziyun-quickJump .Heziyun-item { color: var(--hz-muted) !important; }
+    .Heziyun-quickJump .Heziyun-item.is-active { color: var(--hz-primary) !important; }
+    .Heziyun-domainSearch input,.Heziyun-banner-title .Heziyun-search input {
+        color: var(--hz-text) !important; background: var(--hz-surface) !important; border-color: var(--hz-border) !important;
+    }
+    .qrcode-modal .qrcode-header h3 { color: var(--hz-text) !important; }
+    .qrcode-modal .qrcode-tips .tip-item span { color: var(--hz-muted) !important; }
+
+    // Variable-led landing pages retain their illustrations and green/blue identities.
+    .cloud-guide {
+        --guide-blue: var(--hz-primary) !important;
+        --guide-ink: var(--hz-text) !important;
+        --guide-muted: var(--hz-muted) !important;
+        --guide-border: var(--hz-border) !important;
+        --guide-surface: var(--hz-soft) !important;
+        background: var(--hz-bg) !important;
+    }
+    .cloud-guide .guide-hero { background-color: var(--hz-bg) !important; background-image: linear-gradient(110deg,#182235,#101218) !important; }
+    .guide-navigation,.guide-faq,
+    .guide-faq .arco-collapse-item-header,.guide-faq .arco-collapse-item-content { background: var(--hz-surface) !important; }
+    .guide-table thead th,.guide-table tbody th,.guide-table tbody tr:hover td,
+    .guide-faq .arco-collapse-item-header:hover,.guide-step-number { background: var(--hz-soft) !important; }
+    .bt-page {
+        --ink: var(--hz-text) !important;
+        --muted: var(--hz-muted) !important;
+        --green: #71c895 !important;
+        --deep-green: #9bddb7 !important;
+        background: var(--hz-bg) !important;
+    }
+    .bt-page .hero { background-color: var(--hz-bg) !important; }
+    .bt-page :is(.why-card,.panel,.why-item,.system-card,.command-content,.feature-card) { background: var(--hz-surface) !important; border-color: var(--hz-border) !important; }
+    .bt-page :is(.experience-card,.product-icon,.round-icon,.feature-icon,.feature-arrow,.exp-tags > span,.switch-tabs button,.faq-collapse .arco-collapse-item,.faq-number) { background: var(--hz-soft) !important; }
+    .bt-page :is(.hero h1,.experience-copy h2,.faq-collapse .arco-collapse-item-header,.faq-number) { color: var(--hz-text) !important; }
+    .bt-page :is(.hero-desc,.stat-item span,.experience-copy p,.command-tip,.switch-tabs button) { color: var(--hz-muted) !important; }
+    .bt-page .switch-tabs button.active { color: #9bddb7 !important; background: #1d3c30 !important; }
+    .bt-page .ghost-btn { color: var(--hz-text) !important; background: var(--hz-soft) !important; }
+}

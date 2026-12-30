@@ -1,0 +1,1 @@
+import{s as t}from"./DrHB6Wcp-e3881d44.js";const o="/web/HeziPlus/assets/png/DbMPXUQe-e3881d44.png";function s(o){return t({url:"/shop?limit=".concat(o.limit,"&orderby=").concat(o.orderby,"&sort=").concat(o.sort),method:"get"})}export{o as _,s as g};//# sourceMappingURL=DnHlTHS--e3881d44.js.map

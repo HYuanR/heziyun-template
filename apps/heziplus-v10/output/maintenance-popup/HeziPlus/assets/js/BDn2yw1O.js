@@ -1,0 +1,1 @@
+const s="/web/HeziPlus/assets/png/Bt0fJOHk.png";export{s as h};

@@ -1,0 +1,33 @@
+/* Remove the browser's default inset around a module-owned page. */
+html[data-hezi-list-owned] body {
+  margin: 0;
+}
+
+html[data-hezi-list-owned] #cloudList > .main-card {
+  padding: 20px;
+  background: #fff;
+}
+
+/* The parent temporarily expands the iframe while the legacy modal is open. */
+html[data-hezi-frame-modal],
+html[data-hezi-frame-modal] body {
+  overflow: hidden;
+  background: transparent !important;
+}
+
+html[data-hezi-frame-modal] [data-hezi-module-content] {
+  position: relative;
+  width: var(--hezi-inline-width) !important;
+  left: var(--hezi-inline-left);
+  top: var(--hezi-inline-top);
+}
+
+html[data-hezi-frame-modal] :is(
+  .v-modal, .el-dialog__wrapper, .el-drawer__wrapper, .el-message-box__wrapper,
+  .el-image-viewer__wrapper, .viewer-container.viewer-fixed, .product-upgrade-mask,
+  .el-overlay, .el-overlay-dialog,
+  .arco-modal-mask, .arco-modal-wrapper, .arco-drawer-mask, .arco-drawer-wrapper
+) {
+  position: fixed;
+  inset: 0;
+}

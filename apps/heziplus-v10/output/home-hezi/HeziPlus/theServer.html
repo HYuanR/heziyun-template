@@ -1,0 +1,41 @@
+  {php}
+  if (class_exists(\template\HeziPlus\controller\Seo::class)) {
+      $data = \template\HeziPlus\controller\Seo::serverTemplate($data ?? []);
+  }
+  {/php}
+  {include file="$header_path"}
+  <!-- {:hui_statistics_web('theServer')} -->
+
+  <script type="module" crossorigin src="/web/HeziPlus/assets/js/ChKyNrdA.js"></script>
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DN2cePtU.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CtcI1BWq.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CLmXTjri.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Bwz_LA2L.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DUWMzUtb.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Cf5Wwp0g.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/D4-gjcay.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/eL9YWbDs.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/C914QgnH.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/B1tVEFUs.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Jo6mwh9H.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/y86Ef5x5.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DOokvbln.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/JcLL3AVw.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DYcam5Ix.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DKw1GqNx.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CEgmBakT.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/B5RhS4aN.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BMUxsajR.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/D_-zZTDO.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BtK2vEIv.js">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/Divp5Yyu.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BOqe4QGH.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/CsUikaEY.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BSDrxPmQ.css">
+</head>
+
+<body>
+
+  <div id="app">{$data.seo_content|default=''|raw}</div>
+  
+  {include file="$footer_path"}

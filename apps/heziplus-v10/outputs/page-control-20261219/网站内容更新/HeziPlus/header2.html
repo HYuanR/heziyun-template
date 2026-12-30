@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<script defer src="/web/HeziPlus/maintenance.js" data-hezi-maintenance></script>
+<script data-hezi-theme-init>(function(){var mode='light';try{if(localStorage.getItem('hezi.theme.mode')==='dark')mode='dark'}catch(e){}var root=document.documentElement;root.dataset.theme=mode;root.style.colorScheme=mode;if(mode==='dark')root.style.backgroundColor='#101218';function apply(){if(document.body)document.body.setAttribute('arco-theme',root.dataset.theme||mode)}apply();if(!document.body)document.addEventListener('DOMContentLoaded',apply,{once:true})})();</script>
+    <meta charset="UTF-8">
+    <meta name="hezi-cart-url" content="{:hui_set_theme('cart_url')}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {php}
+    $seoTitle = $data['seo']['title'] ?? $data['title'] ?? '';
+    $seoDescription = $data['seo']['description'] ?? $data['description'] ?? '';
+    {/php}
+    <title>{$seoTitle}</title>
+    <meta name="description" content="{$seoDescription}">
+    <meta name="robots" content="{$data.seo.robots|default='index, follow'}">
+    {if condition="!empty($data['seo']['canonical'])"}
+    <link rel="canonical" href="{$data.seo.canonical}">
+    <meta property="og:url" content="{$data.seo.canonical}">
+    {/if}
+    <meta property="og:type" content="{$data.seo.type|default='website'}">
+    <meta property="og:title" content="{$seoTitle}">
+    <meta property="og:description" content="{$seoDescription}">
+    <meta property="og:site_name" content="{$data.footer.webname|default=''}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{$seoTitle}">
+    <meta name="twitter:description" content="{$seoDescription}">
+    {if condition="!empty($data['seo']['image'])"}
+    <meta property="og:image" content="{$data.seo.image}">
+    <meta name="twitter:image" content="{$data.seo.image}">
+    {/if}
+    {if condition="!empty($data['seo']['json_ld'])"}
+    <script type="application/ld+json">{$data.seo.json_ld|raw}</script>
+    {/if}
+
+    <!--  全局添加代码  -->
+    {$data.globalcode.statistics_code|raw}
+
+    <!-- 预加载logo图片 -->
+    <link rel="preload" href="{$data.domain}{$data.footer.logo1}" as="image">
+
+    <script type="module" crossorigin src="/web/HeziPlus/assets/js/BNdOohK-.js"></script>
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DN2cePtU.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/2r4SdbD1.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Wp_s9-Gn.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/B6r-XzVM.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Bwz_LA2L.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BOrWwALw.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/D4-gjcay.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CY0MhdD3.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BXeDEmu_.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Cq8OO-SO.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/b23AWiqH.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/hCKmFb9J.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/C1T0NI71.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Da4VIH4V.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CGjhc6cm.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BtARaS_n.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BNGL0w1A.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BzWvVybV.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DS5de3X7.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Ddnc6Kgj.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/NdKnXph4.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/G5U-gE8c.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DkiKjALn.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/82BdtfTd.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Dn0_JFTz.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Bc87nUwT.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/B9pHZaRu.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BOtaw6uA.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/bKzZM3lz.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DSXZraaf.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CzrW19t7.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Dq5ncoCB.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/xMuL2jM2.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CU7QkwmH.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DKq-Aset.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/D_-zZTDO.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BX2e17yF.js">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/DU5DohQL.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/9VfAzWAS.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/CJ6Fn8S6.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/D9yfYMHO.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/AiJAGXR2.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/kphthXZX.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/CsUikaEY.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/Mb2FwH0E.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/DQ-DGmGS.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BVdvKeVh.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/mk2FoOHm.css">
+</head>
+        <div id="header"></div>

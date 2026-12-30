@@ -1,0 +1,96 @@
+ .Heziyun-blue {
+     background: rgb(42, 130, 255);
+     background-clip: text;
+     -webkit-background-clip: text;
+     color: transparent;
+     font-weight: 900;
+     line-height: 1.1;
+     text-transform: uppercase;
+     text-decoration: none;
+     /* font-family: "italices"; */
+ }
+
+ .Heziyun-orange {
+     background: rgb(255, 110, 29);
+     background-clip: text;
+     -webkit-background-clip: text;
+     color: transparent;
+     font-weight: 900;
+     line-height: 1.1;
+     text-transform: uppercase;
+     text-decoration: none;
+     /* font-family: "italices"; */
+ }
+
+ .Heziyun-hot {
+     /* 设置渐变背景 */
+     background: linear-gradient(to bottom,
+             rgb(255, 144, 40),
+             rgb(236, 45, 19));
+
+     /* 将背景裁剪到文字区域 */
+     -webkit-background-clip: text;
+     background-clip: text;
+
+     /* 设置文字颜色为透明，让背景渐变显示出来 */
+     color: transparent;
+
+     /* 兼容性处理 */
+     -webkit-text-fill-color: transparent;
+ }
+
+ .Heziyun-deepBlue {
+     /* 设置从左到右的渐变背景 */
+     background: linear-gradient(to right,
+             rgb(2, 92, 255),
+             rgb(13, 186, 249));
+
+     /* 将背景裁剪到文字区域 */
+     -webkit-background-clip: text;
+     background-clip: text;
+
+     /* 设置文字颜色为透明，让背景渐变显示出来 */
+     color: transparent;
+
+     /* 兼容性处理 */
+     -webkit-text-fill-color: transparent;
+ }
+
+ .Heziyun-blueLabel {
+     background-color: rgb(235 242 255);
+     color: rgb(71 158 244);
+     border: 1px solid rgb(110, 165, 241);
+     border-radius: 0.4rem 0 0.4rem 0;
+     -webkit-border-radius: 0.4rem 0 0.4rem 0;
+     -moz-border-radius: 0.4rem 0 0.4rem 0;
+     -ms-border-radius: 0.4rem 0 0.4rem 0;
+     -o-border-radius: 0.4rem 0 0.4rem 0;
+     padding: 0.05rem 0.5rem;
+     font-size: 0.75rem;
+ }
+
+ @media (max-width: 768px) {
+     .Heziyun-blueLabel {
+         font-size: 3vw;
+         padding: 0.05rem 2vw;
+         border-radius: 2vw 0 2vw 0;
+         -webkit-border-radius: 2vw 0 2vw 0;
+         -moz-border-radius: 2vw 0 2vw 0;
+         -ms-border-radius: 2vw 0 2vw 0;
+         -o-border-radius: 2vw 0 2vw 0;
+     }
+ }
+
+ .Heziyun-blueGradient {
+     background: -webkit-linear-gradient(left, rgb(41, 130, 255), rgb(195 215 246 / 12%));
+     padding: 0.1rem 1rem;
+     -webkit-clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+     clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+ }
+
+ .Heziyun-redGradient {
+     background: -webkit-linear-gradient(left, rgb(255 41 41), rgba(246, 224, 195, 0.46));
+     padding: 0.1rem 1rem;
+     -webkit-clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+     clip-path: polygon(2% 0%, 100% 0%, 98% 100%, 0% 100%);
+ }

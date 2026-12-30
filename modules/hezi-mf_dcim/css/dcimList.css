@@ -1,0 +1,259 @@
+#cloudList[data-hezi-module="mf_dcim"] {
+  font-family: var(--hezi-font);
+  font-weight: 400;
+  font-size: 14px;
+  color: #171725;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .title-text {
+  font-size: 28px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .add-btn {
+  width: 60px;
+  height: 24px;
+  border: 1px solid var(--color-primary);
+  opacity: 1;
+  border-radius: 3px;
+  color: var(--color-primary);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: var(--hezi-font);
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-menu {
+  width: 100%;
+  border-bottom: 1px solid #E6E7EB;
+  display: flex;
+  flex-direction: row;
+  margin-top: 40px;
+
+
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-menu .active {
+  border-bottom: 1px solid var(--color-primary);
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .card-menu-item {
+  font-size: 15px;
+  color: #1E2736;
+  padding-bottom: 13px;
+  cursor: pointer;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .card-menu-item:not(:first-child) {
+  margin-left: 40px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search .right-search {
+  flex: 1;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  column-gap: 20px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search .right-search .el-select,
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search .right-search .el-input {
+  width: 220px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .search-btn {
+  min-width: 80px;
+  background: var(--color-primary);
+  opacity: 1;
+  border-radius: 3px;
+  font-size: 16px;
+  color: #FFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-table {
+  margin-top: 40px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) tbody tr:hover {
+  cursor: pointer;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .column-id {
+  cursor: pointer;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .column-id:hover {
+  border-bottom: 1px solid black;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .area {
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .area-img {
+  height: 18px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .area-country {
+  margin-left: 8px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .area-city {
+  margin-left: 8px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .cloud-name {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .cloud-name .packge-name {
+  color: #171725;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .cloud-name .name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #8692B0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .power-status {
+  display: flex;
+  align-items: center;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .power-status img {
+  width: 24px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .power-status .status-text {
+  color: #1E2736;
+  margin-left: 7px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .os {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .os-img {
+  width: 28px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .os-text {
+  margin-left: 8px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .status {
+  width: 56px;
+  height: 26px;
+  border-radius: 4px;
+  background: pink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .operation .dot {
+  color: var(--color-primary);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-table .page {
+  padding-right: 40px;
+  padding-bottom: 1px;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .el-input__suffix {
+  display: flex;
+  align-items: center;
+}
+
+:where(#cloudList[data-hezi-module="mf_dcim"]) .input-search {
+  padding-right: 10px;
+  cursor: pointer;
+}
+
+[data-hezi-module-overlay="mf_dcim"].el-popover {
+  min-width: 50px !important;
+}
+
+@media screen and (max-width: 768px) {
+  #cloudList[data-hezi-module="mf_dcim"],
+  :where(#cloudList[data-hezi-module="mf_dcim"]) :is(.main-card, .main-card-table) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-title .title-text {
+    word-break: normal;
+  }
+
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search {
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search .right-search {
+    flex: 1 1 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search .right-search > :is(.el-select, .el-input) {
+    flex: 1 1 140px;
+    min-width: 0;
+    width: auto;
+  }
+
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search .right-search > .el-select > .el-input {
+    width: 100%;
+  }
+
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .right-search .el-input__inner {
+    font-size: 16px;
+  }
+
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-search .search-btn,
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .batch-op-btn .el-dropdown .el-button-group .el-button {
+    padding-inline: 14px;
+  }
+
+  :where(#cloudList[data-hezi-module="mf_dcim"]) .main-card-table .page { padding-right: 0; }
+}

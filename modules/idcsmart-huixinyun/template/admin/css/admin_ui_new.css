@@ -1,0 +1,336 @@
+.huixin-arco-app {
+    display: contents;
+}
+
+:is([data-huixin-admin], .huixin-admin-dialog) .arco-spin,
+[data-huixin-admin], [data-huixin-admin] > .arco-layout-content {
+    min-width: 0;
+}
+
+.huixin-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.huixin-page-heading > :last-child {
+    min-width: 0;
+}
+
+.huixin-back-row {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+/* 首页卡片的二级页面。长表格保留宽屏空间，配置表单限制阅读宽度。 */
+#content.huixin-module-page {
+    --module-inset: 20px;
+    --module-gap: 12px;
+    box-sizing: border-box;
+    padding: var(--module-inset);
+}
+
+.huixin-module-page > .arco-layout-content {
+    width: 100%;
+    max-width: 1680px;
+    min-height: 0;
+    margin-inline: auto;
+}
+
+.huixin-module-page:is([data-hx-standalone], .group-page, .my-page, .company-page, .theme-page) > .arco-layout-content {
+    max-width: 1320px;
+}
+
+.huixin-module-page .huixin-back-row {
+    margin-bottom: 8px;
+}
+
+/* 标题和操作按实际可用空间换行，避免后台侧栏或页面断点挤压标题。 */
+.huixin-module-page :is(.panel-toolbar, .page-header) {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 12px 20px;
+    min-height: 0;
+    padding: 14px var(--module-inset);
+}
+
+.huixin-module-page :is(.panel-toolbar, .page-header) > .huixin-page-heading {
+    flex: 1 1 340px;
+}
+
+.huixin-module-page .page-actions {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: auto;
+    max-width: 100%;
+    margin-left: auto;
+}
+
+.huixin-module-page .page-actions .arco-btn {
+    width: auto;
+    min-width: 0;
+}
+
+.huixin-module-page .page-actions > .hx-editor:empty,
+.huixin-module-page .page-actions:empty {
+    display: none;
+}
+
+.huixin-module-page .page-header + .content-panel {
+    margin-top: var(--module-gap);
+}
+
+.huixin-module-page :is(.content-panel, .editor-panel) > .arco-tabs > .arco-tabs-content {
+    padding-top: 0;
+}
+
+.huixin-module-page .navigation-filter,
+.huixin-module-page .filter-selects {
+    flex-wrap: wrap;
+}
+
+.huixin-module-page .arco-layout-content > .content-panel:first-child {
+    margin-top: 0;
+}
+
+.huixin-module-page .content-panel > .sort-notice {
+    margin: var(--module-gap) var(--module-inset) 0;
+}
+
+.huixin-module-page .content-panel > :is(.navigation-filter, .filter-note, .table-shell, .table-footer, .pagination-wrap) {
+    padding-inline: var(--module-inset);
+}
+
+.huixin-module-page .content-panel > .table-shell {
+    padding-top: var(--module-gap);
+}
+
+.huixin-module-page .content-panel > :is(.table-footer, .pagination-wrap) {
+    align-items: center;
+    min-height: 0;
+    padding-block: var(--module-gap);
+}
+
+/* 小表格中固定的操作列会遮住名称和预览，让它跟随其余列横向滚动。 */
+.huixin-module-page .table-shell:not(.visit-filter) {
+    container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+    .huixin-module-page .table-shell .arco-table-col-fixed-right {
+        position: static;
+    }
+
+    .huixin-module-page .table-shell .arco-table-col-fixed-right-first::after {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    #content.huixin-module-page {
+        --module-inset: 12px;
+    }
+
+    .huixin-module-page .huixin-page-heading {
+        gap: 6px;
+    }
+
+    .huixin-module-page .page-actions {
+        flex: 1 1 100%;
+    }
+
+    .huixin-module-page .page-actions > :is(.arco-btn, .hx-editor),
+    .huixin-module-page .hx-local-button .arco-btn {
+        flex: 1 1 auto;
+    }
+
+    .huixin-module-page .page-actions .hx-local-button {
+        width: 100%;
+    }
+
+    .huixin-module-page .arco-pagination {
+        justify-content: center;
+    }
+}
+
+[data-huixin-admin] .huixin-home-back.arco-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: var(--color-text-1, #1d2129);
+    background: transparent;
+    text-decoration: none;
+}
+
+[data-huixin-admin] .huixin-home-back.arco-btn:hover {
+    color: rgb(var(--primary-6));
+}
+
+[data-huixin-admin] .huixin-home-back.arco-btn:focus-visible {
+    outline: 2px solid rgb(var(--primary-6));
+    outline-offset: 2px;
+}
+
+.huixin-home-back .arco-icon {
+    font-size: 20px;
+}
+
+.huixin-loading-content {
+    display: block;
+}
+
+:where([data-tab-slider]) {
+    position: relative;
+}
+
+[data-tab-slider],
+.huixin-sliding-tabs > .arco-tabs-nav .arco-tabs-nav-tab-list {
+    isolation: isolate;
+    --huixin-slider-motion: 220ms cubic-bezier(.2, .75, .25, 1);
+}
+
+[data-tab-slider] > .huixin-tab-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    border-radius: var(--huixin-slider-radius, 0);
+    background: var(--huixin-slider-bg, #e9f1ff);
+    pointer-events: none;
+    transition: transform var(--huixin-slider-motion),
+        width var(--huixin-slider-motion), height var(--huixin-slider-motion);
+}
+
+.arco-radio-group-button[data-tab-slider] {
+    --huixin-slider-bg: var(--color-bg-5);
+}
+
+.arco-radio-group-button[data-slider-ready] .arco-radio-button.arco-radio-checked {
+    background-color: transparent;
+}
+
+.huixin-sliding-tabs > .arco-tabs-nav .arco-tabs-tab {
+    justify-content: center;
+    margin-inline: 2px;
+    padding-inline: 12px;
+}
+
+.huixin-sliding-tabs > .arco-tabs-nav .arco-tabs-nav-ink {
+    top: 5px;
+    bottom: 5px;
+    z-index: -1;
+    height: auto;
+    background: #e9f1ff;
+    pointer-events: none;
+    transition: left var(--huixin-slider-motion), width var(--huixin-slider-motion);
+}
+
+body:has([data-huixin-admin]:not(.hy-dashboard))
+    :is([data-huixin-admin], .huixin-admin-dialog, .arco-popconfirm)
+    :is(.arco-btn, .arco-radio-group-button, .arco-radio-button, .arco-pagination-item) {
+    border-radius: 0 !important;
+}
+
+#layout .right-box:has(.area > .huixin-arco-app) {
+    min-width: 0;
+}
+
+.huixin-admin-dialog .arco-modal-wrapper {
+    box-sizing: border-box;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    padding: 16px;
+}
+
+.huixin-admin-dialog .arco-modal-wrapper-align-center::after {
+    display: none;
+}
+
+.huixin-admin-dialog .arco-modal {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+}
+
+.huixin-admin-dialog .arco-modal-header,
+.huixin-admin-dialog .arco-modal-footer {
+    flex-shrink: 0;
+}
+
+.huixin-admin-dialog .arco-modal-body {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+:is([data-huixin-admin], .huixin-admin-dialog) .arco-upload-drag {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.huixin-local-upload,
+.huixin-local-upload .arco-upload {
+    width: 100%;
+}
+
+@media (max-width: 991px) {
+    #layout:has(.area > .huixin-arco-app) .aside .header {
+        min-width: 0;
+        width: 100vw !important;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    :is([data-huixin-admin], .huixin-admin-dialog) :is(.table-footer, .pagination-wrap, .dialog-list-footer, .type-footer, .sample-library-pagination, .arco-pagination, .arco-pagination-list) {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    :is([data-huixin-admin], .huixin-admin-dialog) .arco-pagination {
+        max-width: 100%;
+        row-gap: 8px;
+    }
+
+    :is([data-huixin-admin], .huixin-admin-dialog) .arco-pagination-list {
+        display: flex;
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .huixin-admin-dialog .arco-modal-wrapper {
+        padding: 12px;
+    }
+
+    .huixin-admin-dialog .arco-modal {
+        max-height: calc(100dvh - 24px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-tab-slider] > .huixin-tab-indicator,
+    .huixin-sliding-tabs > .arco-tabs-nav :is(.arco-tabs-nav-tab-list, .arco-tabs-nav-ink) {
+        transition: none !important;
+    }
+
+    .huixin-admin-dialog :is(.arco-modal, .arco-modal-mask) {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

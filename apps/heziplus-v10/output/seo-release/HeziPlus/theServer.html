@@ -1,0 +1,30 @@
+  {php}
+  if (class_exists(\template\HeziPlus\controller\Seo::class)) {
+      $data = \template\HeziPlus\controller\Seo::serverTemplate($data ?? []);
+  }
+  {/php}
+  {include file="$header_path"}
+  <!-- {:hui_statistics_web('theServer')} -->
+
+  <script type="module" crossorigin src="/web/HeziPlus/assets/js/6f8Rjs7d-e3881d44.js"></script>
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/6-NBx5UA-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DfMDLrgs-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/lVLBnnDO-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/kdsfJmNY-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DteO4CJM-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DXuwTXAu-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/B8FoiMMz-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DrHB6Wcp-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BvTOfMOs-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BjLvpT3a-e3881d44.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/PFCbQJBc-e3881d44.js">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/Divp5Yyu-e3881d44.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BOqe4QGH-e3881d44.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BrNZvFGH-e3881d44.css">
+</head>
+
+<body>
+
+  <div id="app">{$data.seo_content|default=''|raw}</div>
+  
+  {include file="$footer_path"}

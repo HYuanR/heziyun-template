@@ -1,0 +1,64 @@
+<div class="launch-title">
+    <span class="launch-title__line">全新发布</span>
+    <span class="launch-title__headline">
+        云服务管理平台
+        <strong>V10</strong>
+    </span>
+</div>
+
+<style>
+    .launch-title {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        max-width: 100%;
+        padding-left: 18px;
+    }
+
+    .launch-title::before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 0;
+        width: 5px;
+        background: linear-gradient(180deg, #7f56d9, #d946ef);
+        border-radius: 999px;
+    }
+
+    .launch-title__line {
+        color: #7f56d9;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 5px;
+    }
+
+    .launch-title__headline {
+        color: #2d2143;
+        font-size: clamp(31px, 4.3vw, 55px);
+        font-weight: 850;
+        line-height: 1.16;
+        letter-spacing: -1.2px;
+    }
+
+    .launch-title__headline strong {
+        display: inline-block;
+        margin-left: 7px;
+        padding: 5px 11px 7px;
+        color: #ffffff;
+        font-size: 0.62em;
+        line-height: 1;
+        vertical-align: 0.14em;
+        background: linear-gradient(135deg, #7f56d9, #d946ef);
+        border-radius: 8px;
+        box-shadow: 0 9px 22px rgba(127, 86, 217, 0.22);
+    }
+
+    @media (max-width: 600px) {
+        .launch-title__headline {
+            font-size: 31px;
+        }
+    }
+</style>

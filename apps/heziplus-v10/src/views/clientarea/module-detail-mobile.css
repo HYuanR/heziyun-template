@@ -1,0 +1,508 @@
+/* Product and authentication layouts only; desktop rules remain authoritative. */
+@media (max-width: 768px) {
+  body :is(.product, .product_detail) :is(.config-box, .config-box > .content, .main-card-table, .product-tab-list):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body :is(.product, .product_detail) .config-box > .content > :is(.template, #cloudList):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body .product .main-card-search:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  body .product .main-card-search .right-search:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  body .product .main-card-search .right-search > :is(.el-select, .el-input, .search-btn):where(:not([data-hezi-module], [data-hezi-module] *)),
+  body .product .main-card-search .right-search > .el-select > .el-input:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    width: 100% !important;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important;
+  }
+
+  body .product .main-card-search .search-btn:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body .product .batch-op-btn .el-dropdown .el-button-group .el-button:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    height: auto !important;
+    min-height: 40px;
+    padding: 10px 14px;
+    font-size: 14px !important;
+    line-height: 20px;
+  }
+
+  body .product .main-card-title .title-text:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 22px;
+    line-height: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  body :is(.product, .product_detail) .config-box .content .main-card:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* The remote catalogue is an iframe; its own document owns internal layout. */
+  body .template .main-card > iframe:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: calc(100vh - 140px);
+    height: calc(100dvh - 140px);
+    min-height: 360px;
+  }
+
+  body .product_detail .contract-box:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  body .product_detail .contract-box .contract-top:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  body .product_detail .contract-box .contract-top .back-img:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 26px;
+  }
+
+  body .product_detail .contract-box .contract-top .top-product-name:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    margin-left: 0;
+    font-size: 22px;
+    line-height: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail .contract-box .go-contract:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    margin-top: 48px;
+    text-align: center;
+  }
+
+  body .product_detail .contract-box .go-contract .contract-text:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  body .product_detail .contract-box .go-contract .contract-btn:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    min-height: 40px;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: normal;
+  }
+
+  /* Legacy cloud/DCIM structures differ from the newer Hezi specification cards. */
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top :is(.top-operation, .tabs):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-operation :is(.operation-row1, .operation-row2, .row2-left, .row2-action-group, .row2-right):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-operation :is(.operation-row2, .operation-row3):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    padding-left: 0;
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-operation .operation-row2 .row2-action-group:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-operation .operation-row1 .top-product-name:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    font-size: 22px;
+    line-height: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-operation :is(.host-status, .top-area .country, .top-area .city, .top-area .area, .row2-left .ip, .row2-left .name, .top-renew-btn, .top-renew-btn-disable):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-msg:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-operation .operation-row2 .row2-right img:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 28px;
+    height: 28px;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-msg > :is(.msg-l, .msg-r):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-msg .msg-l .l-b:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-msg :is(.l-t, .r-t, .r-b .row, .system-t):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-msg :is(.r-t-l, .r-t-r, .r-b .row .row-l, .r-b .row .row-r):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    padding-left: 0;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-msg :is(.info-item, .r-b .row-l, .r-b .row-r) :is(.label, .value):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    height: auto;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-msg .info-item .label:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 96px;
+    white-space: normal;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .top-msg :is(.info-item, .row-l, .row-r) .value:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .echart-main .my-echart:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 240px;
+    margin-right: 0;
+  }
+
+  body .product_detail #product_detail_cloud:not(:has(.hezi-specs)) .main-card .card-top .refund-msg :is(.refund-success, .refund-fail):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 40px;
+    padding: 10px;
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail .common_product_detail :is(.main-card-title, .main-card-title .left, .common-detail-top-actions, .operation-row2):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  body .product_detail .common_product_detail .main-card-title .title:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    font-size: 22px;
+    line-height: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail .common_product_detail :is(.notes, .finance-info, .basic-info, .tabs):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  body .product_detail .common_product_detail .finance-info .item:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 1 1 100%;
+    min-width: 0;
+    height: auto;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail .common_product_detail .finance-info .stop-info:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    position: static;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  body .product_detail .common_product_detail .tabs :is(.common-detail-operation-title, .common-detail-operation-description):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail .common_product_detail .basic-info .box .item:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  body .product_detail .common_product_detail .basic-info .box .item .name:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 100px;
+    min-width: 0;
+    padding: 10px;
+    white-space: normal;
+  }
+
+  body .product_detail .common_product_detail .basic-info .box .item .r-info:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    padding: 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail .domain_details :is(.com-top, .tab .box .r-btn):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  body .product_detail .domain_details .main-card-title .name:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    font-size: 22px;
+    line-height: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  body .product_detail .domain_details .com-tit:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  body .product_detail .domain_details .tab .box .r-btn .el-button:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    height: auto;
+    min-height: 40px;
+    margin-left: 0;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 22px;
+    white-space: normal;
+  }
+
+  body .product_detail .domain_details .item:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body .product_detail .domain_details .item:nth-child(2n+1):where(:not([data-hezi-module], [data-hezi-module] *)),
+  body .product_detail .domain_details .item:last-child:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  body .product_detail .domain_details .com-l:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 0 0 96px;
+    min-width: 0;
+  }
+
+  body .product_detail .domain_details .com-r:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Authentication forms use natural page scrolling instead of two fixed-height panes. */
+  body :is(#login, #regist, #forget):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: stretch;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  body :is(#login, #regist, #forget) :is(.login-container, .container-before):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    box-sizing: border-box;
+    position: relative;
+    inset: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  body :is(#login, #regist, #forget) .login:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 100%;
+    min-width: 0;
+    max-height: none;
+    padding: 20px 16px 40px;
+    overflow: visible;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  body :is(#login, #regist, #forget) .container-before > .Hui-header.h5:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    position: static;
+    width: 100%;
+    height: 80px;
+    padding: 12px 16px;
+  }
+
+  body :is(#login, #regist, #forget) .container-before > .Hui-header.h5 img:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: auto;
+    max-width: 180px;
+    height: 56px;
+  }
+
+  body :is(#login, #regist, #forget) .login-jump-btn:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    position: static;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  body :is(#login, #regist, #forget) .login-text-title:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  body :is(#login, #regist, #forget) :is(.login-text-regist, .read-text, .custom-form .el-form-item__label):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  body :is(#login, #regist, #forget) :is(.login-form, .form-main, .form-item):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    margin-top: 16px;
+  }
+
+  body :is(#login, #regist, #forget) .form-main :is(.el-input, .el-select, .el-textarea, .custom-form):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body :is(#login, #regist, #forget) .form-main .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    height: 44px;
+    font-size: 16px;
+    line-height: 44px;
+  }
+
+  body :is(#login, #regist, #forget) .form-main .el-input-group__prepend:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 96px;
+    padding: 0 12px;
+  }
+
+  body :is(#login, #regist, #forget) .form-main .el-input-group__prepend :is(.el-select, .el-input):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 96px !important;
+  }
+
+  body :is(#login, #regist, #forget) .code-item:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  body :is(#login, #regist, #forget) .code-item > .el-input:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+  }
+
+  body :is(#login, #regist, #forget) .code-item .code-btn:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 0 1 auto;
+    max-width: 52%;
+    height: auto;
+    min-height: 44px;
+    margin-left: 0;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body :is(#login, #regist, #forget) :is(.read-item, .rember-item):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 0;
+    line-height: 22px;
+  }
+
+  body :is(#login, #regist, #forget) :is(.read-item, .rember-item) .el-checkbox:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    display: flex;
+    align-items: flex-start;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  body :is(#login, #regist, #forget) :is(.read-item, .rember-item) .el-checkbox__input:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex: 0 0 auto;
+    margin-top: 4px;
+  }
+
+  body :is(#login, #regist, #forget) :is(.read-text, .el-checkbox__label):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    min-width: 0;
+    font-size: 14px;
+    line-height: 22px;
+    white-space: normal;
+  }
+
+  body :is(#login, #regist, #forget) .rember-item > span:last-child:not(.read-text):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    position: static;
+    flex: 1 1 100%;
+    justify-content: flex-end;
+  }
+
+  body :is(#login, #regist, #forget) .rember-item > span:last-child:not(.read-text) a:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    padding: 4px 0;
+    font-size: 14px;
+  }
+
+  body :is(#login, #regist, #forget) :is(.login-btn, .pass-btn, .type-btn):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 16px;
+    line-height: 22px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body :is(#login, #regist, #forget) .password-rule-popover:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+  }
+}

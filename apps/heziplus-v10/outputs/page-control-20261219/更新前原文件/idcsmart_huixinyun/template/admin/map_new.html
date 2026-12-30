@@ -1,0 +1,431 @@
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/map_new.css?v=clear-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="document newscreat map-newscreat" v-cloak>
+  <ha-content class="seo-content">
+
+    <!-- 地图主内容 -->
+    <section class="content-panel">
+      <div class="panel-toolbar">
+        <div class="huixin-page-heading">
+          <ha-home-back></ha-home-back>
+          <div>
+            <div class="panel-title">全球节点分布</div>
+            <div class="panel-subtitle">
+              搜索地点快速定位，或点击“添加数据中心”手动选点。点击已有节点可编辑。
+            </div>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <ha-button
+            theme="default"
+            variant="outline"
+            @click="openManageDialog"
+          >
+            管理数据中心
+          </ha-button>
+  
+          <ha-button
+            theme="primary"
+            :disabled="isAdding"
+            @click="startAddingDataCenter"
+          >
+            添加数据中心
+          </ha-button>
+        </div>
+      </div>
+
+      <div class="country-toolbar">
+        <label for="country-search">快速定位</label>
+        <div class="country-picker">
+          <div class="country-field">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="10" cy="10" r="7"></circle>
+              <path d="m15 15 6 6"></path>
+            </svg>
+            <input id="country-search" ref="countryInput" v-model="countryQuery"
+              type="text" autocomplete="off" spellcheck="false" maxlength="80"
+              placeholder="国家、地区、城市或经度,纬度"
+              role="combobox" aria-autocomplete="list" aria-controls="country-results"
+              :aria-expanded="countryOpen"
+              :aria-activedescendant="countryOpen && countryMatches.length ? 'location-' + activeLocation : null"
+              @focus="openCountrySearch" @blur="countryOpen = false"
+              @input="resetCountrySearch" @keydown="navigateCountries">
+            <button v-if="countryQuery" type="button" class="country-clear" aria-label="清除定位"
+              @click="clearCountry">×</button>
+          </div>
+          <div v-if="countryOpen" class="country-dropdown">
+            <ul id="country-results" role="listbox" aria-label="定位结果" @mousedown.prevent>
+              <li v-for="(place, index) in countryMatches" :key="place.id" :id="'location-' + index"
+                role="option" :aria-selected="index === activeLocation"
+                @mousemove="activeLocation = index" @click="locateCountry(place)">
+                <span>{{ place.label }}</span>
+                <small>{{ place.cityEn || place.nameEn }}</small>
+                <b>{{ place.code }}</b>
+              </li>
+            </ul>
+            <div v-if="!countryMatches.length" class="country-empty" role="status">{{ coordinateSearch ? '经度应在 ±180° 内，纬度应在 ±90° 内' : '未找到匹配地点，请尝试国家名称或代码' }}</div>
+          </div>
+        </div>
+        <div v-if="locatedCountry" class="country-actions">
+          <span role="status" :aria-label="'已定位至' + locatedCountry.label">
+            {{ coordinateText(locatedCountry) }}
+          </span>
+          <ha-button class="country-add" theme="primary" variant="outline" size="small"
+            :disabled="mapLoading || submitLoading" @click="addAtCountry">在此添加</ha-button>
+        </div>
+        <div v-else class="country-shortcuts">
+          <span>常用</span>
+          <button v-for="place in quickLocations" :key="place.code" type="button"
+            @click="locateCountry(place)">{{ place.name }}</button>
+        </div>
+        <div class="map-zoom" role="group" aria-label="地图缩放">
+          <button type="button" aria-label="缩小地图" :disabled="zoom === 1" @click="zoomMap(zoom / 2)">−</button>
+          <span aria-live="polite">{{ zoom }}×</span>
+          <button type="button" aria-label="放大地图" :disabled="zoom === 8" @click="zoomMap(zoom * 2)">+</button>
+          <button type="button" class="zoom-reset" :disabled="zoom === 1" @click="zoomMap(1)">全图</button>
+        </div>
+      </div>
+
+      <div v-if="isAdding" class="operation-notice is-adding">
+        <span class="operation-notice-label">选点模式</span>
+        <span>点击地图选择具体位置，或搜索地点后点击“在此添加”。</span>
+        <ha-button
+          theme="default"
+          variant="text"
+          size="small"
+          class="notice-action"
+          @click="cancelAddingMode"
+        >
+          退出选点
+        </ha-button>
+      </div>
+
+      <div class="map-shell">
+        <div ref="workspace" class="map-workspace" :class="{ zoomed: zoom > 1 }"
+          tabindex="0" aria-label="地图，放大后可拖动或使用方向键平移"
+          @keydown="handleMapKey"
+          @keydown.esc="isAdding ? cancelAddingMode() : zoomMap(1)">
+          <div
+            class="Hui-map"
+            :class="{ 'is-adding': isAdding, 'is-panning': panning }"
+            :style="{ width: zoom * 100 + '%' }"
+            @pointerdown="beginPan" @pointermove="moveOnMap"
+            @pointerup="endPan" @pointercancel="endPan" @lostpointercapture="endPan"
+            @mouseleave="handleMapMouseLeave"
+            @click="handleMapClick"
+            ref="mapContainer"
+          >
+            <img
+              src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/img/map-relief.webp?v=theme1-05411c12"
+              width="8736" height="4320"
+              alt="全球数据中心分布地图"
+              draggable="false"
+            >
+
+            <div v-if="locatedCountry" ref="countryTarget" :key="locatedCountry.id"
+              class="country-target" :style="getMarkerStyle(locatedCountry)"
+              :class="{ 'near-left': locatedCountry.x < 12, 'near-right': locatedCountry.x > 88, 'near-top': locatedCountry.y < 11 }">
+              <span>{{ locatedCountry.label }}</span>
+            </div>
+
+            <!-- 选点预览 -->
+            <div
+              v-if="isAdding && position"
+              class="position-indicator"
+              :style="getMarkerStyle(position)"
+            >
+              <span class="indicator-ring"></span>
+              <span class="indicator-core"></span>
+            </div>
+
+            <!-- 已配置节点 -->
+            <div
+              v-for="center in dataCenters"
+              :key="center.id"
+              class="data-center-marker"
+              :class="'tooltip-position-' + center.position"
+              :style="getMarkerStyle(center)"
+              role="button" :tabindex="isAdding ? -1 : 0" :aria-label="'编辑' + center.title"
+              @keydown.enter.stop.prevent="openEditDialog(center)" @keydown.space.stop.prevent="openEditDialog(center)"
+              @click.stop="openEditDialog(center)"
+            >
+              <span class="marker-ring"></span>
+              <span class="marker-core"></span>
+
+              <div class="marker-tooltip">
+                <div class="tooltip-title-row">
+                  <span class="tooltip-status-dot"></span>
+                  <strong>{{ center.title || '未命名节点' }}</strong>
+                </div>
+
+                <p>{{ center.tips || '暂无节点描述' }}</p>
+
+                <div class="tooltip-meta">
+                  <span>{{ getDirectionText(center.position) }}</span>
+                  <span>
+                    X {{ formatCoordinate(center.x) }}
+                    ·
+                    Y {{ formatCoordinate(center.y) }}
+                  </span>
+                </div>
+
+                <div class="tooltip-action">点击编辑节点</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 加载状态 -->
+        <div v-if="mapLoading" class="map-loading" role="status">
+          <span class="loading-spinner"></span>
+          <span>正在加载节点数据...</span>
+        </div>
+
+        <!-- 实时坐标 -->
+        <div v-if="isAdding && position" class="coordinate-floating visible">
+          <span>当前坐标</span>
+          <strong>{{ coordinateText(position) }}</strong>
+        </div>
+      </div>
+
+      <!-- 地图底部 -->
+      <div class="map-footer">
+        <div class="map-legend">
+          <span>
+            <i class="legend-dot"></i>
+            已配置节点 {{ dataCenters.length }}
+          </span>
+
+          <span v-if="locatedCountry">
+            <i class="legend-dot located"></i>
+            定位参考
+          </span>
+          <span v-if="isAdding">
+            <i class="legend-dot preview"></i>
+            待添加位置
+          </span>
+        </div>
+
+        <div class="map-footer-description">
+          放大后可拖动地图。精确定位可搜索经度和纬度，例如 116.3974, 39.9087。
+        </div>
+      </div>
+    </section>
+
+    <!-- 添加和编辑共用坐标校验与预览 -->
+    <ha-dialog class="huixin-admin-dialog map-newscreat"
+      v-model:visible="editorVisible"
+      :header="draft.id == null ? '添加数据中心' : '编辑数据中心'"
+      width="620px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="closeEditor"
+    >
+      <div class="dialog-intro">
+        {{ draft.id == null ? '已带入所选位置，可按实际机房经纬度微调。' : '可修改节点信息和经纬度。未调整的位置将保持原坐标。' }}
+      </div>
+
+      <div class="form-grid">
+        <div class="form-item">
+          <label class="form-label is-required">数据中心标题</label>
+          <div class="form-control">
+            <ha-input
+              v-model.trim="draft.title"
+              maxlength="30"
+              clearable
+              placeholder="例如：香港数据中心"
+            ></ha-input>
+            <div class="form-help">用于地图节点识别及前台信息展示。</div>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label is-required">节点描述</label>
+          <div class="form-control">
+            <ha-textarea
+              v-model.trim="draft.tips"
+              maxlength="120"
+              :autosize="{ minRows: 3, maxRows: 5 }"
+              placeholder="请输入线路、区域或业务说明"
+            ></ha-textarea>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">信息卡方向</label>
+          <div class="form-control">
+            <ha-radio-group
+              v-model="draft.position"
+              class="direction-group"
+            >
+              <ha-radio :value="1">左上</ha-radio>
+              <ha-radio :value="2">右上</ha-radio>
+              <ha-radio :value="3">左下</ha-radio>
+              <ha-radio :value="4">右下</ha-radio>
+            </ha-radio-group>
+            <div class="form-help">控制鼠标悬停时信息卡片出现的方向。</div>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">地理位置</label>
+          <div class="form-control">
+            <div class="geo-fields">
+              <label>经度（东正西负）
+                <input v-model.trim="draft.longitude" placeholder="−180 至 180" maxlength="15" autocomplete="off">
+              </label>
+              <label>纬度（北正南负）
+                <input v-model.trim="draft.latitude" placeholder="−90 至 90" maxlength="15" autocomplete="off">
+              </label>
+            </div>
+            <div v-if="draftPoint" class="coordinate-readonly">
+              <div><span>X 坐标</span><strong>{{ draftPoint.x.toFixed(4) }}%</strong></div>
+              <i></i>
+              <div><span>Y 坐标</span><strong>{{ draftPoint.y.toFixed(4) }}%</strong></div>
+            </div>
+            <div v-else role="alert" class="geo-error">请输入有效经纬度，经度范围为 ±180°，纬度范围为 ±90°。</div>
+            <ha-button v-if="draft.id != null && locatedCountry" theme="primary" variant="text" size="small"
+              class="apply-location" @click="applyLocation">使用当前定位 · {{ locatedCountry.label }}</ha-button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          :disabled="submitLoading"
+          @click="closeEditor"
+        >
+          取消
+        </ha-button>
+
+        <ha-button
+          theme="primary"
+          :loading="submitLoading"
+          :disabled="!draftPoint"
+          @click="saveDataCenter"
+        >
+          {{ draft.id == null ? '确认添加' : '保存修改' }}
+        </ha-button>
+      </div>
+    </ha-dialog>
+
+    <!-- 管理数据中心弹窗 -->
+    <ha-dialog class="huixin-admin-dialog map-newscreat"
+      v-model:visible="manageDialogVisible"
+      header="数据中心管理"
+      width="880px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="handleDialogClose"
+    >
+      <div class="dialog-intro manage-dialog-intro">
+        可在编辑时微调经纬度或使用地图上的定位参考。删除后无法恢复。
+      </div>
+
+      <div class="manage-toolbar">
+        <div>
+          <div class="manage-title">节点列表</div>
+          <div class="manage-subtitle">共 {{ dataCenters.length }} 个数据中心</div>
+        </div>
+
+        <ha-button
+          theme="primary"
+          size="small"
+          @click="startAddingFromManage"
+        >
+          添加节点
+        </ha-button>
+      </div>
+
+      <div class="manage-table-shell">
+        <ha-table
+          row-key="id"
+          :data="dataCenters"
+          :columns="manageColumns"
+          :pagination="pagination"
+          :loading="mapLoading"
+          stripe
+          hover
+          table-layout="fixed"
+        >
+          <template #title="slotProps">
+            <div class="table-title-cell">
+              <span class="table-node-dot"></span>
+              <span :title="slotProps.row.title">
+                {{ slotProps.row.title || '-' }}
+              </span>
+            </div>
+          </template>
+
+          <template #tips="slotProps">
+            <span
+              class="table-description"
+              :title="slotProps.row.tips"
+            >
+              {{ slotProps.row.tips || '-' }}
+            </span>
+          </template>
+
+          <template #operation="slotProps">
+            <div class="table-actions">
+              <ha-button
+                theme="primary"
+                variant="text"
+                size="small"
+                @click="openEditDialog(slotProps.row)"
+              >
+                编辑
+              </ha-button>
+
+              <ha-popconfirm
+                content="删除后无法恢复，确认删除吗？"
+                @confirm="removeDataCenter(slotProps.row)"
+              >
+                <ha-button
+                  theme="danger"
+                  variant="text"
+                  size="small"
+                  :loading="Boolean(deletingIds[slotProps.row.id])"
+                >
+                  删除
+                </ha-button>
+              </ha-popconfirm>
+            </div>
+          </template>
+
+          <template #empty>
+            <div class="empty-state">
+              <div class="empty-title">暂无数据中心</div>
+              <div class="empty-description">
+                点击“添加节点”创建第一条数据。
+              </div>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          @click="manageDialogVisible = false"
+        >
+          关闭
+        </ha-button>
+      </div>
+    </ha-dialog>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/map_locations.js?v=1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/map_new.js?v=precision-1"></script>

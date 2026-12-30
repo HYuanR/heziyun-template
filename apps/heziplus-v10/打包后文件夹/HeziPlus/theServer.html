@@ -1,0 +1,27 @@
+  {php}
+  if (class_exists(\template\HeziPlus\controller\Seo::class)) {
+      $data = \template\HeziPlus\controller\Seo::serverTemplate($data ?? []);
+  }
+  {/php}
+  {include file="$header_path"}
+  <!-- {:hui_statistics_web('theServer')} -->
+
+  <script type="module" crossorigin src="/web/HeziPlus/assets/js/Cxbg-m2g.js"></script>
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DLziUiQs.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BlXl7OSt.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/kdsfJmNY.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DteO4CJM.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DXuwTXAu.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/4tdTl3ii.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Dua7Aypz.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Caq4i6dh.js">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/wdj9nfCl.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BZZ51IBV.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/COKJ7iOU.css">
+</head>
+
+<body>
+
+  <div id="app">{$data.seo_content|default=''|raw}</div>
+  
+  {include file="$footer_path"}

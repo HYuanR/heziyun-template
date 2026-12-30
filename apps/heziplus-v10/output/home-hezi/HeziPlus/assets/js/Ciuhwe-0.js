@@ -1,0 +1,1 @@
+import{r as a,_ as u,w as s,c as e}from"./CtcI1BWq.js";import{c as o}from"./CLmXTjri.js";function r(u){const s=a(u);return[s,a=>{s.value=a}]}function t(a,t){const{value:n}=u(t),[v,l]=r(o(n.value)?a:n.value);return s(n,a=>{o(a)&&l(void 0)}),[e(()=>o(n.value)?v.value:n.value),l,v]}export{t as a,r as u};

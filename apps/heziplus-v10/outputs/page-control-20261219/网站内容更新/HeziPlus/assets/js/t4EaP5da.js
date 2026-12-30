@@ -1,0 +1,1 @@
+import{d as r}from"./CXm-p-ro.js";var e=r({name:"RenderFunction",props:{renderFunc:{type:Function,required:!0}},render(){return this.renderFunc(this.$attrs)}});export{e as R};

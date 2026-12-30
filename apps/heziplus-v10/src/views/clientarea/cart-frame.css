@@ -1,0 +1,70 @@
+html.hezi-cart-frame,
+html.hezi-cart-frame :is(body, #app, #template, .template, .el-container, .el-main) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+html.hezi-cart-frame {
+    overflow: hidden !important;
+}
+
+html.hezi-cart-frame body {
+    margin: 0;
+    display: flow-root;
+    overflow: visible !important;
+}
+
+html.hezi-cart-frame :is(#app, #template, .template, .el-container, .el-main) {
+    overflow: visible !important;
+}
+
+html.hezi-cart-frame :is(
+    top-menu,
+    aside-menu,
+    .el-header,
+    .el-aside,
+    .top-menu,
+    .aside-menu,
+    .Hui-header,
+    .Hui-sidebar,
+    .client-header,
+    .client-sidebar,
+    .drawer-menu,
+    .el-drawer__wrapper:has(.drawer-menu),
+    .el-container > div:has(> :is(.el-header, .top-menu)),
+    .Hui-filterSubjects,
+    .Hui-mask,
+    .Hui-mobileEndSidePull .Hui-screen,
+    #template > .van-nav-bar,
+    #template > .van-tabbar
+) {
+    display: none !important;
+}
+
+html.hezi-cart-frame .el-container > .el-container {
+    min-width: 0;
+    margin: 0 !important;
+}
+
+html.hezi-cart-frame .el-container > .el-main.el-main {
+    min-width: 0;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+html.hezi-cart-frame .el-container:nth-child(2) > .el-main {
+    padding: 0.24rem 1rem;
+}
+
+html.hezi-cart-frame .Hui-mobileEndSidePull {
+    position: static !important;
+}
+
+html.hezi-cart-frame .second-desc {
+    top: 0 !important;
+}
+.hezi-migrated-cart-frame #header,
+.hezi-migrated-cart-frame #footer {
+    display: none !important;
+}

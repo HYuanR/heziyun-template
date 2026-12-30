@@ -1,0 +1,34 @@
+// The backend renders its own member shell around an addon's page. Keep its
+// components mounted (they provide permissions) and present only the page slot.
+html.hezi-plugin-frame {
+    body { margin:0; }
+    .el-container > .el-aside.Heziyun-aside-menu,
+    .template > .el-container > .el-aside,
+    body > .el-container > .el-aside,
+    body > div > .el-container > .el-aside,
+    .el-container > .el-header,
+    .el-container > div > .el-header,
+    .el-container > div > .top-menu,
+    #template > .van-nav-bar,
+    #template > .van-tabbar { display:none !important; }
+    body .el-container > .el-container { min-width:0; margin:0 !important; }
+    body .el-container > .el-container > .el-main.el-main { margin:0 !important; width:100% !important; }
+    .product_detail .el-container > .el-main:has(#product_detail_cloud[data-hezi-module]) {
+        background: #f4f7fc;
+        // Layered !important rules outrank the plugin's late, unlayered header offsets.
+        @layer hezi-detail {
+            margin: 30px 0 0 0 !important;
+            padding: 0 !important;
+        }
+    }
+    .product_detail #product_detail_cloud[data-hezi-module="mf_cloud"] {
+        padding-top: 0 !important;
+    }
+    &[data-theme=dark] {
+        body,.template,.el-main { background:var(--hz-bg) !important; color:var(--hz-text); }
+        .main-card,.el-card,.el-dialog,.el-drawer,.el-table,.el-table th,.el-table tr,.el-table td,.el-select-dropdown {
+            background-color:var(--hz-surface) !important; color:var(--hz-text) !important; border-color:var(--hz-border) !important;
+        }
+        .el-input__inner,.el-textarea__inner { background-color:var(--hz-soft); color:var(--hz-text); border-color:var(--hz-border); }
+    }
+}

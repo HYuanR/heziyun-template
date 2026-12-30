@@ -1,0 +1,10 @@
+  {include file="header"}
+  <!-- {:hui_statistics_web('bt')} -->
+  <script type="module" crossorigin src="/src/views/bt/index.js"></script>
+</head>
+
+<body>
+
+  <div id="app">{$data.seo_content|default=''|raw}</div>
+
+  {include file="footer"}

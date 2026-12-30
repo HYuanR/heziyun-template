@@ -1,0 +1,181 @@
+html[data-theme='dark'] {
+    body.hezi-clientarea,
+    .clientarea-app {
+        --client-bg:var(--hz-bg);
+        --client-panel:var(--hz-surface);
+        --client-text:var(--hz-text);
+        --client-muted:var(--hz-muted);
+        --client-border:var(--hz-border);
+        --client-tab-track:var(--hz-bg);
+        --client-hover-bg:var(--hz-surface-raised);
+        --primary-1:30,42,65;
+        --primary-5:154,188,255;
+        --primary-6:120,166,255;
+        --primary-7:99,148,241;
+    }
+
+    body.hezi-clientarea {
+        color:var(--hz-text);
+        background-color:var(--hz-bg);
+
+        .clientarea-app {
+            .arco-card,.client-panel { background-color:var(--hz-surface);border-color:var(--hz-border); }
+            .arco-table-th { background-color:var(--hz-soft);color:var(--hz-muted); }
+            .arco-table-td { background-color:var(--hz-surface); }
+            .client-setting-field input[type=color] { background-color:var(--hz-surface-raised);border-color:var(--hz-border); }
+            .client-plugin-tools .client-plugin-trigger { color:var(--hz-bg); }
+
+            .products-page,.product-detail,.baidu-page,.security-page,.rules-page,
+            .finance-heading,.finance-panel,.order-document,.agreement-page,.client-status,.client-news-preview {
+                background-color:var(--hz-surface);
+                color:var(--hz-text);
+                border-color:var(--hz-border);
+            }
+            .products-toolbar>div>span,.product-secondary,.detail-heading h2 span,.detail-muted,
+            .detail-heading p,.baidu-page p,.account-password-hint { color:var(--hz-muted); }
+            .renew-footer strong { color:var(--hz-primary); }
+            .order-back-link:hover,.order-back-link:focus-visible { background-color:var(--hz-soft); }
+            .order-document .arco-table-hover:not(.arco-table-dragging) .arco-table-tr:not(.arco-table-tr-empty):not(.arco-table-tr-summary):hover .arco-table-td:not(.arco-table-col-fixed-left):not(.arco-table-col-fixed-right) {
+                background-color:var(--hz-soft);
+            }
+
+            .hp-home { --hp-blue:var(--hz-primary);--hp-muted:var(--hz-muted);color:var(--hz-text); }
+            .hp-card { background-color:var(--hz-surface); }
+            .hp-certification-hint { --hint-action:var(--hz-primary);--hint-highlight:#354d76;--hint-icon:var(--hz-primary);background-color:#202e46;color:var(--hz-text); }
+            .hp-small-title,.hp-history-empty,.hp-profile dl>div,.hp-finance-metrics>*>span,
+            .hp-home .arco-empty-description { color:var(--hz-muted); }
+            .hp-recent>a,.hp-referral-url,.hp-referral-stats>div,.hp-commitment,.hp-finance-metrics>* { background-color:var(--hz-soft); }
+            .hp-security-score,.hp-balance-value,.hp-voucher-tile strong,.hp-profile-name>strong { color:var(--hz-text); }
+            .hp-security-guide,.hp-referral-intro p,.hp-referral-closed p,
+            .hp-referral-stats span,.hp-contact-qr small,.hp-profile-grid dt,.hp-spend-tile dl>div,
+            .hp-finance-stats small,.hp-news-list time { color:var(--hz-muted); }
+            .hp-gauge>path:first-child { stroke:var(--hz-border); }
+            .hp-tickets {
+                background-color:var(--hz-surface);
+                background-image:linear-gradient(rgba(var(--hz-surface-rgb,25,28,36),.9),rgba(var(--hz-surface-rgb,25,28,36),.9)),url('./pages/home/assets/back.webp');
+            }
+            .hp-ticket-list>a,.hp-finance-links a+a,.hp-finance-stats>a { border-color:var(--hz-border); }
+            .hp-ticket-status.arco-tag { color:var(--hz-text); }
+            .hp-news { --hp-news-divider:var(--hz-border); }
+            .hp-contact-label { background-color:var(--hz-primary);color:var(--hz-bg); }
+            .hp-contact-text,.hezi-home-contact-description {
+                color:var(--hz-text);
+                [color], [style*='color:'] { color:inherit !important; }
+                [style*='background-color:'] { background-color:transparent !important; }
+                a[href] { color:var(--hz-primary) !important; }
+            }
+            .hp-profile {
+                background-color:var(--hz-surface);
+                background-image:linear-gradient(270deg,rgba(var(--hz-primary-rgb,120,166,255),.03),transparent);
+            }
+            .hp-certifications a { background-color:var(--hz-soft);color:var(--hz-muted); }
+            .hp-certifications a.is-certified { color:rgb(var(--success-6)); }
+            .hp-products .arco-table-th { background-color:var(--hz-soft);color:var(--hz-muted); }
+            .hp-products .arco-tag-arcoblue { color:var(--hz-primary); }
+            .hp-products .arco-tag-gray { color:var(--hz-muted); }
+            .hp-products .arco-tag-red,.hp-products .hp-due-soon { color:#ff8f8f; }
+            .hp-news-type { background-color:var(--hz-soft);color:var(--hz-primary); }
+            .hp-home .arco-tabs-tab { color:var(--hz-muted); }
+            .hp-home .arco-tabs-tab-active { color:var(--hz-primary); }
+
+            .account-page { background-color:var(--hz-bg);color:var(--hz-text); }
+            .account-heading h2,.account-person h3,.account-cert strong,.account-form h3,
+            .account-summary-info strong,.account-security-item span { color:var(--hz-text); }
+            .account-hero-copy span,.account-person p,.account-summary-info span,.account-cert span,
+            .account-form .arco-form-item-label,.account-security-item>strong { color:var(--hz-muted); }
+            .account-hero-art { mix-blend-mode:screen;filter:brightness(1.065) invert(1) hue-rotate(180deg) saturate(.85); }
+            .account-summary,.account-section,.account-list-toolbar,.account-page .arco-table,
+            .account-security-item>div { background-color:var(--hz-surface);border-color:var(--hz-border); }
+            .account-meta-separator { background-color:var(--hz-border); }
+            .account-summary-info,.account-summary-info:nth-child(3),.account-oauth>div,.account-form-actions { border-color:var(--hz-border); }
+            .account-summary-icon { color:var(--hz-muted); }
+            .account-cert { background-color:var(--hz-soft); }
+            .account-cert>svg { background-color:var(--hz-surface-raised);color:var(--hz-primary); }
+            .account-cert .account-cert-action,.account-security-item:not(.is-locked):hover .arco-btn { color:var(--hz-primary); }
+            .account-form h3::before { background-color:var(--hz-primary); }
+            .account-form-actions .arco-btn:not(.arco-btn-primary) { background-color:var(--hz-surface-raised);border-color:var(--hz-border);color:var(--hz-text); }
+            .account-security-item .arco-btn { color:var(--hz-muted); }
+            .account-security-item .arco-btn:disabled { color:var(--color-text-4); }
+            .account-tabs .client-tabs,.client-auth__tabs .client-tabs { background-color:var(--hz-bg); }
+            .account-tabs button,.client-auth__tabs button { color:var(--hz-muted); }
+            .account-tabs button[aria-selected=true],.client-auth__tabs button[aria-selected=true] { color:var(--hz-primary); }
+            .account-tabs .client-tabs__slider,.client-auth__tabs .client-tabs__slider { background-color:var(--hz-surface-raised); }
+
+            .client-auth {
+                --primary-6:120,166,255;
+                color:var(--hz-text);
+                background-color:var(--hz-bg);
+                background-image:linear-gradient(rgba(var(--hz-bg-rgb,16,18,24),.91),rgba(var(--hz-bg-rgb,16,18,24),.91)),url('./pages/auth-assets/background.jpg');
+            }
+            .client-auth__panel { background-color:var(--hz-surface); }
+            .client-auth__logo,.client-auth a { color:var(--hz-primary); }
+            .client-auth__language.arco-btn { background-color:var(--hz-soft);color:var(--hz-text); }
+            .client-auth__forgot { background-color:var(--hz-soft);color:var(--hz-primary)!important; }
+            .client-auth__switch>.arco-btn:not(.client-auth__qr-toggle),.client-auth__promotion-link {
+                background-color:var(--hz-surface-raised);border-color:var(--hz-border);color:var(--hz-text);
+            }
+            .client-auth__switch>.client-auth__qr-toggle,.client-auth__promotion-link { color:var(--hz-primary); }
+            .client-auth__promotion-title,.client-auth__promotion-text { color:var(--hz-text); }
+            .client-auth__footer { background-color:rgba(var(--hz-surface-rgb,25,28,36),.88);color:var(--hz-muted); }
+            .client-auth__footer>a,.client-auth__panel .arco-divider-text { color:var(--hz-muted); }
+
+            .account-form,.client-auth__panel {
+                .arco-input-wrapper,.arco-select-view-single,.arco-textarea-wrapper {
+                    background-color:var(--hz-surface-raised);border-color:var(--hz-border);color:var(--hz-text);
+                }
+                .arco-input-wrapper:hover,.arco-select-view-single:hover { border-color:var(--color-border-3); }
+                .arco-input-focus,.arco-select-view-focus { background-color:var(--hz-soft);border-color:var(--hz-primary); }
+                .arco-form-item-status-error .arco-input-wrapper,.arco-form-item-status-error .arco-select-view-single,
+                .arco-form-item-status-error .arco-textarea-wrapper,.arco-input-error,.arco-select-view-error,.arco-textarea-error {
+                    background-color:var(--color-danger-light-1);border-color:rgb(var(--danger-6));
+                }
+                .arco-input-disabled,.arco-select-view-disabled,.arco-textarea-disabled {
+                    background-color:var(--color-fill-1);border-color:var(--hz-border);color:var(--color-text-4);
+                }
+            }
+        }
+
+        .arco-modal,.arco-drawer { --primary-6:120,166,255; }
+        .auth-captcha-image { background-color:var(--hz-surface-raised); }
+        .payment-dialog { color:var(--hz-text); }
+        .payment-summary,.payment-method,.payment-gateway,.payment-instructions td,.payment-instructions th,.payment-actions { border-color:var(--hz-border); }
+        .payment-expiry { color:rgb(var(--warning-6)); }
+        .payment-amounts strong { color:var(--hz-primary); }
+        .payment-amounts small,.payment-method small,.payment-hint,.payment-qr>p,.payment-redirect>p { color:var(--hz-muted); }
+        .payment-method { background-color:var(--hz-surface); }
+        .payment-method.selected { background-color:var(--hz-soft);border-color:var(--hz-primary);color:var(--hz-primary); }
+        .payment-methods .arco-radio:focus-within .payment-method { border-color:var(--hz-primary); }
+        .payment-instructions { background-color:var(--hz-soft); }
+        .payment-instructions a { color:var(--hz-primary); }
+        .account-password-hint { color:var(--hz-muted); }
+
+        // Sanitized server content may explicitly contain black text or a white fill.
+        .client-auth__promotion-title,.client-auth__promotion-text,.client-auth__footer,
+        .agreement-content,.client-news-preview__content,.payment-instructions,.recharge-notice,.detail-pre {
+            [style^='color:rgb(0, 0, 0)'],[style^='color:rgba(0, 0, 0'],[style^='color:black'],[style^='color:#000'],[color='#000'],[color='#000000'],[color='black'] { color:var(--hz-text)!important; }
+            [style*='background-color:rgb(255, 255, 255)'],[style*='background-color:white'],[style*='background-color:#fff'] { background-color:var(--hz-surface-raised)!important; }
+        }
+    }
+
+    @media(hover:hover) {
+        body.hezi-clientarea .clientarea-app {
+            .hp-recent>a:hover,.hp-finance-metrics>*:hover,.hp-news-more:hover,.hp-referral-url>a:hover,
+            .hp-finance-links a:hover,.hp-finance-stats>a:hover,.hp-news-list>a:hover,
+            .account-cert[href]:hover,.account-cert[href]:focus-visible { background-color:var(--hz-surface-raised); }
+            .hp-finance-links a:hover { color:var(--hz-primary); }
+            .hp-home .arco-tabs-tab:not(.arco-tabs-tab-active):hover { color:var(--hz-primary); }
+            .account-security-item:not(.is-locked):hover>div,.account-security-item:not(.is-locked):focus-within>div {
+                background-color:var(--hz-surface-raised);border-color:var(--hz-primary);
+            }
+            .client-auth__promotion-link:hover,.client-auth__language.arco-btn:hover:not(:disabled),.client-auth__forgot:hover { background-color:var(--hz-soft); }
+        }
+    }
+    @media(max-width:768px) {
+        body.hezi-clientarea .clientarea-app .client-auth {
+            background-image:linear-gradient(rgba(var(--hz-bg-rgb,16,18,24),.93),rgba(var(--hz-bg-rgb,16,18,24),.93)),url('./pages/auth-assets/mobile-background.svg');
+            .client-auth__forgot {
+                &, &:hover, &:focus-visible, &:active { background-color:transparent; }
+            }
+        }
+    }
+}

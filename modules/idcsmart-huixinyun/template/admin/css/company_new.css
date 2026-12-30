@@ -1,0 +1,658 @@
+/* =========================================================
+ * 公司信息管理 - 企业级后台样式
+ * 风格：克制、实用、传统后台，不使用夸张渐变和大面积装饰
+ * ========================================================= */
+
+[v-cloak] {
+    display: none !important;
+}
+
+.company-page {
+    --company-primary: #246bfd;
+    --company-primary-soft: #edf3ff;
+    --company-text-1: #17233d;
+    --company-text-2: #4e5969;
+    --company-text-3: #86909c;
+    --company-border: #e5e8ef;
+    --company-border-light: #eef1f5;
+    --company-bg: #f4f6f9;
+    --company-card: #ffffff;
+    --company-danger: #e34d59;
+    --company-success: #00a870;
+    --company-warning: #d46b08;
+    --company-radius: 4px;
+    --company-shadow: 0 3px 12px rgba(31, 35, 41, 0.05);
+
+    min-height: 100vh;
+    padding: 18px;
+    color: var(--company-text-1);
+    background: var(--company-bg);
+}
+
+.company-page,
+.company-page *,
+.company-page *::before,
+.company-page *::after {
+    box-sizing: border-box;
+}
+
+.company-content {
+    display: block;
+    width: 100%;
+    max-width: 1680px;
+    min-height: calc(100vh - 36px);
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+}
+
+/* 页面头部 */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 84px;
+    padding: 17px 20px;
+    background: var(--company-card);
+    border: 1px solid var(--company-border);
+    border-radius: var(--company-radius);
+    box-shadow: var(--company-shadow);
+}
+
+.page-title {
+    margin: 0;
+    font-size: 21px;
+    line-height: 30px;
+    font-weight: 600;
+}
+
+.page-description {
+    margin: 3px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--company-text-3);
+}
+
+.page-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.page-actions .arco-btn {
+    min-width: 104px;
+    margin: 0;
+    border-radius: var(--company-radius);
+}
+
+/* 主面板 */
+
+.content-panel {
+    margin-top: 10px;
+    overflow: hidden;
+    background: var(--company-card);
+    border: 1px solid var(--company-border);
+    border-radius: var(--company-radius);
+    box-shadow: var(--company-shadow);
+}
+
+.content-panel > .arco-tabs {
+    width: 100%;
+}
+
+.content-panel .arco-tabs-nav {
+    padding: 0 18px;
+    background: #fafbfc;
+    border-bottom: 1px solid var(--company-border);
+}
+
+.content-panel .arco-tabs-tab {
+    min-width: 128px;
+    height: 48px;
+    font-size: 14px;
+}
+
+.tab-body {
+    padding: 18px;
+}
+
+.base-tab {
+    padding-bottom: 0;
+}
+
+/* 分区标题 */
+
+.section-heading,
+.list-toolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.section-heading.compact {
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-size: 15px;
+    line-height: 23px;
+    font-weight: 600;
+    color: var(--company-text-1);
+}
+
+.section-description {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 19px;
+    color: var(--company-text-3);
+}
+
+.save-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 4px 8px;
+    font-size: 11px;
+    color: var(--company-success);
+    background: #e8ffea;
+    border: 1px solid #b7ebc0;
+    border-radius: 2px;
+}
+
+.save-state.changed {
+    color: var(--company-warning);
+    background: #fff7e8;
+    border-color: #ffd591;
+}
+
+.state-dot {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.section-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: var(--company-border-light);
+}
+
+/* 基础信息表单 */
+
+.form-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.form-grid.two-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-item {
+    min-width: 0;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--company-text-2);
+}
+
+.form-item .arco-input-wrapper,
+.form-item .arco-textarea-wrapper,
+.form-item .arco-select {
+    width: 100%;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.metric-item {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+    background: #fafbfc;
+    border: 1px solid var(--company-border);
+    border-radius: var(--company-radius);
+}
+
+.metric-index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--company-primary);
+    background: var(--company-primary-soft);
+    border-radius: 3px;
+}
+
+.metric-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 10px;
+}
+
+.image-setting {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.image-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 260px;
+    height: 160px;
+    overflow: hidden;
+    background: #f7f8fa;
+    border: 1px solid var(--company-border);
+    border-radius: var(--company-radius);
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-placeholder {
+    padding: 20px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--company-text-3);
+}
+
+.image-control {
+    min-width: 0;
+}
+
+.image-control .arco-upload-wrapper {
+    margin-top: 12px;
+}
+
+.base-footer {
+    position: sticky;
+    bottom: 8px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 58px;
+    margin: 20px -18px 0;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--company-border);
+    box-shadow: 0 -5px 18px rgba(31, 35, 41, 0.06);
+    backdrop-filter: blur(8px);
+}
+
+.footer-note {
+    font-size: 12px;
+    color: var(--company-text-3);
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.footer-actions .arco-btn {
+    margin: 0;
+    border-radius: var(--company-radius);
+}
+
+/* 列表区域 */
+
+.list-toolbar {
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--company-border-light);
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.toolbar-actions .arco-btn {
+    margin: 0;
+    border-radius: var(--company-radius);
+}
+
+.total-text {
+    margin-right: 4px;
+    font-size: 12px;
+    color: var(--company-text-3);
+}
+
+.table-shell {
+    width: 100%;
+    padding-top: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.table-shell table.arco-table-element {
+    min-width: 900px;
+}
+
+.table-shell .arco-table th {
+    height: 46px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--company-text-2);
+    background: #f7f8fa;
+}
+
+.table-shell .arco-table td {
+    height: 72px;
+    font-size: 13px;
+    color: var(--company-text-2);
+    border-bottom-color: var(--company-border-light);
+}
+
+.table-shell .arco-table tbody tr:hover td {
+    background: #f8faff;
+}
+
+.title-main {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--company-text-1);
+}
+
+.title-sub {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--company-text-3);
+}
+
+.ellipsis-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--company-text-3);
+}
+
+.certificate-thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 48px;
+    overflow: hidden;
+    font-size: 11px;
+    color: var(--company-text-3);
+    background: #f4f6f8;
+    border: 1px solid var(--company-border);
+    border-radius: 3px;
+}
+
+.certificate-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.table-actions .arco-btn {
+    min-width: 50px;
+    margin: 0;
+    border-radius: 2px;
+}
+
+.pagination-wrap {
+    display: flex;
+    justify-content: flex-end;
+    min-height: 66px;
+    padding-top: 14px;
+    border-top: 1px solid var(--company-border-light);
+}
+
+.empty-state {
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.empty-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--company-text-2);
+}
+
+.empty-description {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--company-text-3);
+}
+
+/* 弹窗 */
+
+.dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.dialog-form-item {
+    min-width: 0;
+}
+
+.dialog-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--company-text-2);
+}
+
+.dialog-label.is-required::before {
+    margin-right: 3px;
+    color: var(--company-danger);
+    content: "*";
+}
+
+.dialog-form-item .arco-input-wrapper,
+.dialog-form-item .arco-textarea-wrapper {
+    width: 100%;
+}
+
+.certificate-upload {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+.dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--company-border-light);
+}
+
+.dialog-footer .arco-btn {
+    min-width: 90px;
+    margin: 0;
+    border-radius: var(--company-radius);
+}
+
+/* 兼容旧类名，避免旧模板局部样式冲突 */
+
+.seo-content {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.timePopItem {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.timePopItem_inp {
+    width: 100%;
+}
+
+.timePopItem_tit {
+    width: 81px;
+}
+
+/* 响应式 */
+
+@media (max-width: 1050px) {
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .company-page {
+        padding: 10px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-actions {
+        width: 100%;
+    }
+
+    .page-actions .arco-btn {
+        flex: 1;
+    }
+
+    .form-grid.two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .image-setting {
+        grid-template-columns: 1fr;
+    }
+
+    .image-preview {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .list-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 560px) {
+    .content-panel .arco-tabs-nav {
+        overflow-x: auto;
+        padding: 0 10px;
+    }
+
+    .content-panel .arco-tabs-tab {
+        min-width: 108px;
+    }
+
+    .tab-body {
+        padding: 14px;
+    }
+
+    .metric-item {
+        grid-template-columns: 36px minmax(0, 1fr);
+        padding: 12px;
+    }
+
+    .metric-index {
+        width: 32px;
+        height: 32px;
+    }
+
+    .base-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-right: -14px;
+        margin-left: -14px;
+        padding: 10px 14px;
+    }
+
+    .footer-actions {
+        width: 100%;
+    }
+
+    .footer-actions .arco-btn {
+        flex: 1;
+    }
+
+    .pagination-wrap {
+        justify-content: center;
+        overflow-x: auto;
+    }
+
+    .dialog-footer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dialog-footer .arco-btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .company-page *,
+    .company-page *::before,
+    .company-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

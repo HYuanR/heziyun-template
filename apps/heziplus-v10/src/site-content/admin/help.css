@@ -1,0 +1,18 @@
+body .hx-ask {
+    display:inline-flex !important; position:relative; align-items:center; justify-content:center;
+    flex:0 0 18px; vertical-align:middle; margin:0 0 1px 6px; width:18px; min-width:18px; height:18px; border-radius:50%;
+    background:#edf4ff; border:1px solid #8eb8ff; color:#1556cf; padding:0; font:600 12px/1 Arial,sans-serif;
+    cursor:help; text-indent:0; text-align:center; box-sizing:border-box; touch-action:manipulation;
+}
+body .hx-ask:hover,body .hx-ask[aria-expanded=true] { background:#165dff; color:white; border-color:#165dff; }
+body .hx-ask:focus-visible { outline:2px solid #165dff; outline-offset:3px; }
+body .hx-ask::before { content:""; inset:-3px; position:absolute; }
+body .hx-help-pop {
+    position:fixed; z-index:2147483500; width:max-content; max-width:min(290px,calc(100vw - 20px));
+    border-radius:7px; padding:10px 13px; box-sizing:border-box; overflow-wrap:anywhere; white-space:normal;
+    box-shadow:0 4px 16px #15284126; background:#1d2b40; color:#fff; font-size:13px; line-height:1.65; text-align:left;
+}
+.hx-context-link { display:inline-flex;align-items:center;min-height:32px;color:#165dff;padding:0 10px;font-size:14px; }
+.hx-native-options {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.hx-native-options:empty { display:none }
+@media(max-width:680px),(pointer:coarse) {body .hx-ask{height:23px;width:23px;min-width:23px;flex-basis:23px;font-size:14px}}

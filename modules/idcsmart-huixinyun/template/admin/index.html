@@ -1,0 +1,144 @@
+<!--
+  盒子云 V10 模板 Pro - 新版管理首页入口
+  保持当前后台路由不变，仅加载新版 UI。
+-->
+<script>
+  (function () {
+    var newTemplateUrl = "/plugins/addon/idcsmart_huixinyun/template/admin/index_new.html";
+
+    document.documentElement.classList.add("hy-new-ui-loading");
+
+    function loadStyle(href) {
+      return new Promise(function (resolve, reject) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        link.onload = resolve;
+        link.onerror = reject;
+        document.head.appendChild(link);
+      });
+    }
+
+    function preloadScript(src) {
+      var link = document.createElement("link");
+      if (!link.relList || typeof link.relList.supports !== "function" || !link.relList.supports("preload")) {
+        return;
+      }
+      link.rel = "preload";
+      link.as = "script";
+      link.href = src;
+      document.head.appendChild(link);
+    }
+
+    function loadScript(src) {
+      return new Promise(function (resolve, reject) {
+        var script = document.createElement("script");
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.body.appendChild(script);
+      });
+    }
+
+    function renderNewUi(html) {
+      var parsed = new DOMParser().parseFromString(html, "text/html");
+      var nextContent = parsed.getElementById("content");
+      var currentContent = document.getElementById("content");
+      var stylePromises = [];
+      var scriptSources = [];
+
+      if (!nextContent || !currentContent) {
+        throw new Error("新版 UI 模板内容不完整");
+      }
+
+      parsed.querySelectorAll("style").forEach(function (style) {
+        var clonedStyle = document.createElement("style");
+        clonedStyle.textContent = style.textContent;
+        document.head.appendChild(clonedStyle);
+      });
+
+      parsed.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
+        stylePromises.push(loadStyle(link.getAttribute("href")));
+      });
+
+      parsed.querySelectorAll("script[src]").forEach(function (script) {
+        var src = script.getAttribute("src");
+        scriptSources.push(src);
+        preloadScript(src);
+      });
+
+      currentContent.parentNode.replaceChild(document.importNode(nextContent, true), currentContent);
+
+      return Promise.all(stylePromises).then(function () {
+        return scriptSources.reduce(function (task, src) {
+          return task.then(function () {
+            return loadScript(src);
+          });
+        }, Promise.resolve());
+      });
+    }
+
+    function showLoadError(error) {
+      var content = document.getElementById("content");
+
+      console.error(error);
+      if (content) {
+        content.className = "hy-new-ui-load-error";
+        content.removeAttribute("aria-busy");
+        content.innerHTML = "<strong>新版管理界面加载失败</strong><span>请刷新页面后重试</span>";
+      }
+      document.documentElement.classList.remove("hy-new-ui-loading");
+    }
+
+    var template = window.fetch(newTemplateUrl, {
+      credentials: "same-origin",
+      cache: "no-store"
+    }).then(function (response) {
+      if (!response.ok) {
+        throw new Error("新版 UI 加载失败：" + response.status);
+      }
+      return response.text();
+    });
+    var domReady = document.readyState === "loading"
+      ? new Promise(function (resolve) {
+          document.addEventListener("DOMContentLoaded", resolve, { once: true });
+        })
+      : Promise.resolve();
+
+    Promise.all([domReady, template]).then(function (results) {
+      return renderNewUi(results[1]);
+    }).then(function () {
+      document.documentElement.classList.remove("hy-new-ui-loading");
+    }).catch(function (error) {
+      return domReady.then(function () { showLoadError(error); });
+    });
+  })();
+</script>
+
+<style>
+  html.hy-new-ui-loading #content {
+    visibility: hidden;
+  }
+
+  .hy-new-ui-load-error {
+    box-sizing: border-box;
+    display: flex;
+    min-height: 240px;
+    margin: 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    color: #333;
+    background: #fff;
+  }
+
+  .hy-new-ui-load-error span {
+    color: #888;
+    font-size: 13px;
+  }
+</style>
+
+<div id="content" aria-busy="true"></div>

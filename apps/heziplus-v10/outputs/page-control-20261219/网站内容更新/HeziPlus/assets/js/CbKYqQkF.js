@@ -1,0 +1,1 @@
+import{d as r}from"./2r4SdbD1.js";var e=r({name:"RenderFunction",props:{renderFunc:{type:Function,required:!0}},render(){return this.renderFunc(this.$attrs)}});export{e as R};

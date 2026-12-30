@@ -1,0 +1,2564 @@
+/* Existing module control styles bundled for default-template deployments. */
+/* popupNotification.css */
+/* 弹窗统一皮肤：只覆盖外观，沿用 Element UI 和业务组件的状态、布局与事件。 */
+:root:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-popup-primary: #2454f4;
+  --hz-popup-primary-hover: #1945dc;
+  --hz-popup-surface: #ffffff;
+  --hz-popup-soft: #f5f6f8;
+  --hz-popup-selected: #eef3ff;
+  --hz-popup-border: #e5e8ef;
+  --hz-popup-text: #20252e;
+  --hz-popup-muted: #6f7784;
+  --hz-popup-danger: #cf4242;
+  --hz-popup-success: #23865b;
+  --hz-popup-warning: #b97718;
+  --hz-popup-radius: 6px;
+  --hz-popup-control-radius: 3px;
+  --hz-popup-button-radius: 2px;
+  --hz-popup-padding: 28px;
+  --hz-popup-font: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --hz-popup-shadow: 0 16px 48px rgba(24, 36, 65, .18), 0 2px 8px rgba(24, 36, 65, .1);
+  --hz-popup-heading: radial-gradient(ellipse at top right, #e8eaff 0, transparent 65%), linear-gradient(180deg, #edf7ff 0, #ffffff 170px);
+}
+
+/* 全站按钮圆角保持在 0–2px；沿用旧页面已有的直角覆盖。 */
+body :is(button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"], .el-button.el-button,
+  .btn-ok, .btn-no, .save-btn, .confirm-btn, .submit-btn, .cancel-btn, .code-btn, .discount-btn,
+  .coin-active-trigger, .presales-btn, .Hui-button, .recharge-btn, .copy-btn, .left-btn, .refund-btn, .refund-stop-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .transfer .jump .btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-radius: var(--hz-popup-button-radius) !important;
+}
+
+/* 保留 Element 的层级和遮罩点击行为。 */
+body .v-modal:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background: #000;
+  opacity: .42;
+}
+
+/* Element 复用同一个遮罩，关闭后由公共规则立即释放点击。 */
+.v-modal.v-modal-leave {
+  pointer-events: none;
+  animation-duration: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-modal:is(.v-modal-enter, .v-modal-leave) {
+    animation: none;
+    transition: none;
+  }
+
+  .v-modal.v-modal-leave { opacity: 0; }
+}
+
+body :is(.el-dialog, .el-message-box, .el-message, .el-notification, .el-popover):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --color-primary: var(--hz-popup-primary);
+  font-family: var(--hz-popup-font);
+}
+
+/* 重复类用于覆盖后加载的旧组件皮肤；账户页已有 ID 级 !important，单独对齐。 */
+body .el-dialog.el-dialog:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog.el-dialog:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+  max-width: calc(100vw - 40px) !important;
+  max-height: calc(100vh - 64px) !important;
+  max-height: calc(100dvh - 64px) !important;
+  margin: 6vh auto 32px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(211, 220, 235, .9) !important;
+  border-radius: var(--hz-popup-radius) !important;
+  background: var(--hz-popup-heading) !important;
+  box-shadow: var(--hz-popup-shadow) !important;
+  color: var(--hz-popup-text);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+body .el-dialog.is-fullscreen:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog.el-dialog.is-fullscreen:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* 空标题的 span 不占高度，不新增标题栏或关闭控件。 */
+body .el-dialog.el-dialog > .el-dialog__header:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  flex: 0 0 auto;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* 自定义标题沿用组件标题区的内边距，不叠加正文标题的下间距。 */
+body .el-dialog.el-dialog > .el-dialog__header:not(:has(> .dialog-title)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 0 !important;
+}
+
+body .el-dialog.el-dialog > .el-dialog__header > .dialog-title:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  margin: 0 !important;
+}
+
+body .el-dialog .el-dialog__title:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: block;
+  padding: 24px 56px 0 var(--hz-popup-padding);
+  color: var(--hz-popup-text) !important;
+  font-size: 18px !important;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+body .el-dialog .el-dialog__title:empty:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: none;
+}
+
+body .el-dialog.el-dialog > .el-dialog__body:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog.el-dialog > .el-dialog__body:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  box-sizing: border-box;
+  padding: 24px var(--hz-popup-padding) !important;
+  overflow: auto;
+  color: var(--hz-popup-text);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: #c4ccda transparent;
+}
+
+body .el-dialog :is(.dialog-title, .del-dialog-title, .tips-title):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog .dialog-title:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  height: auto !important;
+  margin: 0 0 22px !important;
+  padding: 0 !important;
+  color: var(--hz-popup-text) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+body .el-dialog :is(.recharge-title, .select-coin-title, .credit-title, .security-title):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  margin: 0 0 22px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body .el-dialog :is(.recharge-title, .select-coin-title, .credit-title, .security-title) .title-text:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-text) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.5;
+}
+
+body .el-dialog :is(.dialog-dec, .del-dialog-main, .form-tips, .des):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* 两种 footer：Element slot 与原有 body 内操作区；行末对齐兼容反向排列。 */
+body .el-dialog.el-dialog > .el-dialog__footer:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  flex: 0 0 auto;
+  padding: 18px var(--hz-popup-padding) !important;
+  border-top: 1px solid var(--hz-popup-border);
+  background: var(--hz-popup-surface);
+}
+
+body .el-dialog :is(.dialog-footer, .dialog-fotter, .del-dialog-footer, .dia-fotter, .select-coin-footer, .credit-footer, .security-footer, .delete-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog .dialog-footer:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: flex !important;
+  align-items: center;
+  justify-content: end !important;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important;
+  margin: 24px 0 0 !important;
+  padding: 18px 0 0 !important;
+  border-top: 1px solid var(--hz-popup-border);
+  background: transparent;
+  text-align: right;
+}
+
+body .el-dialog__footer > .dialog-footer:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+}
+
+/* 费用在左、操作按钮在右，保留按钮组原有顺序。 */
+body :is(.el-dialog.el-dialog, .product-upgrade-panel) .dialog-footer:has(> .footer-top):has(> .footer-bottom):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .hezi-dialog-ip .dialog-footer:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: left;
+}
+
+body :is(.el-dialog.el-dialog, .product-upgrade-panel) .dialog-footer > :is(.footer-top, .hezi-dialog-total):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  min-width: 0;
+  justify-content: flex-start !important;
+  text-align: left;
+}
+
+body :is(.el-dialog.el-dialog, .product-upgrade-panel) .footer-top > .money:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  text-align: left;
+}
+
+body :is(.el-dialog.el-dialog, .product-upgrade-panel) .footer-top .code-box:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  justify-content: flex-start;
+}
+
+body :is(.el-dialog.el-dialog, .product-upgrade-panel) .dialog-footer > :is(.footer-bottom, .hezi-dialog-actions):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  justify-self: end;
+  margin: 0 !important;
+}
+
+body .hezi-dialog-ip .hezi-dialog-total:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding-bottom: 0 !important;
+}
+
+@media (max-width: 768px) {
+  body :is(.el-dialog.el-dialog, .product-upgrade-panel) .dialog-footer:has(> .footer-top):has(> .footer-bottom):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .hezi-dialog-ip .dialog-footer:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body .el-dialog :is(.dialog-footer, .dialog-fotter, .del-dialog-footer, .dia-fotter, .select-coin-footer, .credit-footer, .security-footer, .delete-btn) > :is(.el-button, .btn-ok, .btn-no):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog .dialog-footer > :is(.el-button, .btn-ok, .btn-no):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  flex: 0 0 auto;
+  margin: 0 !important;
+}
+
+/* 不改变按钮顺序；对已有主次类着色，危险/成功按钮继续保留语义。 */
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog :is(.btn-ok, .btn-no):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.el-button, .btn-ok, .btn-no):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  min-width: 72px;
+  height: 34px !important;
+  padding: 0 18px !important;
+  border: 1px solid var(--hz-popup-border);
+  border-radius: var(--hz-popup-button-radius) !important;
+  box-shadow: none;
+  font-size: 13px !important;
+  font-weight: 400;
+  line-height: 32px !important;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+
+body .el-dialog :is(.btn-ok, .btn-no):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button--default:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog :is(.btn-no, .cancel-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.btn-no, .cancel-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: #505966 !important;
+  border-color: var(--hz-popup-border) !important;
+  background: var(--hz-popup-surface) !important;
+}
+
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button--primary:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog :is(.btn-ok, .save-btn, .confirm-btn, .submit-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-popover .discount-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.btn-ok, .save-btn, .confirm-btn, .submit-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-surface) !important;
+  border-color: var(--hz-popup-primary) !important;
+  background: var(--hz-popup-primary) !important;
+}
+
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button--default:not(.is-disabled):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog :is(.btn-no, .cancel-btn):not(.is-disabled):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.btn-no, .cancel-btn):not(.is-disabled):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-primary) !important;
+  border-color: #c5d3ff !important;
+  background: var(--hz-popup-selected) !important;
+}
+
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button--primary:not(.is-disabled):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog :is(.btn-ok, .save-btn, .confirm-btn, .submit-btn):not(.is-disabled):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.btn-ok, .save-btn, .confirm-btn, .submit-btn):not(.is-disabled):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-surface) !important;
+  border-color: var(--hz-popup-primary-hover) !important;
+  background: var(--hz-popup-primary-hover) !important;
+}
+
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button--text:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  min-width: 0;
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--hz-popup-primary);
+}
+
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button--danger:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-surface);
+  border-color: var(--hz-popup-danger);
+  background: var(--hz-popup-danger);
+}
+
+body :is(.el-dialog, .el-message-box, .el-popover) :is(button, a, input, textarea, [tabindex]):focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  outline: none;
+}
+
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button:not(.is-disabled):not(:disabled):active:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background-color: var(--hz-btn-hover-bg, var(--hz-button-neutral-hover)) !important;
+  border-color: var(--hz-btn-hover-border, transparent) !important;
+  color: var(--hz-btn-hover-text, #646b77) !important;
+}
+
+body :is(.el-dialog, .el-message-box, .el-popconfirm) .el-button:is(.is-disabled, :disabled):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog :is(.btn-ok, .btn-no).is-disabled:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 表单仅作用于弹窗内，验证码服务端 HTML 不在这些选择器内。 */
+body .el-dialog .el-form-item__label:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog .el-form-item__label:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: #515966;
+  font-size: 13px !important;
+  line-height: 24px !important;
+}
+
+body .el-dialog :is(.el-input__inner, .el-textarea__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.el-input__inner, .el-textarea__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  border: 1px solid var(--hz-popup-border) !important;
+  border-radius: var(--hz-popup-control-radius) !important;
+  background: var(--hz-popup-surface);
+  color: var(--hz-popup-text);
+  font-family: inherit;
+  font-size: 13px !important;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+body .el-dialog .el-input.el-input > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog.el-dialog .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  /* 普通高度不能 !important：多选标签依赖 Element 写入的内联高度。 */
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  line-height: 36px !important;
+}
+
+body .el-dialog .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  min-height: 96px !important;
+  padding: 10px 12px;
+  line-height: 1.7;
+  resize: none;
+}
+
+body .el-dialog :is(.el-input__inner, .el-textarea__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder {
+  color: #a0a5ae;
+}
+
+body .el-dialog :is(.el-input__inner, .el-textarea__inner):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.el-input__inner, .el-textarea__inner):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: #bcc8df !important;
+}
+
+body .el-dialog :is(.el-input__inner, .el-textarea__inner):focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog .el-select .el-input.is-focus .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.el-input__inner, .el-textarea__inner):focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog .el-select .el-input.is-focus .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-popup-primary) !important;
+  box-shadow: 0 0 0 2px rgba(36, 84, 244, .08);
+}
+
+body .el-dialog .is-error :is(.el-input__inner, .el-textarea__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog .is-error :is(.el-input__inner, .el-textarea__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog .is-error .el-select .el-input.is-focus .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog .is-error .el-select .el-input.is-focus .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-popup-danger) !important;
+}
+
+body .el-dialog .is-disabled :is(.el-input__inner, .el-textarea__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog .is-disabled :is(.el-input__inner, .el-textarea__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-popup-border) !important;
+  background: var(--hz-popup-soft);
+  color: var(--hz-popup-muted);
+  cursor: not-allowed;
+}
+
+body .el-dialog :is(.el-input__icon, .el-input__suffix, .el-input__prefix):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  line-height: 36px;
+}
+
+body .el-dialog :is(.el-input-group__prepend, .el-input-group__append):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-popup-border);
+  background: var(--hz-popup-soft);
+  color: #505966;
+}
+
+body .el-dialog :is(.el-input-group__prepend, .el-input-group__append) .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.el-input-group__prepend, .el-input-group__append) .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border: 0 !important;
+  background: transparent;
+  box-shadow: none;
+}
+
+body .el-dialog .el-input-number:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  line-height: 34px;
+}
+
+body .el-dialog .el-input--suffix > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding-right: 34px !important;
+}
+
+body .el-dialog .el-input--prefix > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding-left: 34px !important;
+}
+
+body .el-dialog .el-input-number .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding-right: 40px !important;
+  padding-left: 40px !important;
+}
+
+body .el-dialog .el-input-number.is-controls-right .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding-left: 12px !important;
+}
+
+body .el-dialog .el-input-number.is-without-controls .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding-right: 12px !important;
+  padding-left: 12px !important;
+}
+
+body .el-dialog .el-input-group--prepend .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+body .el-dialog .el-input-group--append .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+body .el-dialog :is(.el-checkbox__label, .el-radio__label):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  font-size: 13px;
+}
+
+body .el-dialog :is(.el-checkbox__input, .el-radio__input).is-checked > :is(.el-checkbox__inner, .el-radio__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-popup-primary);
+  background: var(--hz-popup-primary);
+}
+
+body .el-dialog :is(.el-checkbox, .el-radio).is-checked > :is(.el-checkbox__label, .el-radio__label):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-primary);
+}
+
+body .el-dialog .el-alert:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border: 1px solid currentColor;
+  border-radius: var(--hz-popup-control-radius);
+  line-height: 1.6;
+}
+
+/* 参考图的浅灰卡片、蓝色细边选中态，保留现有角标。 */
+body .el-dialog :is(.renew-content .renew-item, .common-package-dialog .p-item, .pay-type .type-item, .pay-method-list .pay-method-item, .gradient-content .gradient-item, .select-coin-list .select-coin-item):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog.common-package-dialog .con .p-item:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  border: 1px solid var(--hz-popup-border) !important;
+  border-radius: var(--hz-popup-control-radius) !important;
+  background: var(--hz-popup-soft) !important;
+  box-shadow: none !important;
+  transition: background-color .15s, border-color .15s;
+}
+
+body .el-dialog :is(.renew-item.renew-active, .pay-type .type-item.active, .pay-method-list .pay-method-item.active, .gradient-content .gradient-item.active, .select-coin-list .select-coin-item.active):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog.common-package-dialog .con .p-item.active:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-popup-primary) !important;
+  background: var(--hz-popup-selected) !important;
+  color: var(--hz-popup-primary) !important;
+}
+
+body .el-dialog :is(.renew-content .renew-item, .pay-type .type-item, .pay-method-list .pay-method-item, .gradient-content .gradient-item, .select-coin-list .select-coin-item):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog.common-package-dialog .con .p-item:hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: #a8baff !important;
+}
+
+body .el-dialog :is(.renew-item.renew-active, .pay-type .type-item.active, .pay-method-list .pay-method-item.active, .gradient-content .gradient-item.active):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::after,
+body .el-dialog.common-package-dialog .con .p-item.active:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::after {
+  border-bottom-color: var(--hz-popup-primary) !important;
+}
+
+body .el-dialog :is(.renew-item.renew-active .check, .pay-type .type-item.active .el-icon-check, .pay-method-item.active .el-icon-check):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog.common-package-dialog .p-item.active .el-icon-check:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-surface) !important;
+}
+
+/* 原有关闭控件原位保留；不影响优惠码的移除图标。 */
+body .el-dialog .el-dialog__headerbtn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog :is(.recharge-title, .select-coin-title, .pay-title, .credit-title, .security-title) .close-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog .dia-title .close:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog.common-package-dialog .el-dialog__body > .el-icon-close:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--hz-popup-button-radius);
+  background: transparent;
+  color: var(--hz-popup-muted) !important;
+  font-size: 20px !important;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+body .el-dialog .el-dialog__headerbtn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  top: 18px;
+  right: 18px;
+  z-index: 1;
+}
+
+body .el-dialog.common-package-dialog .el-dialog__body > .el-icon-close:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  top: 18px;
+  right: 18px;
+}
+
+body .el-dialog .el-dialog__headerbtn .el-dialog__close:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: inherit;
+}
+
+body .el-dialog .el-dialog__headerbtn:hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog :is(.recharge-title, .select-coin-title, .pay-title, .credit-title, .security-title) .close-btn:hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog .dia-title .close:hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background: #edf1f8;
+  color: var(--hz-popup-text) !important;
+}
+
+/* 支付弹窗原有全宽标题和内容区。 */
+body .el-dialog:is(.pay-dialog, .new-pay-dialog) > .el-dialog__body:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 0 !important;
+}
+
+body .el-dialog:is(.pay-dialog, .new-pay-dialog) :is(.dia-title, .pay-title):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 64px;
+  padding: 22px var(--hz-popup-padding) !important;
+  border-bottom: 1px solid var(--hz-popup-border) !important;
+  background: transparent !important;
+}
+
+body .el-dialog:is(.pay-dialog, .new-pay-dialog) :is(.dia-title, .pay-title) .title-text:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+body .el-dialog.new-pay-dialog .pay-content:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-dialog.pay-dialog .dia-content:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 24px var(--hz-popup-padding) !important;
+}
+
+body .el-dialog.pay-dialog .dia-fotter:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 18px var(--hz-popup-padding) !important;
+}
+
+body .el-dialog.new-pay-dialog .pay-order-des:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border: 1px solid var(--hz-popup-border);
+  background: var(--hz-popup-soft);
+}
+
+body .el-dialog.new-pay-dialog .pay-footer:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px var(--hz-popup-padding);
+  border-top: 1px solid var(--hz-popup-border);
+  background: var(--hz-popup-surface);
+  box-shadow: none;
+}
+
+body .el-dialog.new-pay-dialog :is(.pay-footer-left, .pay-footer-right):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+body .el-dialog.new-pay-dialog .pay-footer-right > .el-button:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  margin: 0;
+}
+
+body .el-dialog :is(.recharge-content, .credit-content):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background: transparent;
+}
+
+body .el-dialog :is(.recharge-box, .credit-box, .security-content):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 0;
+}
+
+/* 登录仍使用原有双栏，收窄时自然换行，插画不覆盖表单。 */
+body .el-dialog.login-dialog > .el-dialog__body:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 44px 48px !important;
+}
+
+body .el-dialog.login-dialog .login-left:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  flex: 1 1 320px;
+  width: auto;
+  min-width: 0;
+}
+
+body .el-dialog.login-dialog .login-left:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::after {
+  display: none;
+}
+
+body .el-dialog.login-dialog .login-right:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+body .el-dialog.login-dialog .login-right .login-back-img:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  position: static;
+  width: 100%;
+  height: auto;
+}
+
+/* 账户页规则提示放在字段下，避免内部滚动容器截断侧向气泡。 */
+#account .el-dialog .password-rule-popover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  position: static;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--hz-popup-border);
+  border-radius: var(--hz-popup-control-radius) !important;
+  background: var(--hz-popup-soft);
+  box-shadow: none;
+}
+
+/* MessageBox / 确认框。 */
+body .el-message-box.el-message-box:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--hz-popup-border);
+  border-radius: var(--hz-popup-radius) !important;
+  background: var(--hz-popup-heading);
+  box-shadow: var(--hz-popup-shadow);
+}
+
+body .el-message-box .el-message-box__header:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 24px 52px 12px 28px;
+}
+
+body .el-message-box .el-message-box__title:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-text);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+body .el-message-box .el-message-box__headerbtn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  top: 25px;
+  right: 24px;
+}
+
+body .el-message-box .el-message-box__content:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 12px 28px 24px;
+  color: #59616f;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+body .el-message-box .el-message-box__btns:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  gap: 12px;
+  padding: 18px 28px;
+  border-top: 1px solid var(--hz-popup-border);
+  background: var(--hz-popup-surface);
+}
+
+body .el-message-box .el-message-box__btns > .el-button:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  margin: 0;
+}
+
+/* 消息及通知：保持原有位置、时长、层级和状态图标。 */
+body .el-message.el-message:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-notification.el-notification:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  border: 1px solid var(--hz-popup-border);
+  border-radius: var(--hz-popup-radius) !important;
+  background: var(--hz-popup-surface);
+  box-shadow: 0 6px 24px rgba(24, 36, 65, .12);
+  color: var(--hz-popup-text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body .el-message.el-message:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  min-width: 240px;
+  padding: 13px 36px 13px 18px;
+}
+
+body .el-message .el-message__content:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  min-width: 0;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+body .el-message.el-message--success:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { border-color: #cde8da; background: #f5fbf7; }
+body .el-message.el-message--warning:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { border-color: #f1dfbb; background: #fffaf0; }
+body .el-message.el-message--error:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { border-color: #f0d3d3; background: #fff7f7; }
+body .el-message.el-message--info:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { border-color: #dbe3f5; background: #f5f8ff; }
+body .el-message--success .el-message__icon:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { color: var(--hz-popup-success); }
+body .el-message--warning .el-message__icon:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { color: var(--hz-popup-warning); }
+body .el-message--error .el-message__icon:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { color: var(--hz-popup-danger); }
+body .el-message--info .el-message__icon:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { color: var(--hz-popup-primary); }
+
+body .el-notification.el-notification:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 20px 24px 20px 20px;
+  background: var(--hz-popup-heading);
+}
+
+body .el-notification .el-notification__title:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding-right: 18px;
+  color: var(--hz-popup-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+body .el-notification .el-notification__content:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
+  margin-top: 8px;
+  color: #656d79;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+body :is(.el-dialog__body, .el-message-box, .el-notification__content):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  scrollbar-width: thin;
+  scrollbar-color: #c4ccda transparent;
+}
+
+body :is(.el-dialog__body, .el-message-box, .el-notification__content):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::-webkit-scrollbar { width: 6px; height: 6px; }
+body :is(.el-dialog__body, .el-message-box, .el-notification__content):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::-webkit-scrollbar-track { background: transparent; }
+body :is(.el-dialog__body, .el-message-box, .el-notification__content):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::-webkit-scrollbar-thumb { border-radius: 6px; background: #c4ccda; }
+body :is(.el-dialog__body, .el-message-box, .el-notification__content):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::-webkit-scrollbar-thumb:hover { background: #9ba9c0; }
+
+/* 浮动提示、下拉弹层沿用各自定位和箭头，仅统一容器。 */
+body :is(.el-popover, .el-select-dropdown, .el-dropdown-menu, .el-picker-panel, .el-cascader__dropdown):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border: 1px solid var(--hz-popup-border);
+  border-radius: var(--hz-popup-control-radius) !important;
+  box-shadow: 0 6px 24px rgba(24, 36, 65, .12);
+}
+
+body .el-popover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: #59616f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+body .el-popover .el-popover__title:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-popup-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  body .el-dialog.el-dialog:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  #account .el-dialog.el-dialog:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    --hz-popup-padding: 20px;
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100vh - 32px) !important;
+    max-height: calc(100dvh - 32px) !important;
+    margin: 16px auto !important;
+  }
+
+  body .el-dialog.is-fullscreen:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  #account .el-dialog.el-dialog.is-fullscreen:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+  }
+
+  body .el-dialog .el-dialog__title:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .el-dialog :is(.dialog-title, .del-dialog-title, .tips-title):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  #account .el-dialog .dialog-title:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    font-size: 17px !important;
+  }
+
+  body .el-dialog.login-dialog > .el-dialog__body:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 28px 20px !important;
+  }
+
+  body .el-dialog.login-dialog .login-right:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  body .el-dialog.login-dialog .login-back-img:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    max-width: 240px;
+  }
+
+  body .el-dialog.new-pay-dialog .pay-order-method:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  body .el-dialog.new-pay-dialog .pay-method-list:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    padding-right: 0 !important;
+  }
+
+  body .el-dialog.new-pay-dialog .pay-footer-left:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    flex: 1 1 100%;
+  }
+
+  body .el-dialog.new-pay-dialog .pay-footer-left .el-select:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    width: 100% !important;
+  }
+
+  body .el-dialog.new-pay-dialog .pay-footer-right:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    margin-left: auto;
+  }
+
+  body .el-dialog :is(.dialog-footer, .dialog-fotter, .del-dialog-footer, .security-footer):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  #account .el-dialog .dialog-footer:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    gap: 10px;
+  }
+
+  #account .el-dialog .code-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 104px;
+    height: 36px !important;
+    font-size: 12px !important;
+  }
+
+  body .el-message.el-message:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    min-width: 0;
+    width: max-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body :is(.el-dialog, .el-message-box, .el-message, .el-notification):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .el-dialog :is(.el-button, .el-input__inner, .el-textarea__inner, .renew-item, .p-item, .type-item, .pay-method-item, .gradient-item, .select-coin-item):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  body :is(.el-dialog, .el-message-box, .el-message, .el-notification, .el-popover):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    border-color: CanvasText !important;
+    background: Canvas !important;
+    color: CanvasText !important;
+    box-shadow: none !important;
+    scrollbar-color: auto;
+  }
+}
+
+/* buttons.css */
+/* 全站按钮皮肤；不改变尺寸、排列、可用状态与业务事件。 */
+:root:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-button-primary: #2766ff;
+  --hz-button-primary-hover: #1855e6;
+  --hz-button-neutral: #f3f4f6;
+  --hz-button-neutral-hover: #e7e9ed;
+  --hz-button-muted: #93979f;
+  --hz-button-radius: 1px;
+  --hz-button-motion: 180ms ease;
+  --hz-popup-button-radius: var(--hz-button-radius);
+  --hz-btn-tone: var(--hz-button-primary);
+  --hz-btn-tone-hover: var(--hz-button-primary-hover);
+  --hz-btn-soft: #eef3ff;
+}
+
+/* 原生按钮只共享形状与过渡，避免为日期导航、关闭按钮强加填充。 */
+body :is(button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"],
+  .el-button.el-button, .el-radio-button__inner, .el-checkbox-button__inner,
+  .search-btn, .btn-ok, .btn-no, .save-btn, .btn-save, .btn-cancel, .cancel-btn,
+  .confirm-btn, .submit-btn, .code-btn, .discount-btn, .recharge-btn, .copy-btn,
+  .left-btn, .refund-btn, .refund-stop-btn, .presales-btn, .coin-active-trigger,
+  .back-btn, .pass-btn, .detail-btn, .gateway-pay, .close-btn, .close-btn-img, .cpoy-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account :is(button, .el-button.el-button, .btn-ok, .btn-no, .save-btn, .search-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .batch-op-btn .el-dropdown .el-button-group > .el-button.el-button:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .sub-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .transfer .jump .btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-radius: var(--hz-button-radius) !important;
+  transition: background-color var(--hz-button-motion), border-color var(--hz-button-motion),
+    color var(--hz-button-motion), box-shadow var(--hz-button-motion), opacity var(--hz-button-motion) !important;
+}
+
+body .el-button.el-button:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-button.el-button:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .batch-op-btn .el-dropdown .el-button-group > .el-button.el-button:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body :is(.search-btn, .btn-ok, .btn-no, .save-btn, .cancel-btn, .confirm-btn, .submit-btn, .discount-btn,
+  .recharge-btn, .copy-btn, .refund-btn, .refund-stop-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .content_searchbar .left-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .sub-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .transfer .jump .btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body button:not([class]):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body input:is([type="button"], [type="submit"], [type="reset"]):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account :is(.search-btn, .btn-ok, .btn-no, .save-btn, .cancel-btn, .confirm-btn, .submit-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-dialog :is(.btn-ok, .btn-no, .save-btn, .cancel-btn, .confirm-btn, .submit-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  border-color: var(--hz-btn-border, transparent) !important;
+  background: var(--hz-btn-bg, var(--hz-button-neutral)) !important;
+  box-shadow: none !important;
+  color: var(--hz-btn-text, var(--hz-button-muted)) !important;
+}
+
+/* 使用局部色值适配旧样式，无需给业务模板添加新类。 */
+body :is(.el-button--primary, .el-button--success, .el-button--warning, .el-button--danger, .el-button--info):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body :is(.search-btn, .btn-ok, .save-btn, .confirm-btn, .submit-btn, .discount-btn, .recharge-btn, .btn-save):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .content_searchbar .left-btn:not(.add):not(.del):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .sub-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .transfer .jump .btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body button:not([class]):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body input:is([type="button"], [type="submit"], [type="reset"]):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-btn-bg: var(--hz-btn-tone);
+  --hz-btn-border: var(--hz-btn-tone);
+  --hz-btn-text: #fff;
+  --hz-btn-hover-bg: var(--hz-btn-tone-hover);
+  --hz-btn-hover-border: var(--hz-btn-tone-hover);
+  --hz-btn-hover-text: #fff;
+}
+
+body .el-button.el-button--success:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-btn-tone: var(--color-success, #67c23a);
+  --hz-btn-tone-hover: #529b2e;
+  --hz-btn-soft: #f0f9eb;
+}
+
+body .el-button.el-button--warning:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-btn-tone: var(--color-warning, #e6a23c);
+  --hz-btn-tone-hover: #c4872c;
+  --hz-btn-soft: #fdf6ec;
+}
+
+body .el-button.el-button--danger:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .delete-order-dialog .delete-btn .save-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-btn-tone: var(--color-danger, var(--hz-popup-danger));
+  --hz-btn-tone-hover: #b93636;
+  --hz-btn-soft: #fef0f0;
+}
+
+body .el-button.el-button--info:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-btn-tone: #909399;
+  --hz-btn-tone-hover: #73767a;
+  --hz-btn-soft: #f4f4f5;
+}
+
+body .el-button.el-button.is-plain:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body :is(.refund-btn, .refund-stop-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .content_searchbar .left-btn.add:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-btn-bg: #fff;
+  --hz-btn-border: var(--hz-btn-tone);
+  --hz-btn-text: var(--hz-btn-tone);
+  --hz-btn-hover-bg: var(--hz-btn-soft);
+  --hz-btn-hover-border: var(--hz-btn-tone-hover);
+  --hz-btn-hover-text: var(--hz-btn-tone-hover);
+}
+
+body .copy-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-btn-bg: var(--hz-btn-soft);
+  --hz-btn-border: transparent;
+  --hz-btn-text: var(--hz-btn-tone);
+  --hz-btn-hover-bg: #dfe8ff;
+  --hz-btn-hover-text: var(--hz-btn-tone-hover);
+}
+
+body .el-button.el-button--text:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-btn-bg: transparent;
+  --hz-btn-border: transparent;
+  --hz-btn-text: var(--hz-button-primary);
+  --hz-btn-hover-bg: transparent;
+  --hz-btn-hover-border: transparent;
+  --hz-btn-hover-text: var(--hz-button-primary-hover);
+}
+
+/* 分页保持已确认的皮肤与几何，只更新按钮圆角。 */
+body .hz-pagination .el-pagination.el-pagination :is(.btn-prev, .btn-next, .el-pager > li, .hz-pagination-current):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .hz-pagination .el-pagination .manual-btn > .el-button.el-button:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-radius: var(--hz-button-radius) !important;
+  transition: background-color var(--hz-button-motion), border-color var(--hz-button-motion), color var(--hz-button-motion) !important;
+}
+
+/* 拼接按钮的内侧角继续贴合，外侧使用 1px。 */
+body .el-button-group > .el-button.el-button:not(:first-child):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .batch-op-btn .el-dropdown .el-button-group > .el-button.el-button:not(:first-child):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-button-group > .el-button.el-button:not(:first-child):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+body .el-button-group > .el-button.el-button:not(:last-child):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .batch-op-btn .el-dropdown .el-button-group > .el-button.el-button:not(:last-child):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-button-group > .el-button.el-button:not(:last-child):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+body :is(.el-radio-button__inner, .el-checkbox-button__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: transparent;
+  background: var(--hz-button-neutral);
+  box-shadow: none;
+  color: var(--hz-button-muted);
+}
+
+body .el-radio-button__orig-radio:checked:not(:disabled) + .el-radio-button__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-checkbox-button.is-checked:not(.is-disabled) .el-checkbox-button__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-button-primary);
+  background: var(--hz-button-primary);
+  box-shadow: none;
+  color: #fff;
+}
+
+body :is(.el-button.el-button, .search-btn, .btn-ok, .btn-no, .save-btn, .cancel-btn,
+  .confirm-btn, .submit-btn, .discount-btn, .recharge-btn, .copy-btn, .refund-btn, .refund-stop-btn):is(:disabled, .is-disabled, .disabled, [aria-disabled="true"]):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .sub-btn:is(.is-disabled, .disabled, [aria-disabled="true"]):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+#account .el-button.el-button:is(:disabled, .is-disabled):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  opacity: .5 !important;
+  cursor: not-allowed;
+}
+
+body .el-button.el-button.is-loading:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .sub-btn.el-loading-parent--relative:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  cursor: wait;
+}
+
+body :is(.el-button.el-button, .search-btn, .btn-ok, .btn-no, .save-btn, .cancel-btn,
+  .confirm-btn, .submit-btn, .discount-btn, .recharge-btn, .copy-btn, .refund-btn, .refund-stop-btn):where(:not(.hz-pagination *)):not(:disabled):not(.is-disabled):not(.disabled):not(.is-loading):not([aria-disabled="true"]):active:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .sub-btn:not(.is-disabled):not(.disabled):not(.el-loading-parent--relative):not([aria-disabled="true"]):active:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background-color: var(--hz-btn-hover-bg, var(--hz-button-neutral-hover)) !important;
+  border-color: var(--hz-btn-hover-border, transparent) !important;
+  color: var(--hz-btn-hover-text, #646b77) !important;
+}
+
+body :is(button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"],
+  .search-btn, .btn-ok, .btn-no, .save-btn, .cancel-btn, .confirm-btn, .submit-btn,
+  .discount-btn, .recharge-btn, .copy-btn, .refund-btn, .refund-stop-btn, .left-btn):focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .sub-btn:focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  outline: none;
+}
+
+body .el-radio-button:focus:not(.is-focus):not(:active):not(.is-disabled):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-radio:focus:not(.is-focus):not(:active):not(.is-disabled) .el-radio__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  body .el-button.el-button:where(:not(.hz-pagination *)):not(:disabled):not(.is-disabled):not(.is-loading):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .batch-op-btn .el-dropdown .el-button-group > .el-button.el-button:not(:disabled):not(.is-disabled):not(.is-loading):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body #account .el-button.el-button:where(:not(.hz-pagination *)):not(:disabled):not(.is-disabled):not(.is-loading):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body :is(.search-btn, .btn-ok, .btn-no, .save-btn, .cancel-btn, .confirm-btn, .submit-btn,
+    .discount-btn, .recharge-btn, .copy-btn, .refund-btn, .refund-stop-btn):not(:disabled):not(.is-disabled):not(.disabled):not(.is-loading):not([aria-disabled="true"]):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .content_searchbar .left-btn:not(:disabled):not(.is-disabled):not(.disabled):not(.is-loading):not([aria-disabled="true"]):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .add-ticket .main-card .main-form .sub-btn:not(.is-disabled):not(.disabled):not(.el-loading-parent--relative):not([aria-disabled="true"]):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .transfer .jump .btn:hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body button:not([class]):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body input:is([type="button"], [type="submit"], [type="reset"]):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  #account .el-dialog :is(.btn-ok, .btn-no, .save-btn, .cancel-btn, .confirm-btn, .submit-btn):not(:disabled):not(.is-disabled):not(.disabled):not(.is-loading):not([aria-disabled="true"]):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    border-color: var(--hz-btn-hover-border, transparent) !important;
+    background: var(--hz-btn-hover-bg, var(--hz-button-neutral-hover)) !important;
+    box-shadow: none !important;
+    color: var(--hz-btn-hover-text, #646b77) !important;
+    opacity: 1 !important;
+  }
+
+  body :is(.back-btn, .pass-btn, .detail-btn, .gateway-pay, .close-btn, .close-btn-img, .cpoy-btn, .presales-btn):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    opacity: .75;
+  }
+
+  body .el-radio-button__orig-radio:not(:checked):not(:disabled) + .el-radio-button__inner:hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .el-checkbox-button:not(.is-checked):not(.is-disabled) .el-checkbox-button__inner:hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    border-color: var(--hz-button-primary);
+    color: var(--hz-button-primary);
+  }
+}
+
+body .coin-active-trigger:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background-color: var(--hz-button-primary) !important;
+  transform: none !important;
+}
+
+body .coin-active-trigger:hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background-color: var(--hz-button-primary-hover) !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+body .coin-active-trigger .trigger-text:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  letter-spacing: 5px !important;
+}
+
+body .coin-active-trigger .trigger-icon:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  transform: none !important;
+}
+
+body .coin-active-trigger :is(.presales-btn, .inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-radius: var(--hz-button-radius) !important;
+  transition: background-color var(--hz-button-motion), opacity var(--hz-button-motion) !important;
+}
+
+/* 只适配实际操作按钮，避免覆盖新版产品卡片中同名的 span 标题。 */
+body .main-card .manage-content .manage-item :is(div, button, a).item-top-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-radius: var(--hz-button-radius) !important;
+  border-color: var(--hz-button-primary) !important;
+  background: var(--hz-button-primary) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  cursor: pointer;
+  transition: background-color var(--hz-button-motion), border-color var(--hz-button-motion),
+    color var(--hz-button-motion), opacity var(--hz-button-motion) !important;
+}
+
+body .main-card .manage-content .manage-item :is(div, button, a).item-top-btn.el-loading-parent--relative:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  cursor: wait;
+}
+
+@media (hover: hover) {
+  body .main-card .manage-content .manage-item:where(:not(.dis, .disabled, .is-disabled, [aria-disabled="true"]))
+    :is(div, button, a).item-top-btn:where(:not(:disabled, .product-upgrade-disabled, .disabled, .is-disabled, .is-loading, .el-loading-parent--relative, [aria-disabled="true"], [style*="not-allowed"])):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    border-color: var(--hz-button-primary-hover) !important;
+    background: var(--hz-button-primary-hover) !important;
+  }
+}
+
+body .main-card .manage-content .manage-item:where(:not(.dis, .disabled, .is-disabled, [aria-disabled="true"]))
+  :is(div, button, a).item-top-btn:where(:not(:disabled, .product-upgrade-disabled, .disabled, .is-disabled, .is-loading, .el-loading-parent--relative, [aria-disabled="true"], [style*="not-allowed"])):active:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background-color: var(--hz-button-primary-hover) !important;
+  border-color: var(--hz-button-primary-hover) !important;
+}
+
+body .main-card .manage-content .manage-item :is(div, button, a).item-top-btn:focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  outline: none;
+}
+
+body .main-card .manage-content .manage-item :is(div, button, a).item-top-btn:is(:disabled, .product-upgrade-disabled, .disabled, .is-disabled, [aria-disabled="true"], [style*="not-allowed"]):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .main-card .manage-content .manage-item:is(.dis, .disabled, .is-disabled, [aria-disabled="true"]) :is(div, button, a).item-top-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-button-neutral) !important;
+  background: var(--hz-button-neutral) !important;
+  color: var(--hz-button-muted) !important;
+  cursor: not-allowed !important;
+  filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { --hz-button-motion: 0s; }
+
+  body :is(button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"],
+    .el-radio-button__inner, .el-checkbox-button__inner, .search-btn, .btn-ok, .btn-no, .save-btn,
+    .cancel-btn, .confirm-btn, .submit-btn, .code-btn, .discount-btn, .recharge-btn, .copy-btn,
+    .left-btn, .refund-btn, .refund-stop-btn, .coin-active-trigger, .presales-btn,
+    .back-btn, .pass-btn, .detail-btn, .gateway-pay, .close-btn, .close-btn-img, .cpoy-btn):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  #account .el-button.el-button:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .batch-op-btn .el-dropdown .el-button-group > .el-button.el-button:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .add-ticket .main-card .main-form .sub-btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .transfer .jump .btn:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    --hz-button-primary: Highlight;
+    --hz-button-primary-hover: Highlight;
+    --hz-button-neutral: ButtonFace;
+    --hz-button-neutral-hover: ButtonFace;
+    --hz-button-muted: ButtonText;
+  }
+}
+
+/* tables.css */
+/* Element 表格共享皮肤；行状态、固定列、排序和滚动继续由组件负责。 */
+:root:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  --hz-table-primary: var(--hz-button-primary, #2766ff);
+  --hz-table-text: #303642;
+  --hz-table-muted: #858a92;
+  --hz-table-heading: #f8f9fc;
+  --hz-table-row-active: #f8f9fc;
+  --hz-table-scroll-thumb: #c6c8cc;
+  --hz-table-scroll-track: #f3f4f6;
+  --hz-table-cell-y: 10px;
+  --hz-table-heading-bottom: 11px;
+  --hz-table-cell-x: 16px;
+}
+
+body .el-table.el-table:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  --color-primary: var(--hz-table-primary);
+  max-width: 100%;
+  border: 0 !important;
+  border-radius: 0;
+  background: #fff;
+  color: var(--hz-table-text);
+  font-family: var(--hz-popup-font);
+  font-size: 14px !important;
+}
+
+/* 覆盖旧页面的固定行高，不改变内部 table/colgroup 的计算宽度。 */
+body .el-table.el-table :is(thead, tbody, tfoot) > tr:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table :is(thead, tbody, tfoot) > tr:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  height: auto !important;
+}
+
+body .el-table.el-table :is(th, td).el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table :is(th, td).el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  padding: var(--hz-table-cell-y) 0 !important;
+  border: 0 !important;
+  background: #fff !important;
+  font-size: 14px !important;
+  line-height: 22px;
+  vertical-align: middle;
+}
+
+/* 保留 header-cell-style 为业务等级设置的内联文字颜色。 */
+body .el-table.el-table th.el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table th.el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  padding-bottom: var(--hz-table-heading-bottom) !important;
+  background: var(--hz-table-heading) !important;
+  color: var(--hz-table-muted);
+  font-weight: 400;
+}
+
+body .el-table.el-table .cell:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table .cell:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  padding: 0 var(--hz-table-cell-x) !important;
+  font-size: inherit !important;
+  line-height: 22px !important;
+}
+
+body .el-table.el-table .el-table__body tr:is(.selection-row, .current-row, .hover-row) > td.el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table .el-table__body tr:is(.selection-row, .current-row, .hover-row) > td.el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  background: var(--hz-table-row-active) !important;
+}
+
+body .el-table.el-table:where(:not([data-hezi-module], [data-hezi-module] *))::before,
+body .el-table.el-table.el-table--border:where(:not([data-hezi-module], [data-hezi-module] *))::after,
+body .el-table.el-table :is(.el-table__fixed, .el-table__fixed-right):where(:not([data-hezi-module], [data-hezi-module] *))::before {
+  display: none;
+}
+
+/* 只有这两个页面的旧外框包裹了 Element 表格。 */
+body .product .main-card-table > .table:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border: 0;
+}
+
+body .el-table.el-table .el-table__empty-text:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  color: var(--hz-table-muted);
+}
+
+body .el-table.el-table .el-checkbox__inner:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table .el-checkbox__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-radius: 3px !important;
+}
+
+body .el-table.el-table .el-checkbox__input:not(.is-disabled) .el-checkbox__inner:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table .el-checkbox__input:not(.is-disabled) .el-checkbox__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-color: #dcdfe6;
+}
+
+body .el-table.el-table .el-checkbox__input:not(.is-disabled):is(.is-checked, .is-indeterminate) .el-checkbox__inner:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table .el-checkbox__input:not(.is-disabled):is(.is-checked, .is-indeterminate) .el-checkbox__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-color: var(--hz-table-primary);
+  background: var(--hz-table-primary);
+}
+
+body .el-table.el-table .el-checkbox__input:not(.is-disabled).is-focus .el-checkbox__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  outline: none;
+}
+
+body .el-table.el-table .el-button.el-button--text:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-table.el-table .el-button.el-button--text:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+}
+
+body .el-table.el-table .el-button--text + .el-button--text:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  margin-left: 16px;
+}
+
+body .el-table.el-table .ascending .sort-caret.ascending:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-bottom-color: var(--hz-table-primary);
+}
+
+body .el-table.el-table .descending .sort-caret.descending:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-top-color: var(--hz-table-primary);
+}
+
+/* 使用组件的滚动位置类，滚动到边缘时仍由原生规则关闭固定列阴影。 */
+body .el-table.el-table .el-table__body-wrapper:is(.is-scrolling-left, .is-scrolling-middle) ~ .el-table__fixed-right:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  box-shadow: -8px 0 16px rgba(32, 42, 64, .055);
+}
+
+body .el-table.el-table .el-table__body-wrapper:is(.is-scrolling-right, .is-scrolling-middle) ~ .el-table__fixed:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  box-shadow: 8px 0 16px rgba(32, 42, 64, .055);
+}
+
+body .el-table.el-table .el-table__body-wrapper:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hz-table-scroll-thumb) var(--hz-table-scroll-track);
+}
+
+body .el-table.el-table .el-table__body-wrapper:where(:not([data-hezi-module], [data-hezi-module] *))::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body .el-table.el-table .el-table__body-wrapper:where(:not([data-hezi-module], [data-hezi-module] *))::-webkit-scrollbar-track {
+  background: var(--hz-table-scroll-track);
+}
+
+body .el-table.el-table .el-table__body-wrapper:where(:not([data-hezi-module], [data-hezi-module] *))::-webkit-scrollbar-thumb {
+  border-radius: 1px;
+  background: var(--hz-table-scroll-thumb);
+}
+
+@media (hover: hover) {
+  body .el-table.el-table .el-table__body tr:hover > td.el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body #account .el-table.el-table .el-table__body tr:hover > td.el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    background: var(--hz-table-row-active) !important;
+  }
+
+  body .el-table.el-table .el-table__body-wrapper:where(:not([data-hezi-module], [data-hezi-module] *))::-webkit-scrollbar-thumb:hover {
+    background: #aeb2b9;
+  }
+}
+
+/* PC 状态标签统一尺寸；多选输入内的标签和手机标签沿用原有布局。 */
+@media (min-width: 769px) {
+  html[data-hui-density="compact"]:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    --hz-table-cell-y: 6px;
+    --hz-table-heading-bottom: 7px;
+    --hz-table-cell-x: 12px;
+  }
+  body .el-tag.el-tag:where(:not(.el-select *, .el-cascader *)):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    height: 25px !important;
+    line-height: 25px !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* 保留已有手机卡片和组件的横向滚动，仅收紧表格内边距。 */
+@media (max-width: 768px) {
+  body .el-table.el-table :is(th, td).el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body #account .el-table.el-table :is(th, td).el-table__cell:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  body .el-table.el-table .cell:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body #account .el-table.el-table .cell:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    --hz-table-primary: Highlight;
+    --hz-table-text: CanvasText;
+    --hz-table-muted: GrayText;
+    --hz-table-heading: Canvas;
+    --hz-table-row-active: Canvas;
+    --hz-table-scroll-thumb: ButtonText;
+    --hz-table-scroll-track: Canvas;
+  }
+}
+
+/* pagination.css */
+/* 全站共享分页器；每页条数选择框统一浅灰皮肤，保留原分页事件。 */
+:root:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  --hz-pagination-primary: #0052d9;
+  --hz-pagination-selected: #f2f6ff;
+  --hz-pagination-border: #d9dde4;
+  --hz-pagination-text: #59616f;
+  --hz-pagination-disabled: #c4c9d2;
+  --hz-pagination-radius: 2px;
+  --hz-pagination-size: 32px;
+}
+
+body .hz-pagination:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  container: hz-pagination / inline-size;
+}
+
+body .hz-pagination .el-pagination.el-pagination:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  display: grid;
+  grid-template-columns: var(--hz-page-columns, minmax(0, 1fr) max-content 32px max-content 32px max-content);
+  grid-template-areas: var(--hz-page-areas, "total sizes prev pager next jump");
+  align-items: center;
+  gap: var(--hz-pagination-gap, 8px);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  color: var(--hz-pagination-text);
+  font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  font-size: var(--hz-pagination-font-size, 14px);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+/* Element 的 clearfix 与实际 slot 包装不参与 Grid 自动排布。 */
+body .hz-pagination .el-pagination:where(:not([data-hezi-module], [data-hezi-module] *))::before,
+body .hz-pagination .el-pagination:where(:not([data-hezi-module], [data-hezi-module] *))::after {
+  display: none;
+  content: none;
+}
+
+body .hz-pagination .el-pagination > slot:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  display: contents;
+}
+
+body .hz-pagination .el-pagination :is(.page-total, .el-pagination__total):where(:not([data-hezi-module], [data-hezi-module] *)) {
+  grid-area: total;
+  justify-self: start;
+  display: block !important;
+  box-sizing: border-box;
+  width: auto;
+  max-width: var(--hz-page-total-width, 100%);
+  height: auto;
+  margin: 0 !important;
+  color: #757575;
+  font-size: var(--hz-pagination-font-size, 13px) !important;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body .hz-pagination .el-pagination .el-pagination__sizes:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  grid-area: sizes;
+  justify-self: end;
+  display: inline-block !important;
+  height: auto;
+  margin: 0 var(--hz-page-section-gap, 16px) 0 0;
+}
+
+/* 条数选择框仅改变外观，继续使用原有 Select 和禁用状态。 */
+body .hz-pagination .el-pagination .el-pagination__sizes .el-select:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  width: 135px;
+  max-width: 100%;
+}
+
+body .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  width: 100% !important;
+  margin: 0;
+}
+
+body .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)),
+#account .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--hz-pagination-size) !important;
+  min-height: var(--hz-pagination-size) !important;
+  margin: 0;
+  padding: 0 32px 0 16px !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: #f1f2f5 !important;
+  box-shadow: none !important;
+  transition: background-color var(--hz-filter-motion, 180ms ease), border-color var(--hz-filter-motion, 180ms ease) !important;
+  color: var(--hz-filter-text, #595959) !important;
+  font-family: inherit;
+  font-size: var(--hz-pagination-font-size, 14px) !important;
+  font-weight: 400;
+  line-height: var(--hz-pagination-size) !important;
+  text-align: center;
+}
+
+body .hz-pagination .el-pagination .el-pagination__sizes .el-input__suffix:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  right: 8px;
+  transform: none;
+}
+
+body .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input .el-select__caret:where(:not([data-hezi-module], [data-hezi-module] *)),
+#account .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input .el-select__caret:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  width: 20px;
+  color: #979da5 !important;
+  font-size: var(--hz-pagination-font-size, 14px) !important;
+  line-height: var(--hz-pagination-size);
+}
+
+body .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input.is-disabled > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)),
+#account .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input.is-disabled > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  color: var(--hz-pagination-disabled) !important;
+  cursor: not-allowed;
+}
+
+body .hz-pagination .el-pagination .btn-prev:where(:not([data-hezi-module], [data-hezi-module] *)) { grid-area: prev; }
+body .hz-pagination .el-pagination .btn-next:where(:not([data-hezi-module], [data-hezi-module] *)) { grid-area: next; }
+
+body .hz-pagination .el-pagination .el-pager:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  grid-area: pager;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--hz-pagination-gap, 8px);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c4ccda transparent;
+}
+
+body .hz-pagination .el-pagination.el-pagination :is(.btn-prev, .btn-next, .el-pager > li, .hz-pagination-current):where(:not([data-hezi-module], [data-hezi-module] *)),
+body .hz-pagination .el-pagination .manual-btn > .el-button.el-button:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 0 0 var(--hz-pagination-size);
+  width: var(--hz-pagination-size) !important;
+  min-width: var(--hz-pagination-size) !important;
+  height: var(--hz-pagination-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--hz-pagination-border) !important;
+  border-radius: var(--hz-pagination-radius) !important;
+  background: #fff !important;
+  box-shadow: none;
+  color: var(--hz-pagination-text) !important;
+  font-size: var(--hz-pagination-font-size, 14px) !important;
+  font-weight: 400;
+  line-height: 1 !important;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+body .hz-pagination .el-pagination .el-pager > li.active:where(:not([data-hezi-module], [data-hezi-module] *)),
+body .hz-pagination .el-pagination.el-pagination .manual-btn .hz-pagination-current:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-color: var(--hz-pagination-primary) !important;
+  background: var(--hz-pagination-selected) !important;
+  color: var(--hz-pagination-primary) !important;
+  font-weight: 600;
+}
+
+body .hz-pagination .el-pagination.el-pagination .manual-btn .hz-pagination-current:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  cursor: default;
+}
+
+body .hz-pagination .el-pagination :is(.btn-prev, .btn-next, .el-pager > li, .manual-btn > .el-button):not(:disabled):not(.is-disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-color: var(--hz-pagination-primary) !important;
+  background: var(--hz-pagination-selected) !important;
+  color: var(--hz-pagination-primary) !important;
+}
+
+body .hz-pagination .el-pagination :is(.btn-prev, .btn-next, .manual-btn > .el-button):is(:disabled, .is-disabled):where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-color: #e5e8ee !important;
+  background: #fff !important;
+  color: var(--hz-pagination-disabled) !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+body .hz-pagination .el-pagination :is(.btn-prev, .btn-next) .el-icon:where(:not([data-hezi-module], [data-hezi-module] *)),
+body .hz-pagination .el-pagination .manual-btn .el-button i:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  color: inherit !important;
+  font-size: var(--hz-pagination-font-size, 14px) !important;
+}
+
+body .hz-pagination .el-pagination .manual-btn:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  grid-column: var(--hz-page-manual-column, 3 / 6);
+  grid-row: var(--hz-page-manual-row, 1);
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--hz-pagination-gap, 8px);
+  min-width: 0;
+  margin: 0;
+}
+
+body .hz-pagination .el-pagination.el-pagination .el-pagination__jump:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  grid-area: jump;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hz-pagination-gap, 8px);
+  box-sizing: border-box;
+  width: max-content;
+  height: var(--hz-pagination-size) !important;
+  margin: 0 0 0 var(--hz-page-section-gap, 16px) !important;
+  color: var(--hz-pagination-text);
+  font-size: var(--hz-pagination-font-size, 14px) !important;
+  font-weight: 400;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+
+body .hz-pagination .el-pagination .el-pagination__editor:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  flex: 0 0 46px;
+  box-sizing: border-box;
+  width: 46px !important;
+  min-width: 46px;
+  height: var(--hz-pagination-size) !important;
+  margin: 0 !important;
+  padding: 0;
+  line-height: var(--hz-pagination-size) !important;
+  vertical-align: middle;
+}
+
+body .hz-pagination .el-pagination .el-pagination__editor .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)),
+#account .hz-pagination .el-pagination .el-pagination__editor .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--hz-pagination-size) !important;
+  min-height: var(--hz-pagination-size) !important;
+  margin: 0;
+  padding: 0 6px !important;
+  border: 1px solid var(--hz-pagination-border) !important;
+  border-radius: var(--hz-pagination-radius) !important;
+  background: #fff;
+  box-shadow: none;
+  transition: background-color var(--hz-filter-motion, 180ms ease), border-color var(--hz-filter-motion, 180ms ease) !important;
+  color: var(--hz-filter-text, #595959);
+  font-family: inherit;
+  font-size: var(--hz-pagination-font-size, 14px) !important;
+  line-height: var(--hz-pagination-size) !important;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  body .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input:not(.is-disabled) > .el-input__inner:not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *)),
+  #account .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input:not(.is-disabled) > .el-input__inner:not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body .hz-pagination .el-pagination .el-pagination__editor .el-input__inner:not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *)),
+  #account .hz-pagination .el-pagination .el-pagination__editor .el-input__inner:not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    border-color: var(--hz-filter-hover-border, #0056ff) !important;
+    background: var(--hz-filter-hover-background, #fff) !important;
+  }
+}
+
+body .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input > .el-input__inner:focus:where(:not([data-hezi-module], [data-hezi-module] *)),
+#account .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input > .el-input__inner:focus:where(:not([data-hezi-module], [data-hezi-module] *)),
+body .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input.is-focus > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)),
+#account .hz-pagination .el-pagination .el-pagination__sizes .el-select .el-input.is-focus > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)),
+body .hz-pagination .el-pagination .el-pagination__editor .el-input__inner:focus:where(:not([data-hezi-module], [data-hezi-module] *)),
+#account .hz-pagination .el-pagination .el-pagination__editor .el-input__inner:focus:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-color: var(--hz-filter-hover-border, #0056ff) !important;
+  background: var(--hz-filter-hover-background, #fff) !important;
+}
+
+body .hz-pagination .el-pagination .el-pagination__editor .el-input__inner:disabled:where(:not([data-hezi-module], [data-hezi-module] *)),
+#account .hz-pagination .el-pagination .el-pagination__editor .el-input__inner:disabled:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  background: #f5f6f8;
+  color: var(--hz-pagination-disabled);
+  cursor: not-allowed;
+}
+
+body .hz-pagination .el-pagination :is(button, input, [tabindex]):focus-visible:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  outline: none;
+}
+
+body .hz-pagination .el-pagination .el-pager:where(:not([data-hezi-module], [data-hezi-module] *))::-webkit-scrollbar { height: 4px; }
+body .hz-pagination .el-pagination .el-pager:where(:not([data-hezi-module], [data-hezi-module] *))::-webkit-scrollbar-track { background: transparent; }
+body .hz-pagination .el-pagination .el-pager:where(:not([data-hezi-module], [data-hezi-module] *))::-webkit-scrollbar-thumb { border-radius: 2px; background: #c4ccda; }
+
+/* 窄容器同样适配，覆盖侧栏、弹窗以及手机中的分页器。 */
+@container hz-pagination (max-width: 760px) {
+  body .hz-pagination .el-pagination.el-pagination:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    --hz-page-columns: 32px minmax(0, 1fr) 32px;
+    --hz-page-areas: "total total sizes" "prev pager next" "jump jump jump";
+    --hz-page-total-width: calc(100% - 144px);
+    --hz-page-section-gap: 0px;
+    --hz-page-manual-column: 1 / -1;
+    --hz-page-manual-row: 2;
+    row-gap: 14px;
+  }
+
+  body .hz-pagination .el-pagination .el-pagination__sizes:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  body .hz-pagination .el-pagination :is(.page-total, .el-pagination__total):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  body .hz-pagination .el-pagination .el-pagination__sizes .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    height: 32px !important;
+    min-height: 32px !important;
+    font-size: var(--hz-pagination-font-size, 14px) !important;
+  }
+
+  body .hz-pagination .el-pagination .el-pagination__sizes .el-input__icon:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    line-height: 32px;
+  }
+}
+
+/* 不支持容器查询的浏览器使用视口断点。 */
+@media (max-width: 768px) {
+  body .hz-pagination .el-pagination.el-pagination:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    --hz-pagination-size: 28px;
+    --hz-pagination-font-size: 12px;
+    --hz-pagination-gap: 6px;
+    --hz-page-columns: var(--hz-pagination-size) minmax(0, 1fr) var(--hz-pagination-size);
+    --hz-page-areas: "total total sizes" "prev pager next" "jump jump jump";
+    --hz-page-total-width: calc(100% - 128px);
+    --hz-page-section-gap: 0px;
+    --hz-page-manual-column: 1 / -1;
+    --hz-page-manual-row: 2;
+    row-gap: 10px;
+  }
+
+  body .hz-pagination .el-pagination .el-pagination__sizes:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body .hz-pagination .el-pagination :is(.page-total, .el-pagination__total):where(:not([data-hezi-module], [data-hezi-module] *)) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  body .hz-pagination .el-pagination .el-pagination__sizes .el-select:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    width: 120px;
+  }
+
+  body .hz-pagination .el-pagination .el-pagination__sizes .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    height: var(--hz-pagination-size) !important;
+    min-height: var(--hz-pagination-size) !important;
+    font-size: var(--hz-pagination-font-size, 14px) !important;
+  }
+
+  body .hz-pagination .el-pagination .el-pagination__sizes .el-input__icon:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    line-height: var(--hz-pagination-size);
+  }
+
+  body .hz-pagination .el-pagination .el-pagination__editor:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    flex-basis: 40px;
+    width: 40px !important;
+    min-width: 40px;
+  }
+}
+
+@media (forced-colors: active) {
+  body .hz-pagination .el-pagination:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    --hz-pagination-primary: Highlight;
+    --hz-pagination-selected: Canvas;
+    --hz-pagination-border: ButtonText;
+    --hz-pagination-text: CanvasText;
+    --hz-pagination-disabled: GrayText;
+  }
+}
+
+/* selectSearch.css */
+/* Element 输入字段共享皮肤；沿用原生状态、定位和字段布局。 */
+:root:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-filter-background: #f1f2f5;
+  --hz-filter-open: #e3e6eb;
+  --hz-filter-hover-background: #fff;
+  --hz-filter-hover-border: #0056ff;
+  --hz-filter-text: #595959;
+  --hz-filter-arrow: #93979e;
+  --hz-filter-option: #595959;
+  --hz-filter-option-hover: #f5f6f8;
+  --hz-filter-border: #e5e8ef;
+  --hz-filter-primary: var(--hz-button-primary, #2766ff);
+  --hz-filter-motion: 180ms ease;
+}
+
+/* 登录相关页面保留原有文字颜色，包含挂载到 body 的下拉菜单。 */
+body.hz-auth-page:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-filter-text: #16181d;
+  --hz-filter-option: #4b5563;
+  --hz-filter-hover-background: var(--hz-filter-open);
+  --hz-filter-hover-border: transparent;
+}
+
+/* 全局覆盖普通输入和日期范围外框；保留分页控件的独立皮肤。 */
+body .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-textarea.el-textarea > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-textarea.el-textarea > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: var(--hz-filter-background) !important;
+  box-shadow: none !important;
+  color: var(--hz-filter-text) !important;
+  transition: background-color var(--hz-filter-motion), border-color var(--hz-filter-motion), box-shadow var(--hz-filter-motion) !important;
+}
+
+body .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body .add-ticket .main-card .main-form .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body .el-textarea.el-textarea > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account .el-textarea.el-textarea > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder {
+  color: var(--hz-filter-text) !important;
+  opacity: 1;
+}
+
+/* is-focus 由 Element 的 visible 状态提供，不新增展开事件。 */
+body .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-input.el-input.is-focus > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input.el-input.is-focus > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-range-editor.el-input__inner.is-active:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-range-editor.el-input__inner:focus-within:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-range-editor.el-input__inner:focus-within:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-select .el-input.el-input.is-focus > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-select .el-input.el-input.is-focus > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .el-input__inner:focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-textarea.el-textarea > .el-textarea__inner:focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-textarea.el-textarea > .el-textarea__inner:focus:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-filter-hover-border) !important;
+  background: var(--hz-filter-hover-background) !important;
+  box-shadow: none !important;
+}
+
+body .el-select .el-input .el-select__caret:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-filter-arrow);
+  transition: transform var(--hz-filter-motion), color var(--hz-filter-motion);
+}
+
+body .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .el-input__inner:focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-textarea.el-textarea > .el-textarea__inner:focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-textarea.el-textarea > .el-textarea__inner:focus-visible:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  outline: none;
+}
+
+body .el-input.el-input > .el-input__inner:is(.invalid, [aria-invalid="true"]):where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input.el-input > .el-input__inner:is(.invalid, [aria-invalid="true"]):where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .is-error .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .is-error .el-input.el-input > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .is-error .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .is-error .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-form .is-error .el-select .el-input.el-input > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-form .is-error .el-select .el-input.el-input > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .is-error :is(.el-input__inner, .el-textarea__inner):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-form .is-error .el-textarea.el-textarea > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-form .is-error .el-textarea.el-textarea > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-filter-hover-border: var(--hz-popup-danger, #cf4242);
+  border-color: var(--hz-popup-danger, #cf4242) !important;
+}
+
+body .el-input.el-input.is-disabled > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input.el-input.is-disabled > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):disabled:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):disabled:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-range-editor.el-input__inner.is-disabled:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input.is-disabled > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input.is-disabled > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .add-ticket .main-card .main-form .el-input.is-disabled > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-textarea.el-textarea.is-disabled > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-textarea.el-textarea.is-disabled > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  --hz-filter-hover-background: var(--hz-filter-background);
+  --hz-filter-hover-border: transparent;
+  background: var(--hz-filter-background) !important;
+  box-shadow: none !important;
+  color: #b8bdc6 !important;
+  cursor: not-allowed;
+}
+
+body .el-input.el-input.is-disabled > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account .el-input.el-input.is-disabled > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):disabled:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):disabled:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input.is-disabled > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input.is-disabled > .el-input__inner:where(:not(.hz-pagination *)):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body .add-ticket .main-card .main-form .el-input.is-disabled > .el-input__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body .el-textarea.el-textarea.is-disabled > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account .el-textarea.el-textarea.is-disabled > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder {
+  color: #b8bdc6 !important;
+}
+
+body .el-textarea.el-textarea > .el-textarea__inner:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  resize: none;
+}
+
+/* 日期范围外框也使用 el-input__inner，内部两段输入继承外框颜色。 */
+body .el-range-editor.el-input__inner .el-range-input:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-range-editor.el-input__inner .el-range-input:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+body .el-range-editor.el-input__inner .el-range-input:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder,
+body #account .el-range-editor.el-input__inner .el-range-input:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::placeholder {
+  color: inherit !important;
+  opacity: 1;
+}
+
+/* 原生文本框与富文本编辑区沿用同一皮肤，登录、错误和禁用字段保留原样。 */
+body:not(.hz-auth-page) :is(input:not([type]), input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"], .tox-tinymce):where(:not(.el-input__inner, .el-textarea__inner, .el-range-input, .el-select__input, :disabled, .is-disabled, .is-disabled *, [aria-disabled="true"], [aria-disabled="true"] *, .is-error, .is-error *, .invalid, [aria-invalid="true"])):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  border: 1px solid transparent !important;
+  background: var(--hz-filter-background) !important;
+  box-shadow: none !important;
+  color: var(--hz-filter-text);
+  outline: none;
+  transition: background-color var(--hz-filter-motion), border-color var(--hz-filter-motion) !important;
+}
+
+body:not(.hz-auth-page) :is(input:not([type]), input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"], .tox-tinymce):where(:not(.el-input__inner, .el-textarea__inner, .el-range-input, .el-select__input, :disabled, .is-disabled, .is-disabled *, [aria-disabled="true"], [aria-disabled="true"] *, .is-error, .is-error *, .invalid, [aria-invalid="true"])):is(:hover, :focus, :focus-within, .hz-editor-focused):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-color: var(--hz-filter-hover-border) !important;
+  background: var(--hz-filter-hover-background) !important;
+}
+
+/* 下拉面板继续由组件挂载和计算宽度，不覆盖 top/left/width/z-index。 */
+body .el-select-dropdown.el-select-dropdown:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body #account .el-select-dropdown.el-select-dropdown:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  box-sizing: border-box;
+  border: 1px solid var(--hz-filter-border) !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+  box-shadow: 0 12px 32px rgba(32, 42, 64, .12) !important;
+}
+
+body .el-select-dropdown.el-select-dropdown .el-select-dropdown__list:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding: 6px 0;
+}
+
+body .el-select-dropdown.el-select-dropdown .el-select-dropdown__item:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  height: 36px;
+  padding-right: 20px;
+  padding-left: 20px;
+  background: transparent;
+  color: var(--hz-filter-option);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 36px;
+  transition: background-color var(--hz-filter-motion), color var(--hz-filter-motion);
+}
+
+body .el-select-dropdown.el-select-dropdown.is-multiple .el-select-dropdown__item:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  padding-right: 40px;
+}
+
+body .el-select-dropdown.el-select-dropdown .el-select-dropdown__item.hover:not(.is-disabled):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-select-dropdown.el-select-dropdown.is-multiple .el-select-dropdown__item.selected.hover:not(.is-disabled):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background: var(--hz-filter-option-hover);
+}
+
+body .el-select-dropdown.el-select-dropdown .el-select-dropdown__item.selected:not(.is-disabled):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+body .el-select-dropdown.el-select-dropdown.is-multiple .el-select-dropdown__item.selected:not(.is-disabled):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  color: var(--hz-filter-primary);
+  font-weight: 500;
+}
+
+body .el-select-dropdown.el-select-dropdown .el-select-dropdown__item.is-disabled:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  background: transparent;
+  color: #c0c4cc;
+  cursor: not-allowed;
+}
+
+body .el-select-dropdown.el-select-dropdown[x-placement^="bottom"] .popper__arrow:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-bottom-color: var(--hz-filter-border);
+}
+
+body .el-select-dropdown.el-select-dropdown[x-placement^="top"] .popper__arrow:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  border-top-color: var(--hz-filter-border);
+}
+
+body .el-select-dropdown.el-select-dropdown[x-placement^="bottom"] .popper__arrow:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::after {
+  border-bottom-color: #fff;
+}
+
+body .el-select-dropdown.el-select-dropdown[x-placement^="top"] .popper__arrow:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *)::after {
+  border-top-color: #fff;
+}
+
+@media (hover: hover) {
+  body .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):not(.is-disabled):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body #account .el-input__inner.el-input__inner:where(:not(.hz-pagination *)):not(.is-disabled):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .el-input.el-input:not(.is-disabled):not(.is-focus) > .el-input__inner:where(:not(.hz-pagination *)):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body #account .el-input.el-input:not(.is-disabled):not(.is-focus) > .el-input__inner:where(:not(.hz-pagination *)):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .el-range-editor.el-input__inner:not(.is-disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input:not(.is-disabled):not(.is-focus) > .el-input__inner:where(:not(.hz-pagination *)):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body #account :is(.el-select, .content_searchbar, .main-card-search, .searchbar, .mob-searchbar, .fire-list-search) .el-input.el-input:not(.is-disabled):not(.is-focus) > .el-input__inner:where(:not(.hz-pagination *)):not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .add-ticket .main-card .main-form .el-input__inner:not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .el-textarea.el-textarea:not(.is-disabled) > .el-textarea__inner:not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body #account .el-textarea.el-textarea:not(.is-disabled) > .el-textarea__inner:not(:disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    border-color: var(--hz-filter-hover-border) !important;
+    background: var(--hz-filter-hover-background) !important;
+  }
+
+  body .el-select-dropdown.el-select-dropdown .el-select-dropdown__item:not(.is-disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body .el-select-dropdown.el-select-dropdown.is-multiple .el-select-dropdown__item.selected:not(.is-disabled):hover:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    background: var(--hz-filter-option-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) { --hz-filter-motion: 0s; }
+}
+
+@media (forced-colors: active) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *),
+  body.hz-auth-page:where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+    --hz-filter-background: Canvas;
+    --hz-filter-open: ButtonFace;
+    --hz-filter-hover-background: ButtonFace;
+    --hz-filter-hover-border: Highlight;
+    --hz-filter-text: CanvasText;
+    --hz-filter-arrow: ButtonText;
+    --hz-filter-option: CanvasText;
+    --hz-filter-option-hover: ButtonFace;
+    --hz-filter-border: ButtonText;
+    --hz-filter-primary: Highlight;
+  }
+}
+/* A closing Select popup must not swallow the next click on the updated form. */
+body .el-select-dropdown:is(.el-zoom-in-top-leave-active, .el-zoom-in-bottom-leave-active):where(:not([data-hezi-module], [data-hezi-module] *), [data-hezi-shared-payment], [data-hezi-shared-payment] *) {
+  pointer-events: none;
+}
+
+/* tabs.css */
+/* Tab 共享皮肤；DCIM 详情由插件维护独立下划线样式，排除其子树且不增加选择器优先级。 */
+:root:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  --hz-tab-track: #f1f2f5;
+  --hz-tab-text: #16181d;
+  --hz-tab-primary: var(--hz-button-primary, #2766ff);
+  --hz-tab-height: 32px;
+  --hz-tab-padding: 12px;
+  --hz-tab-inset: 6px;
+  --hz-tab-inline-inset: 8px;
+  --hz-tab-motion: 180ms ease;
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  --hz-tab-height: 28px;
+  --hz-tab-padding: 10px;
+  --hz-tab-inset: 4px;
+  --hz-tab-inline-inset: 6px;
+  max-width: 100%;
+  border: 0 !important;
+  font-family: var(--hz-popup-font);
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__nav-wrap:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__nav-wrap:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  margin-bottom: 0;
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__nav-wrap:where(:not([data-hezi-module], [data-hezi-module] *))::after,
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__nav-wrap:where(:not([data-hezi-module], [data-hezi-module] *))::after {
+  display: none;
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__nav:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__nav:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  box-sizing: border-box;
+  padding: var(--hz-tab-inset) var(--hz-tab-inline-inset) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--hz-tab-track) !important;
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  height: var(--hz-tab-height) !important;
+  margin: 0 !important;
+  padding: 0 var(--hz-tab-padding) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--hz-tab-text) !important;
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: var(--hz-tab-height) !important;
+  white-space: nowrap;
+  transition: color var(--hz-tab-motion), background-color var(--hz-tab-motion);
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item.is-active:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item.is-active:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  color: var(--hz-tab-primary) !important;
+  font-weight: 400;
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item.is-disabled:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item.is-disabled:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  color: #b4b9c2 !important;
+  cursor: not-allowed;
+}
+
+/* 原生 bar 继续计算 width/transform；伪元素补回组件扣除的标签内边距。 */
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__active-bar:is(.is-top, .is-bottom):where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__active-bar:is(.is-top, .is-bottom):where(:not([data-hezi-module], [data-hezi-module] *)) {
+  z-index: 0;
+  box-sizing: content-box;
+  top: var(--hz-tab-inset) !important;
+  bottom: auto !important;
+  left: var(--hz-tab-inline-inset) !important;
+  height: calc(100% - var(--hz-tab-inset) * 2) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  pointer-events: none;
+  transition: transform var(--hz-tab-motion), width var(--hz-tab-motion) !important;
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__active-bar:is(.is-top, .is-bottom):where(:not([data-hezi-module], [data-hezi-module] *))::before,
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__active-bar:is(.is-top, .is-bottom):where(:not([data-hezi-module], [data-hezi-module] *))::before {
+  position: absolute;
+  inset: 0 calc(-1 * var(--hz-tab-padding));
+  background: #fff;
+  content: "";
+}
+
+/* 单标签原生宽度包含 padding；空标签列表不显示白块。 */
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__active-bar:first-child:nth-last-child(2):where(:not([data-hezi-module], [data-hezi-module] *))::before,
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__active-bar:first-child:nth-last-child(2):where(:not([data-hezi-module], [data-hezi-module] *))::before {
+  right: var(--hz-tab-padding);
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__active-bar:only-child:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  display: none;
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header :is(.el-tabs__nav-prev, .el-tabs__nav-next):where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header :is(.el-tabs__nav-prev, .el-tabs__nav-next):where(:not([data-hezi-module], [data-hezi-module] *)) {
+  color: #93979f;
+  font-size: 14px !important;
+  line-height: calc(var(--hz-tab-height) + var(--hz-tab-inset) * 2) !important;
+  transition: color var(--hz-tab-motion);
+}
+
+body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item:focus-visible:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  outline: none;
+}
+
+/* 登录/注册沿用原有 active 类；旧浏览器仍能显示静态白色选中块。 */
+body .login-top.login-top:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .login-top.login-top:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100% !important;
+  gap: 0 !important;
+  padding: var(--hz-tab-inset) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--hz-tab-track) !important;
+}
+
+body .login-top.login-top > :is(.login-email, .login-phone):where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .login-top.login-top > :is(.login-email, .login-phone):where(:not([data-hezi-module], [data-hezi-module] *)) {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--hz-tab-height) !important;
+  margin: 0 !important;
+  padding: 0 var(--hz-tab-padding) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--hz-tab-text) !important;
+  font-family: var(--hz-popup-font);
+  font-size: 14px !important;
+  line-height: var(--hz-tab-height) !important;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--hz-tab-motion), background-color var(--hz-tab-motion) !important;
+}
+
+body .login-top.login-top > :is(.login-email, .login-phone).active:where(:not([data-hezi-module], [data-hezi-module] *)),
+body #account .login-top.login-top > :is(.login-email, .login-phone).active:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  background: #fff !important;
+  color: var(--hz-tab-primary) !important;
+}
+
+body .login-top.login-top:empty:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+@supports selector(.login-top:has(> .active)) {
+  body .login-top.login-top:where(:not([data-hezi-module], [data-hezi-module] *))::before {
+    position: absolute;
+    top: var(--hz-tab-inset);
+    bottom: var(--hz-tab-inset);
+    left: var(--hz-tab-inset);
+    z-index: 0;
+    width: calc(50% - var(--hz-tab-inset));
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(0);
+    transition: transform var(--hz-tab-motion), width var(--hz-tab-motion), opacity var(--hz-tab-motion);
+    content: "";
+  }
+
+  body .login-top.login-top > :is(.login-email, .login-phone).active:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body #account .login-top.login-top > :is(.login-email, .login-phone).active:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    background: transparent !important;
+  }
+
+  body .login-top.login-top:has(> .active:not([style*="display: none"]):not([style*="display:none"])):where(:not([data-hezi-module], [data-hezi-module] *))::before {
+    opacity: 1;
+  }
+
+  body .login-top.login-top:where(:has(> .login-phone.active)):where(:not([data-hezi-module], [data-hezi-module] *))::before {
+    transform: translateX(100%);
+  }
+
+  body .login-top.login-top:has(> :only-child):where(:not([data-hezi-module], [data-hezi-module] *))::before,
+  body .login-top.login-top:has(> [style*="display: none"]):where(:not([data-hezi-module], [data-hezi-module] *))::before,
+  body .login-top.login-top:has(> [style*="display:none"]):where(:not([data-hezi-module], [data-hezi-module] *))::before {
+    width: calc(100% - var(--hz-tab-inset) * 2);
+    transform: translateX(0);
+  }
+}
+
+@media (hover: hover) {
+  body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item:not(.is-disabled):not(.is-active):hover:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body #account .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header .el-tabs__item:not(.is-disabled):not(.is-active):hover:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body .login-top.login-top > :is(.login-email, .login-phone):not(.active):hover:where(:not([data-hezi-module], [data-hezi-module] *)),
+  body #account .login-top.login-top > :is(.login-email, .login-phone):not(.active):hover:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    background: rgba(255, 255, 255, .4) !important;
+    color: var(--hz-tab-primary) !important;
+  }
+
+  body .el-tabs.el-tabs:where(:not(#product_detail_cloud *)) > .el-tabs__header :is(.el-tabs__nav-prev, .el-tabs__nav-next):hover:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    color: var(--hz-tab-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *)) { --hz-tab-motion: 0s; }
+}
+
+@media (forced-colors: active) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    --hz-tab-track: ButtonFace;
+    --hz-tab-text: ButtonText;
+    --hz-tab-primary: Highlight;
+  }
+}
+
+/* switches.css */
+/* 统一 Element 开关皮肤，继续使用原生 checked、disabled 和键盘操作。 */
+:root:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  --hz-switch-primary: var(--hz-button-primary, #2766ff);
+  --hz-switch-primary-hover: var(--hz-button-primary-hover, #1855e6);
+  --hz-switch-off: #c8cdd6;
+  --hz-switch-off-hover: #b4bbc6;
+  --hz-switch-thumb: #fff;
+  --hz-switch-motion: 180ms ease;
+}
+
+body .el-switch.el-switch:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  height: 20px !important;
+  line-height: 20px;
+}
+
+body .el-switch.el-switch > .el-switch__core:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 36px !important;
+  height: 20px !important;
+  border: 1px solid var(--hz-switch-off) !important;
+  border-radius: 0 !important;
+  background: var(--hz-switch-off) !important;
+  box-shadow: none !important;
+  transition: background-color var(--hz-switch-motion), border-color var(--hz-switch-motion) !important;
+}
+
+body .el-switch.el-switch > .el-switch__core:where(:not([data-hezi-module], [data-hezi-module] *))::after {
+  top: 50% !important;
+  left: 2px !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: var(--hz-switch-thumb) !important;
+  box-shadow: none !important;
+  transform: translateY(-50%) !important;
+  transition: left var(--hz-switch-motion) !important;
+}
+
+body .el-switch.el-switch.is-checked > .el-switch__core:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  border-color: var(--hz-switch-primary) !important;
+  background: var(--hz-switch-primary) !important;
+}
+
+body .el-switch.el-switch.is-checked > .el-switch__core:where(:not([data-hezi-module], [data-hezi-module] *))::after {
+  left: calc(100% - 16px) !important;
+}
+
+body .el-switch.el-switch > .el-switch__label.is-active:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  color: var(--hz-switch-primary);
+}
+
+body .el-switch.el-switch > .el-switch__input:focus-visible ~ .el-switch__core:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  outline: none;
+}
+
+body .el-switch.el-switch.is-disabled:where(:not([data-hezi-module], [data-hezi-module] *)) {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+body .el-switch.el-switch.is-disabled > :is(.el-switch__core, .el-switch__label):where(:not([data-hezi-module], [data-hezi-module] *)) {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  body .el-switch.el-switch:not(.is-disabled):not(.is-checked):hover > .el-switch__core:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    border-color: var(--hz-switch-off-hover) !important;
+    background: var(--hz-switch-off-hover) !important;
+  }
+
+  body .el-switch.el-switch.is-checked:not(.is-disabled):hover > .el-switch__core:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    border-color: var(--hz-switch-primary-hover) !important;
+    background: var(--hz-switch-primary-hover) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *)) { --hz-switch-motion: 0s; }
+}
+
+@media (forced-colors: active) {
+  :root:where(:not([data-hezi-module], [data-hezi-module] *)) {
+    --hz-switch-primary: Highlight;
+    --hz-switch-primary-hover: Highlight;
+    --hz-switch-off: ButtonText;
+    --hz-switch-off-hover: ButtonText;
+    --hz-switch-thumb: Canvas;
+  }
+}
+
+/* payment.css */
+/* Shared cashier layout; gateway HTML, amounts and payment state stay component-owned. */
+body .el-dialog.hz-payment-layout,
+#account .el-dialog.hz-payment-layout {
+  width: 1000px !important;
+  border-radius: 1px !important;
+}
+body .el-dialog.hz-payment-layout > .el-dialog__body,
+#account .el-dialog.hz-payment-layout > .el-dialog__body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  overflow: hidden;
+}
+body .el-dialog.hz-payment-layout .pay-title {
+  flex: 0 0 auto;
+  min-height: 60px;
+  padding: 18px 28px !important;
+}
+body .el-dialog.hz-payment-layout .pay-title .close-btn { font: inherit; }
+body .el-dialog.hz-payment-layout .pay-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 24px 28px 28px !important;
+  overflow: auto;
+}
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top {
+  align-items: flex-start;
+  gap: 20px 28px;
+  padding-bottom: 24px;
+}
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-top-left {
+  flex: 1 1 360px;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 18px;
+}
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-icon { flex-shrink: 0; font-size: 46px; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-tip { min-width: 0; gap: 8px; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-tip .pay-order-tip-text { font-size: 20px; line-height: 1.5; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-top-left .pay-order-tip .pay-order-id { font-size: 13px; line-height: 1.6; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-top-right { gap: 6px; font-size: 14px; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-price { display: inline-block; font-size: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-total-price { font-size: 13px; font-variant-numeric: tabular-nums; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-method {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  min-height: 280px;
+  margin-top: 24px;
+}
+body .el-dialog.hz-payment-layout .pay-method-choices { min-width: 0; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-check { display: block; margin: 0 0 18px; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-check > div { min-width: 0; gap: 4px; line-height: 1.8; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-check > div + div { margin-top: 8px; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-check > div > span:first-child { font-weight: 600; }
+body .el-dialog.hz-payment-layout .pay-content .credit-tip { margin: 0 0 16px; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+}
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-list .pay-method-item {
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  height: auto;
+  padding: 14px 16px;
+  border-radius: 1px;
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+}
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-list .pay-method-item .pay-method-item-img { width: 30px; height: 30px; flex-shrink: 0; object-fit: contain; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-list .pay-method-item .pay-method-item-text { min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-list .pay-method-item .pay-method-item-text > div:last-child { font: inherit; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-list .pay-method-item .pay-method-item-text > div + div:last-child { margin-top: 2px; font-size: 12px; color: var(--hz-popup-muted); }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-box {
+  width: auto;
+  min-width: 0;
+  min-height: 280px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 1px solid var(--hz-popup-border);
+}
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline { position: relative; min-width: 0; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-text-title { padding-right: 68px; font-size: 16px; line-height: 28px; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-text-content { display: block; margin-top: 20px; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-text-content .qr-content { font-size: 14px; line-height: 1.9; overflow-wrap: anywhere; }
+body .el-dialog.hz-payment-layout .pay-copy {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hz-popup-primary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+body .el-dialog.hz-payment-layout .pay-copy > i { position: static; font-size: 17px; }
+body .el-dialog.hz-payment-layout .pay-copy:hover { color: var(--hz-popup-primary-hover); }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step { margin-top: 40px; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step .el-step__title { margin-top: 6px; font-size: 12px; line-height: 1.6; white-space: normal; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step__title.is-success { color: var(--hz-popup-success); }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step__title.is-process { color: var(--hz-popup-primary); }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step__head.is-success { color: var(--hz-popup-success); border-color: var(--hz-popup-success); }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step__icon { width: 20px; height: 20px; background: #fff; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step__icon-inner:not(.is-status) { display: none; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step__icon-inner.is-status { font-size: 12px; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step__line { top: 10px; margin-top: 0; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .el-step__head.is-success .el-step__line { background: currentColor; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .is-process .el-step__icon { border-color: var(--hz-popup-primary); background: #fff; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-offline .custom-offline-step .is-wait .el-step__icon { border-color: #c8cdd6; background: #fff; }
+body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-box .pay-method-qr { width: 240px; max-width: 100%; margin: 0 auto; border-radius: 1px; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-qr .pay-qr-content .qr-content { height: auto; min-height: 210px; padding: 12px; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .pay-method-qr .pay-qr-content .pay-qr-text { font-size: 14px; line-height: 1.6; background: #fff; }
+body .el-dialog.hz-payment-layout .pay-order-method .pay-method-box .qr-content :is(img, iframe, table) { max-width: 100%; }
+body .el-dialog.hz-payment-layout .pay-footer { flex: 0 0 auto; gap: 16px; padding: 16px 28px; }
+body .el-dialog.hz-payment-layout .pay-footer-left:empty { display: none; }
+body .el-dialog.hz-payment-layout .pay-footer .pay-footer-right { margin-left: auto; justify-content: flex-end; flex-direction: row; gap: 12px; }
+body .el-dialog.hz-payment-layout .pay-footer .pay-footer-right > .el-button { width: 168px; min-height: 36px; height: auto; padding: 8px 16px; margin: 0; font-size: 14px; line-height: 20px; white-space: normal; }
+body .el-dialog.hz-payment-layout .pay-footer .cancel-btn {
+  --hz-btn-bg: var(--hz-button-neutral);
+  --hz-btn-border: var(--hz-button-neutral);
+  --hz-btn-text: var(--hz-button-muted);
+  --hz-btn-hover-bg: var(--hz-button-neutral-hover);
+  --hz-btn-hover-border: var(--hz-button-neutral-hover);
+  --hz-btn-hover-text: #59616f;
+}
+@media (max-width: 768px) {
+  body .el-dialog.hz-payment-layout { max-width: calc(100vw - 24px) !important; }
+  body .el-dialog.hz-payment-layout .pay-title { padding: 16px 20px !important; }
+  body .el-dialog.hz-payment-layout .pay-content { padding: 20px !important; }
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-top { gap: 16px; }
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-top-left { flex-basis: 100%; gap: 12px; }
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-icon { font-size: 34px; }
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-tip .pay-order-tip-text { font-size: 17px; }
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-top .pay-order-top-right { flex-direction: column; align-items: flex-start; margin-top: 0; }
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-method { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; }
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body .el-dialog.hz-payment-layout .pay-order-method .pay-method-list .pay-method-item { padding: 12px; }
+  body .el-dialog.hz-payment-layout .pay-order-method .pay-method-list .pay-method-item .pay-method-item-img { width: 24px; height: 24px; }
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-box { min-height: 0; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--hz-popup-border); }
+  body .el-dialog.hz-payment-layout .pay-footer { padding: 14px 20px; }
+  body .el-dialog.hz-payment-layout .pay-footer .pay-footer-left { flex-basis: 100%; }
+  body .el-dialog.hz-payment-layout .pay-footer .pay-footer-left .el-select { width: 100% !important; }
+  body .el-dialog.hz-payment-layout .pay-footer .pay-footer-right { width: 100%; flex-wrap: nowrap; }
+  body .el-dialog.hz-payment-layout .pay-footer .pay-footer-right > .el-button { flex: 1 1 0; min-width: 0; width: auto; padding-right: 8px; padding-left: 8px; }
+}
+@media (max-width: 360px) {
+  body .el-dialog.hz-payment-layout .pay-content .pay-order-method .pay-method-list { grid-template-columns: minmax(0, 1fr) !important; }
+}

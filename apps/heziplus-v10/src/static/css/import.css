@@ -1,0 +1,4 @@
+@import url('./compatible.css'); /* 兼容解决 */
+@import url('./main.css'); /* 全局样式 */
+@import url('./reset.css'); /* 重置样式表 */
+@import url('./animation.css');  /* 自己写用的动画库 */

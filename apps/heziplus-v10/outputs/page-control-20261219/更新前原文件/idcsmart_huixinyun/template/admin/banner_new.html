@@ -1,0 +1,621 @@
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/codemirror.min.css">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/material-darker.min.css">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/banner_new.css?v=presets-2">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="document newscreat" v-cloak>
+  <ha-content class="seo-content">
+
+    <!-- 主内容 -->
+    <section class="content-panel">
+      <div class="panel-toolbar">
+        <div class="huixin-page-heading">
+          <ha-home-back></ha-home-back>
+          <div>
+            <div class="panel-title">轮播图列表</div>
+            <div class="panel-subtitle">
+              拖动排序后会自动同步并重新读取服务端最新结果。
+            </div>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <ha-button theme="primary" @click="openVisible">
+            添加轮播图
+          </ha-button>
+        </div>
+      </div>
+
+      <div class="sort-notice">
+        <span class="sort-notice-label">排序说明</span>
+        <span>
+          拖动只会改变轮播图本身的展示顺序，不会修改标题、链接或媒体内容。
+        </span>
+      </div>
+
+      <div class="table-shell">
+        <ha-table
+          :key="'banner-table-' + tableKey"
+          row-key="id"
+          :columns="columns"
+          :data="bannerList"
+          drag-sort="row-handler"
+          :loading="tableLoading"
+          lazy-load
+          @drag-sort="onDragSort"
+        >
+          <template #drag-col>
+            <span class="drag-handle" title="按住拖动排序">⋮⋮</span>
+          </template>
+
+          <template #img="slotProps">
+            <div class="media-preview">
+              <img
+                v-if="isImage(slotProps.row.img)"
+                class="preview-img"
+                :src="slotProps.row.img"
+                alt="轮播图媒体"
+              >
+
+              <video
+                v-else-if="isVideo(slotProps.row.img)"
+                class="preview-video"
+                :src="slotProps.row.img"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                @mouseenter="playPreview"
+                @mouseleave="pausePreview"
+              ></video>
+
+              <div v-else class="preview-empty">
+                暂无有效媒体
+              </div>
+            </div>
+          </template>
+
+          <template #title="slotProps">
+            <ha-button
+              theme="primary"
+              variant="outline"
+              size="small"
+              @click="openListStylePreview(slotProps.row)"
+            >
+              样式预览
+            </ha-button>
+          </template>
+
+          <template #url="slotProps">
+            <a
+              v-if="slotProps.row.url"
+              class="link-cell"
+              :href="slotProps.row.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :title="slotProps.row.url"
+            >
+              {{ slotProps.row.url }}
+            </a>
+            <span v-else class="empty-text">未设置</span>
+          </template>
+
+          <template #time="slotProps">
+            <span class="time-cell">{{ slotProps.row.time || '-' }}</span>
+          </template>
+
+          <template #op="slotProps">
+            <div class="table-actions">
+              <ha-button
+                theme="primary"
+                variant="text"
+                size="small"
+                @click="details(slotProps.row.id)"
+              >
+                编辑
+              </ha-button>
+
+              <ha-popconfirm
+                content="删除后无法恢复，确认删除吗？"
+                @confirm="deletes(slotProps.row.id)"
+              >
+                <ha-button
+                  theme="danger"
+                  variant="text"
+                  size="small"
+                  :loading="Boolean(deletingIds[slotProps.row.id])"
+                >
+                  删除
+                </ha-button>
+              </ha-popconfirm>
+            </div>
+          </template>
+
+          <template #empty>
+            <div class="empty-state">
+              <div class="empty-title">暂无轮播图</div>
+              <div class="empty-description">点击“添加轮播图”创建第一条内容。</div>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+
+      <div class="table-footer">
+        <ha-pagination
+          :current="pages"
+          :total="pagination"
+          :page-size="pageSize"
+          :page-size-options="[5, 10, 20, 50]"
+          show-jumper
+          show-page-size
+          @change="page"
+        ></ha-pagination>
+      </div>
+    </section>
+
+    <!-- 添加 / 编辑弹窗 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="visible"
+      :header="dialogTitle"
+      width="1200px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="closeVisible"
+    >
+      <div class="dialog-intro">
+        支持 JPG、PNG、GIF、WebP 图片以及 MP4、WebM、OGG、MOV 等视频格式。
+      </div>
+
+      <div class="form-grid">
+        <!-- 标题：检测到 HTML / CSS 时自动显示实时预览 -->
+        <div class="form-item">
+          <label class="form-label is-required">轮播图标题</label>
+          <div class="form-control">
+            <div class="sample-picker">
+              <div class="sample-picker-heading">
+                <div>
+                  <div class="sample-picker-title">预设标题样板</div>
+                  <div class="sample-picker-help">打开样板库查看真实效果，选择后仍可继续修改代码。</div>
+                </div>
+                <div class="sample-picker-actions">
+                  <span class="sample-picker-count">
+                    {{ sampleLoading ? '正在读取…' : bannerSamples.title.length + ' 个可用' }}
+                  </span>
+                  <ha-button
+                    theme="primary"
+                    variant="outline"
+                    :loading="sampleLoading"
+                    @click="openSampleDialog('title')"
+                  >
+                    预览并选择
+                  </ha-button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="code-preview-layout"
+              :class="{ 'has-code-preview': shouldShowCodePreview(newBanner.title) }"
+            >
+              <div class="code-preview-editor">
+                <mini-code-editor
+                  v-model="newBanner.title"
+                  filename="banner-title.html"
+                  :height="132"
+                  placeholder="例如：年中优惠活动；也支持输入 HTML / CSS"
+                  @save="addBanners"
+                ></mini-code-editor>
+                <div class="form-help">
+                  普通文本按原样保存；检测到 HTML 或 CSS 后，右侧会自动显示样式预览。
+                </div>
+              </div>
+
+              <div
+                v-if="shouldShowCodePreview(newBanner.title)"
+                class="code-preview-panel"
+              >
+                <div class="code-preview-header">
+                  <div class="code-preview-title">
+                    <span class="code-preview-dot"></span>
+                    标题样式预览
+                  </div>
+                  <span class="code-preview-badge is-editable">点击文字编辑</span>
+                </div>
+                <iframe
+                  class="code-preview-frame"
+                  :srcdoc="getEditingPreviewDocument('title', newBanner.title, '标题预览')"
+                  sandbox="allow-same-origin"
+                  referrerpolicy="no-referrer"
+                  @load="bindPreviewTextEditing($event, 'title')"
+                  title="标题样式预览"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 标签：检测到 HTML / CSS 时自动显示实时预览 -->
+        <div class="form-item">
+          <label class="form-label">顶部小标签</label>
+          <div class="form-control">
+            <div class="sample-picker">
+              <div class="sample-picker-heading">
+                <div>
+                  <div class="sample-picker-title">预设小标签样板</div>
+                  <div class="sample-picker-help">打开样板库查看真实效果，选择后仍可继续修改代码。</div>
+                </div>
+                <div class="sample-picker-actions">
+                  <span class="sample-picker-count">
+                    {{ sampleLoading ? '正在读取…' : bannerSamples.small.length + ' 个可用' }}
+                  </span>
+                  <ha-button
+                    theme="primary"
+                    variant="outline"
+                    :loading="sampleLoading"
+                    @click="openSampleDialog('small')"
+                  >
+                    预览并选择
+                  </ha-button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="code-preview-layout"
+              :class="{ 'has-code-preview': shouldShowCodePreview(newBanner.small) }"
+            >
+              <div class="code-preview-editor">
+                <mini-code-editor
+                  v-model="newBanner.small"
+                  filename="banner-tag.html"
+                  :height="132"
+                  placeholder="例如：限时活动；也支持输入 HTML / CSS"
+                  @save="addBanners"
+                ></mini-code-editor>
+                <div class="form-help">
+                  可输入普通标签文字，也可以输入带样式的 HTML / CSS。
+                </div>
+              </div>
+
+              <div
+                v-if="shouldShowCodePreview(newBanner.small)"
+                class="code-preview-panel"
+              >
+                <div class="code-preview-header">
+                  <div class="code-preview-title">
+                    <span class="code-preview-dot"></span>
+                    标签样式预览
+                  </div>
+                  <span class="code-preview-badge is-editable">点击文字编辑</span>
+                </div>
+                <iframe
+                  class="code-preview-frame"
+                  :srcdoc="getEditingPreviewDocument('small', newBanner.small, '标签预览')"
+                  sandbox="allow-same-origin"
+                  referrerpolicy="no-referrer"
+                  @load="bindPreviewTextEditing($event, 'small')"
+                  title="标签样式预览"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 描述：检测到 HTML / CSS 时自动显示实时预览 -->
+        <div class="form-item">
+          <label class="form-label">轮播图描述</label>
+          <div class="form-control">
+            <div class="sample-picker">
+              <div class="sample-picker-heading">
+                <div>
+                  <div class="sample-picker-title">预设描述样板</div>
+                  <div class="sample-picker-help">打开样板库查看真实效果，选择后仍可继续修改代码。</div>
+                </div>
+                <div class="sample-picker-actions">
+                  <span class="sample-picker-count">
+                    {{ sampleLoading ? '正在读取…' : bannerSamples.details.length + ' 个可用' }}
+                  </span>
+                  <ha-button
+                    theme="primary"
+                    variant="outline"
+                    :loading="sampleLoading"
+                    @click="openSampleDialog('details')"
+                  >
+                    预览并选择
+                  </ha-button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="code-preview-layout"
+              :class="{ 'has-code-preview': shouldShowCodePreview(newBanner.details) }"
+            >
+              <div class="code-preview-editor">
+                <mini-code-editor
+                  v-model="newBanner.details"
+                  filename="banner-description.html"
+                  :height="190"
+                  placeholder="请输入轮播图描述；也支持输入 HTML / CSS"
+                  @save="addBanners"
+                ></mini-code-editor>
+                <div class="form-help">
+                  HTML 与 CSS 可以写在同一字段中，建议将 CSS 放在 &lt;style&gt; 标签内。
+                </div>
+              </div>
+
+              <div
+                v-if="shouldShowCodePreview(newBanner.details)"
+                class="code-preview-panel"
+              >
+                <div class="code-preview-header">
+                  <div class="code-preview-title">
+                    <span class="code-preview-dot"></span>
+                    描述样式预览
+                  </div>
+                  <span class="code-preview-badge is-editable">点击文字编辑</span>
+                </div>
+                <iframe
+                  class="code-preview-frame code-preview-frame-large"
+                  :srcdoc="getEditingPreviewDocument('details', newBanner.details, '描述预览')"
+                  sandbox="allow-same-origin"
+                  referrerpolicy="no-referrer"
+                  @load="bindPreviewTextEditing($event, 'details')"
+                  title="描述样式预览"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">跳转链接</label>
+          <div class="form-control">
+            <ha-input
+              v-model.trim="newBanner.url"
+              maxlength="500"
+              placeholder="站内地址如 /product，或完整 https:// 地址"
+            ></ha-input>
+            <div class="form-help">不需要跳转时可填写“/”或留空。</div>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label is-required">媒体地址</label>
+          <div class="form-control">
+            <ha-input
+              v-model.trim="newBanner.img"
+              maxlength="1000"
+              placeholder="上传成功后自动写入，也可以手动填写地址"
+            ></ha-input>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">图片 / 视频</label>
+          <div class="form-control">
+            <ha-upload
+              :auto-upload="autoUpload"
+              :theme="display"
+              :data="{ extra_data: 123, file_name: 'certificate' }"
+              :abridge-name="abridgeName"
+              :action="uploadUrl"
+              :headers="uploadHeaders"
+              accept="image/*,video/*"
+              :multiple="false"
+              :max="1"
+              draggable
+              @success="uploadSuccess"
+              @fail="uploadFail"
+            ></ha-upload>
+            <div class="form-help">建议上传清晰度较高、宽高比例统一的素材。</div>
+          </div>
+        </div>
+
+        <div v-if="newBanner.img" class="form-item">
+          <label class="form-label">素材预览</label>
+          <div class="form-control">
+            <div class="dialog-preview">
+              <img
+                v-if="isImage(newBanner.img)"
+                :src="newBanner.img"
+                alt="轮播图预览"
+              >
+              <video
+                v-else-if="isVideo(newBanner.img)"
+                :src="newBanner.img"
+                controls
+                muted
+                playsinline
+              ></video>
+              <div v-else class="preview-empty">当前地址无法识别媒体类型</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          :disabled="confirmLoading"
+          @click="visible = false"
+        >
+          取消
+        </ha-button>
+        <span
+          class="preview-save-guard"
+          @pointerdown.capture="preparePreviewSave"
+          @mousedown.capture="preparePreviewSave"
+          @touchstart.capture="preparePreviewSave"
+        >
+          <ha-button
+            theme="primary"
+            :loading="confirmLoading"
+            @click="addBanners"
+          >
+            {{ newBanner.id ? '保存修改' : '确认添加' }}
+          </ha-button>
+        </span>
+      </div>
+    </ha-dialog>
+
+    <!-- 列表轮播图样式预览 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="listPreviewVisible"
+      header="轮播图样式预览"
+      width="980px"
+      :footer="false"
+      @close="closeListStylePreview"
+    >
+      <div class="list-preview-dialog-intro">
+        <div>
+          <div class="list-preview-dialog-title">
+            轮播图 #{{ listPreviewBanner.id || '-' }}
+          </div>
+          <div class="list-preview-dialog-description">
+            以下内容为该轮播图当前保存的标题与小标签样式。
+          </div>
+        </div>
+      </div>
+
+      <div class="list-preview-dialog-grid">
+        <section class="list-preview-dialog-card">
+          <div class="list-preview-dialog-card-header">
+            <span>标题效果</span>
+            <span
+              class="list-style-preview-source"
+              :class="{ 'is-custom': !listPreviewBanner.title_sample_path }"
+            >
+              {{ listPreviewBanner.title_sample_path ? '预设样板' : '自定义' }}
+            </span>
+          </div>
+          <iframe
+            v-if="listPreviewBanner.title"
+            class="list-preview-dialog-frame is-title"
+            :srcdoc="buildPreviewDocument(listPreviewBanner.title, '标题预览')"
+            sandbox="allow-same-origin"
+            referrerpolicy="no-referrer"
+            title="轮播图标题样式预览"
+          ></iframe>
+          <div v-else class="list-preview-dialog-empty">未设置标题</div>
+        </section>
+
+        <section class="list-preview-dialog-card">
+          <div class="list-preview-dialog-card-header">
+            <span>小标签效果</span>
+            <span
+              v-if="listPreviewBanner.small"
+              class="list-style-preview-source"
+              :class="{ 'is-custom': !listPreviewBanner.small_sample_path }"
+            >
+              {{ listPreviewBanner.small_sample_path ? '预设样板' : '自定义' }}
+            </span>
+          </div>
+          <iframe
+            v-if="listPreviewBanner.small"
+            class="list-preview-dialog-frame is-small"
+            :srcdoc="buildPreviewDocument(listPreviewBanner.small, '小标签预览')"
+            sandbox="allow-same-origin"
+            referrerpolicy="no-referrer"
+            title="轮播图小标签样式预览"
+          ></iframe>
+          <div v-else class="list-preview-dialog-empty">未设置小标签</div>
+        </section>
+      </div>
+    </ha-dialog>
+
+    <!-- 预设样板实时预览库 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="sampleDialogVisible"
+      :header="sampleDialogTitle"
+      width="1120px"
+      :footer="samplePageCount > 1 && !sampleLoading"
+      :close-on-overlay-click="false"
+      @close="closeSampleDialog"
+    >
+      <div class="sample-library-intro">
+        <p class="sample-library-description">
+          {{ sampleLoading ? '正在读取样板…' : '共 ' + sampleDialogSamples.length + ' 款，应用后可修改文字和样式。' }}
+        </p>
+        <ha-button
+          theme="default"
+          variant="outline"
+          size="small"
+          :loading="sampleLoading"
+          @click="loadBannerSamples"
+        >
+          重新读取
+        </ha-button>
+      </div>
+
+      <div v-if="sampleLoading" class="sample-library-state">
+        正在读取样板文件…
+      </div>
+
+      <div v-else-if="!sampleDialogSamples.length" class="sample-library-state">
+        <div class="sample-library-empty-title">暂无可用样板</div>
+        <div class="sample-library-empty-description">
+          请在对应目录中添加 demo.html 或 demo1.html 至 demoN.html。
+        </div>
+      </div>
+
+      <div v-else ref="samplePageGrid" tabindex="-1" class="sample-card-grid" :class="'sample-card-grid--' + sampleDialogField">
+        <article
+          v-for="sample in sampleDialogPageSamples"
+          :key="sampleDialogField + '-preview-' + sample.file"
+          class="sample-card"
+        >
+          <iframe
+            class="sample-card-frame"
+            :srcdoc="buildPreviewDocument(sample.content, sampleDialogPreviewText, true)"
+            sandbox="allow-same-origin"
+            referrerpolicy="no-referrer"
+            tabindex="-1"
+            :title="sample.name + '样板预览'"
+          ></iframe>
+          <div class="sample-card-footer">
+            <span class="sample-card-name">{{ sample.name }}</span>
+            <ha-button
+              theme="primary"
+              size="small"
+              :aria-label="'使用样板：' + sample.name"
+              @click="chooseBannerSample(sample)"
+            >
+              使用此样板
+            </ha-button>
+          </div>
+        </article>
+      </div>
+
+      <template #footer>
+        <nav class="sample-library-pagination" aria-label="样板库分页">
+          <ha-button variant="outline" :disabled="samplePage === 1"
+            @click="onSamplePageChange(samplePage - 1)">上一页</ha-button>
+          <span aria-live="polite">第 {{ samplePage }} / {{ samplePageCount }} 页</span>
+          <ha-button variant="outline" :disabled="samplePage === samplePageCount"
+            @click="onSamplePageChange(samplePage + 1)">下一页</ha-button>
+        </nav>
+      </template>
+    </ha-dialog>
+  </ha-content>
+</div>
+
+<!-- CodeMirror：建议正式环境下载到插件本地，避免依赖公共 CDN -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/codemirror.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/xml.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/javascript.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/css.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/htmlmixed.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/matchbrackets.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/closebrackets.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/active-line.min.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/CodeMirror/placeholder.min.js"></script>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js?v=20260727-preview-save-3"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/banner_new.js?v=presets-2"></script>

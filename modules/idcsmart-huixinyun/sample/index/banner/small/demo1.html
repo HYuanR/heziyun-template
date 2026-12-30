@@ -1,0 +1,43 @@
+<div class="new-release-tag">
+    <span class="new-release-tag__dot"></span>
+    <strong>新品上线</strong>
+    <span>首月立享 5 折</span>
+</div>
+
+<style>
+    .new-release-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 100%;
+        padding: 8px 13px;
+        color: #344054;
+        font-size: 14px;
+        line-height: 1.3;
+        background: #f5f8ff;
+        border: 1px solid #dbe7ff;
+        border-radius: 999px;
+    }
+
+    .new-release-tag__dot {
+        width: 8px;
+        height: 8px;
+        background: #2e6bff;
+        border: 3px solid #cddcff;
+        border-radius: 50%;
+        box-sizing: content-box;
+    }
+
+    .new-release-tag strong {
+        color: #2057d4;
+        font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+        .new-release-tag {
+            flex-wrap: wrap;
+            padding: 7px 11px;
+            font-size: 13px;
+        }
+    }
+</style>

@@ -1,0 +1,176 @@
+/* Shared interaction feedback; original components retain actions and state. */
+:where([data-hezi-module], [data-hezi-module-overlay]) {
+  --hezi-motion-fast: 140ms;
+  --hezi-motion-base: 200ms;
+  --hezi-motion-ease: cubic-bezier(.2, .65, .3, 1);
+}
+
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) :where(#product_detail_cloud, #cloudList, .el-dialog, .el-message-box, .el-popover, .product-upgrade-panel, .hezi-detail-menu, .hezi-power-popover):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) :is(button, [role="button"], .el-button, .btn-ok, .btn-no, .sure-btn, .top-renew-btn, .refund-btn, .refund-stop-btn, .flow-btn, .img-buy-btn, .discount-text, .discount-btn, .renew-item, .ip-item, .opt-item, .pay-method-item, .p-item, .pay-type .type-item, .el-dropdown-menu__item):not(.el-tabs__header *) {
+  transition: color var(--hezi-motion-fast) var(--hezi-motion-ease), background-color var(--hezi-motion-fast) var(--hezi-motion-ease), border-color var(--hezi-motion-fast) var(--hezi-motion-ease), box-shadow var(--hezi-motion-fast) var(--hezi-motion-ease), filter var(--hezi-motion-fast) var(--hezi-motion-ease);
+}
+
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) :where(#product_detail_cloud, #cloudList, .el-dialog, .el-message-box, .el-popover, .product-upgrade-panel, .hezi-detail-menu, .hezi-power-popover):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) :is(button, [role="button"], .el-button, .btn-ok, .btn-no, .sure-btn, .top-renew-btn, .refund-btn, .refund-stop-btn, .flow-btn, .img-buy-btn, .discount-text, .discount-btn, .renew-item, .ip-item, .opt-item, .pay-method-item, .p-item, .pay-type .type-item, .el-dropdown-menu__item):not(.el-tabs__header *):not(:disabled, .is-disabled, .is-loading, .dis, [aria-disabled="true"], [aria-busy="true"], :has(.el-loading-mask:not([style*="display: none"]))):active {
+  filter: brightness(.96);
+}
+
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) :where(#product_detail_cloud, #cloudList, .el-dialog, .el-message-box, .el-popover, .product-upgrade-panel, .hezi-detail-menu, .hezi-power-popover):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) :is(button, [role="button"], .el-button, .btn-ok, .btn-no, .sure-btn, .top-renew-btn, .refund-btn, .refund-stop-btn, .flow-btn, .img-buy-btn, .discount-text, .discount-btn, .renew-item, .ip-item, .opt-item, .pay-method-item, .p-item, .pay-type .type-item, .el-dropdown-menu__item):not(.el-tabs__header *):not(:disabled, .is-disabled, .is-loading, .dis, [aria-disabled="true"], [aria-busy="true"], :has(.el-loading-mask:not([style*="display: none"]))):focus-visible {
+  outline: 2px solid var(--hezi-primary, var(--color-primary, #1556f0));
+  outline-offset: 2px;
+}
+
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) :where(#product_detail_cloud, #cloudList, .el-dialog, .el-message-box, .el-popover, .product-upgrade-panel):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) :is(input:not([type="hidden"]), textarea, select) {
+  transition: border-color var(--hezi-motion-fast) var(--hezi-motion-ease), box-shadow var(--hezi-motion-fast) var(--hezi-motion-ease), background-color var(--hezi-motion-fast) var(--hezi-motion-ease);
+}
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) :where(#product_detail_cloud, #cloudList, .el-dialog, .el-message-box, .el-popover, .product-upgrade-panel):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) :is(input:not([type="hidden"]), textarea, select):not(:disabled, [aria-disabled="true"], [aria-invalid="true"], .is-error, .el-form-item.is-error *):focus-visible {
+  outline: 2px solid var(--hezi-primary, var(--color-primary, #1556f0));
+  outline-offset: 2px;
+}
+
+/* Busy and unavailable actions keep their existing semantic colors. */
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) :where(#product_detail_cloud, #cloudList, .el-dialog, .el-message-box, .el-popover, .product-upgrade-panel, .hezi-detail-menu, .hezi-power-popover):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) :is(button, [role="button"], .el-button, .btn-ok, .btn-no, .top-renew-btn, .top-renew-btn-disable, .refund-btn, .refund-stop-btn, .flow-btn, .img-buy-btn, .renew-item, .ip-item, .opt-item):is(:disabled, .top-renew-btn-disable, .is-disabled, .is-loading, .dis, [aria-disabled="true"], [aria-busy="true"], :has(.el-loading-mask:not([style*="display: none"]))):not(.el-tabs__header *) {
+  transition: none;
+  filter: none;
+  box-shadow: none;
+}
+
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) #product_detail_cloud:where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) :is(.manage-item, .hezi-power-main):focus-visible { outline-offset: -3px; }
+#product_detail_cloud .hezi-manage-arrow {
+  transition: transform var(--hezi-motion-base) var(--hezi-motion-ease), color var(--hezi-motion-fast) var(--hezi-motion-ease);
+}
+#product_detail_cloud .manage-item:not(:disabled, .is-disabled, .is-loading, [aria-disabled="true"], [aria-busy="true"], :has(.el-loading-mask:not([style*="display: none"]))):focus-visible .hezi-manage-arrow {
+  color: var(--hezi-primary);
+  transform: translateX(3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  #product_detail_cloud .manage-item:not(:disabled, .is-disabled, .is-loading, [aria-disabled="true"], [aria-busy="true"], :has(.el-loading-mask:not([style*="display: none"]))):hover .hezi-manage-arrow {
+    color: var(--hezi-primary);
+    transform: translateX(3px);
+  }
+}
+
+/* Vue observes the wrapper duration; only its child panel moves. */
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-dialog__wrapper:is(.dialog-fade-enter-active, .dialog-fade-leave-active):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *),
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-message-box__wrapper:is(.msgbox-fade-enter-active, .msgbox-fade-leave-active):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) {
+  animation: none;
+  transition: opacity var(--hezi-motion-base) var(--hezi-motion-ease);
+}
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-dialog__wrapper.dialog-fade-leave-active:where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *),
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-message-box__wrapper.msgbox-fade-leave-active:where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) {
+  transition-duration: var(--hezi-motion-fast);
+}
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-dialog__wrapper:is(.dialog-fade-enter, .dialog-fade-leave-to):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *),
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-message-box__wrapper:is(.msgbox-fade-enter, .msgbox-fade-leave-to):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) { opacity: 0; }
+
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-dialog__wrapper:is(.dialog-fade-enter-active, .dialog-fade-leave-active):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) > .el-dialog,
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-message-box__wrapper:is(.msgbox-fade-enter-active, .msgbox-fade-leave-active):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) > .el-message-box {
+  transform: translateY(0);
+  transition: transform var(--hezi-motion-base) var(--hezi-motion-ease);
+}
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-dialog__wrapper.dialog-fade-leave-active:where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) > .el-dialog,
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-message-box__wrapper.msgbox-fade-leave-active:where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) > .el-message-box {
+  transition-duration: var(--hezi-motion-fast);
+}
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-dialog__wrapper:is(.dialog-fade-enter, .dialog-fade-leave-to):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) > .el-dialog,
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-message-box__wrapper:is(.msgbox-fade-enter, .msgbox-fade-leave-to):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) > .el-message-box { transform: translateY(6px); }
+
+/* PopupManager keeps an empty-stack mask for 200ms after the faster panel exit. */
+body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .v-modal.v-modal-leave:where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) {
+  pointer-events: none;
+  animation-duration: var(--hezi-motion-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-hezi-module], [data-hezi-module-overlay]) {
+    --hezi-motion-fast: 0ms;
+    --hezi-motion-base: 0ms;
+  }
+  #product_detail_cloud .hezi-manage-arrow { transform: none !important; }
+  body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-dialog__wrapper:is(.dialog-fade-enter, .dialog-fade-leave-to, .dialog-fade-enter-active, .dialog-fade-leave-active):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) > .el-dialog,
+  body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .el-message-box__wrapper:is(.msgbox-fade-enter, .msgbox-fade-leave-to, .msgbox-fade-enter-active, .msgbox-fade-leave-active):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) > .el-message-box { transform: none; }
+  body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .v-modal:is(.v-modal-enter, .v-modal-leave):where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) {
+    animation: none;
+    transition: none;
+  }
+  body:has(:is(#product_detail_cloud, #cloudList):where([data-hezi-module])) .v-modal.v-modal-leave:where([data-hezi-module], [data-hezi-module] *, [data-hezi-module-overlay], [data-hezi-module-overlay] *) { opacity: 0; }
+}
+
+
+/* Keep the original #mainLoading and its five empty ddr elements. */
+/* Keep rear cubes and floor shadows behind the front cubes, including during fade-out. */
+#product_detail_cloud #mainLoading { --main-loading-size: 32px; --main-loading-duration: 800ms; }
+#product_detail_cloud #mainLoading > div.ddr {
+  position: absolute;
+  left: calc(50% - 12px);
+  top: calc(50% - 82px);
+  width: var(--main-loading-size);
+  height: var(--main-loading-size);
+  margin: 0;
+  padding: 0;
+  float: none;
+  border: 0;
+  background: #5c8df6;
+  box-shadow: none;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  animation: none;
+  pointer-events: none;
+}
+#product_detail_cloud #mainLoading > div.ddr:not(.ddr5)::before,
+#product_detail_cloud #mainLoading > div.ddr:not(.ddr5)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #145af2;
+  transform: translateZ(calc(var(--main-loading-size) * -0.5)) rotateY(90deg) translateZ(calc(var(--main-loading-size) / 2));
+}
+#product_detail_cloud #mainLoading > div.ddr:not(.ddr5)::after {
+  background: #447cf5;
+  transform: translateZ(calc(var(--main-loading-size) * -0.5)) rotateX(-90deg) translateZ(calc(var(--main-loading-size) / 2));
+}
+#product_detail_cloud #mainLoading > div.ddr1 { z-index: 2; animation: hezi-main-ddr1 var(--main-loading-duration) linear infinite; }
+#product_detail_cloud #mainLoading > div.ddr2 { z-index: 1; animation: hezi-main-ddr2 var(--main-loading-duration) linear infinite; }
+#product_detail_cloud #mainLoading > div.ddr3 { z-index: 3; animation: hezi-main-ddr3 var(--main-loading-duration) linear infinite; }
+#product_detail_cloud #mainLoading > div.ddr4 { z-index: 4; animation: hezi-main-ddr4 var(--main-loading-duration) linear infinite; }
+#product_detail_cloud #mainLoading > div.ddr5 { z-index: 0; background: #dbe3f4; animation: hezi-main-ddrshadow var(--main-loading-duration) linear infinite; }
+#product_detail_cloud #mainLoading::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(50% + 82px);
+  left: 16px;
+  width: calc(100% - 32px);
+  color: var(--color-text2, #69758e);
+  font: 400 14px/1.6 "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+@keyframes hezi-main-ddr1 {
+  0%, 50% { transform: rotateX(60deg) rotateZ(45deg) translate(100%, 0) translateZ(calc(var(--main-loading-size) / 2)); }
+  100% { transform: rotateX(60deg) rotateZ(45deg) translate(200%, 0) translateZ(calc(var(--main-loading-size) / 2)); }
+}
+@keyframes hezi-main-ddr2 {
+  0% { transform: rotateX(60deg) rotateZ(45deg) translate(0, 100%) translateZ(calc(var(--main-loading-size) / 2)); }
+  50% { transform: rotateX(60deg) rotateZ(45deg) translate(0, 0) translateZ(calc(var(--main-loading-size) / 2)); }
+  100% { transform: rotateX(60deg) rotateZ(45deg) translate(100%, 0) translateZ(calc(var(--main-loading-size) / 2)); }
+}
+@keyframes hezi-main-ddr3 {
+  0%, 50% { transform: rotateX(60deg) rotateZ(45deg) translate(100%, 100%) translateZ(calc(var(--main-loading-size) / 2)); }
+  100% { transform: rotateX(60deg) rotateZ(45deg) translate(0, 100%) translateZ(calc(var(--main-loading-size) / 2)); }
+}
+@keyframes hezi-main-ddr4 {
+  0% { transform: rotateX(60deg) rotateZ(45deg) translate(200%, 0) translateZ(calc(var(--main-loading-size) / 2)); }
+  50% { transform: rotateX(60deg) rotateZ(45deg) translate(200%, 100%) translateZ(calc(var(--main-loading-size) / 2)); }
+  100% { transform: rotateX(60deg) rotateZ(45deg) translate(100%, 100%) translateZ(calc(var(--main-loading-size) / 2)); }
+}
+@keyframes hezi-main-ddrshadow {
+  0% { transform: rotateX(60deg) rotateZ(45deg) translate(0, 100%) translateZ(calc(var(--main-loading-size) * -3)); box-shadow: var(--main-loading-size) calc(var(--main-loading-size) * -1) 0 #dbe3f4, var(--main-loading-size) 0 0 #dbe3f4, calc(var(--main-loading-size) * 2) calc(var(--main-loading-size) * -1) 0 #dbe3f4; }
+  50% { transform: rotateX(60deg) rotateZ(45deg) translate(0, 0) translateZ(calc(var(--main-loading-size) * -3)); box-shadow: var(--main-loading-size) 0 0 #dbe3f4, var(--main-loading-size) var(--main-loading-size) 0 #dbe3f4, calc(var(--main-loading-size) * 2) var(--main-loading-size) 0 #dbe3f4; }
+  100% { transform: rotateX(60deg) rotateZ(45deg) translate(100%, 0) translateZ(calc(var(--main-loading-size) * -3)); box-shadow: var(--main-loading-size) 0 0 #dbe3f4, calc(var(--main-loading-size) * -1) var(--main-loading-size) 0 #dbe3f4, 0 var(--main-loading-size) 0 #dbe3f4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #product_detail_cloud #mainLoading { --main-loading-duration: 1600ms; }
+}
+
+#product_detail_cloud .pro-des-loading { transition: opacity 200ms var(--hezi-motion-ease); }
+#product_detail_cloud :is(.hezi-loading-fade-enter, .hezi-loading-fade-leave-to) { opacity: 0; }
+#product_detail_cloud .hezi-loading-fade-leave-active { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #product_detail_cloud .pro-des-loading { transition: none; } }

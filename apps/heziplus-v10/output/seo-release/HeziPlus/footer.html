@@ -1,0 +1,89 @@
+    <div id="footer"></div>
+    
+</body>
+    <script type="module" crossorigin src="/web/HeziPlus/assets/js/2aWb2G5c-e3881d44.js"></script>
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/6-NBx5UA-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DfMDLrgs-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/lVLBnnDO-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DrHB6Wcp-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/bQUe9efp-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DXuwTXAu-e3881d44.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BjLvpT3a-e3881d44.js">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/U1yzYeN0-e3881d44.css">
+    
+    <script id="Heziyun-data">
+        var headTypeNew = [
+            /*{foreach $data.headTypeNew as $key => $value}*/
+            {id: '{$value.id}', title: '{$value.title}', isJump: {$value.isJump}, url: '{$value.url}', recommend: '{$value.recommend}'},
+            /*{/foreach}*/
+        ]
+        var headType = [
+            /*{foreach $data.headType as $key => $value}*/
+            {id: '{$value.id}', title: '{$value.title}', types: '{$value.types}', recommend: '{$value.recommend}', style: '{$value.style}'},
+            /*{/foreach}*/
+        ]
+        var head = [
+            /*{foreach $data.head as $key => $value}*/
+            {id: '{$value.id}', title: '{$value.title}', typeid: '{$value.typeid}', url: '{$value.url}', tips: '{$value.tips}', recommend: '{$value.recommend}', style: '{$value.style}'},
+            /*{/foreach}*/
+        ]
+        var banner = [
+            /*{foreach $data.banner as $key => $value}*/
+            {id: '{$value.id}', img: '{$value.img}', title: '{$value.title|raw}', details: '{$value.details|raw}', url: '{$value.url}', time: '{$value.time}', small: '{$value.small|raw}'},
+            /*{/foreach}*/
+        ]
+        var block = [
+            /*{foreach $data.block as $key => $value}*/
+            {id: '{$value.id}', title: '{$value.title}', tips: '{$value.tips}', img: '{$value.img}', url: '{$value.url}'},
+            /*{/foreach}*/
+        ]
+        var shopType = [
+            /*{foreach $data.shopType as $key => $value}*/
+            {id: '{$value.id}', title: '{$value.title}', img: '{$value.img}'},
+            /*{/foreach}*/
+        ]
+        var shop = [
+            /*{foreach $data.shop as $key => $value}*/
+            {id: '{$value.id}', title: '{$value.title}', tips: '{$value.tips}', cpu: '{$value.cpu}', ram: '{$value.ram}'},
+            /*{/foreach}*/
+        ]
+        var cloud_app = [
+            /*{foreach $data.cloudapp as $item}*/
+            {id: '{$item.id}', name: '{$item.name}', img: '{$item.img}', position: '{$item.position}'},
+            /*{/foreach}*/
+        ]
+        var cooperate = [
+            /*{foreach $data.cooperate as $key => $value}*/
+            {id: '{$value.id}', name: '{$value.name}', url: '{$value.url}', img: '{$value.img}', status: '{$value.status}'},
+            /*{/foreach}*/
+        ]
+        var map = [
+            /*{foreach $data.map as $key => $value}*/
+            {id: '{$value.id}', title: '{$value.title}', tips: '{$value.tips}', position: '{$value.position}', x: '{$value.x}', y: '{$value.y}'},
+            /*{/foreach}*/
+        ]
+        var friend = [
+            /*{foreach $data.friend as $item}*/
+            {id: '{$item.id}', title: '{$item.titile}', url: '{$item.url}', sort: '{$item.sort}'},
+            /*{/foreach}*/
+        ]
+        var theme = {
+            /*{foreach $data.indexTheme as $key => $value}*/
+            '{$key}': '{$value}',
+            /*{/foreach}*/
+        }
+        var global = {
+            /*{foreach $data.footer as $key => $value}*/
+            '{$key}': '{$value}',
+            /*{/foreach}*/
+        }
+        var lateral = [
+            /*{foreach $data.lateral as $key => $value}*/
+            {id: '{$value.id}', title: '{$value.title}', small_img: '{$value.small_img}', url: '{$value.url}', img: '{$value.img}', contact: '{$value.contact}', html: '{$value.html}', switch: '{$value.switch}'},
+            /*{/foreach}*/
+        ]
+
+        var globalcode = {:json_encode($data['globalcode'], JSON_UNESCAPED_UNICODE)};
+    </script>
+
+</html>

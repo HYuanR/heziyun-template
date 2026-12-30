@@ -1,0 +1,151 @@
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/level_new.css?v=arco-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=layout-1220-1">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="huixin-module-page document newscreat level-page" v-cloak>
+  <ha-content class="level-content">
+
+    <!-- 列表 -->
+    <section class="content-panel">
+      <div class="panel-toolbar">
+        <div class="huixin-page-heading">
+          <ha-home-back></ha-home-back>
+          <div>
+            <div class="panel-title">等级配置</div>
+            <div class="panel-subtitle">
+              消费金额代表达到该会员等级所需的累计消费门槛。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-shell">
+        <ha-table
+          row-key="id"
+          :columns="columns"
+          :data="levelList"
+          :loading="tableLoading"
+          lazy-load
+        >
+          <template #level="slotProps">
+            <div class="level-cell">
+              <span class="level-badge">
+                {{ getLevelMark(slotProps.row) }}
+              </span>
+
+              <div>
+                <div class="level-name">
+                  {{ slotProps.row.leve || '-' }}
+                </div>
+                <div class="level-id">
+                  ID：{{ slotProps.row.id }}
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <template #money="slotProps">
+            <div v-if="!slotProps.row.editing" class="money-value">
+              <span class="money-symbol">¥</span>
+              <span>{{ formatMoney(slotProps.row.money) }}</span>
+            </div>
+
+            <div v-else class="editing-field money-field">
+              <span class="input-prefix">¥</span>
+              <ha-input
+                v-model.trim="slotProps.row.money"
+                :disabled="Boolean(slotProps.row.saving)"
+                size="small"
+                placeholder="请输入消费金额"
+                @blur="normalizeMoney(slotProps.row)"
+              ></ha-input>
+            </div>
+          </template>
+
+          <template #instructions="slotProps">
+            <div
+              v-if="!slotProps.row.editing"
+              class="description-text"
+              :title="slotProps.row.Instructions || ''"
+            >
+              {{ slotProps.row.Instructions || '未填写等级介绍' }}
+            </div>
+
+            <div v-else class="editing-field">
+              <ha-input
+                v-model="slotProps.row.Instructions"
+                :disabled="Boolean(slotProps.row.saving)"
+                size="small"
+                placeholder="请输入等级介绍"
+              ></ha-input>
+            </div>
+          </template>
+
+          <template #status="slotProps">
+            <span
+              class="row-status"
+              :class="slotProps.row.editing ? 'editing' : 'saved'"
+            >
+              <span class="row-status-dot"></span>
+              {{ slotProps.row.editing ? '编辑中' : '已保存' }}
+            </span>
+          </template>
+
+          <template #op="slotProps">
+            <div
+              v-if="!slotProps.row.editing"
+              class="table-actions"
+            >
+              <ha-button
+                theme="primary"
+                variant="text"
+                size="small"
+                :disabled="hasOtherEditingRow(slotProps.row.id)"
+                @click="enableEdit(slotProps.row)"
+              >
+                编辑
+              </ha-button>
+            </div>
+
+            <div v-else class="table-actions editing-actions">
+              <ha-button
+                theme="default"
+                variant="outline"
+                size="small"
+                :disabled="Boolean(slotProps.row.saving)"
+                @click="cancelEdit(slotProps.row)"
+              >
+                取消
+              </ha-button>
+
+              <ha-button
+                theme="primary"
+                size="small"
+                :loading="Boolean(slotProps.row.saving)"
+                @click="saveRow(slotProps.row)"
+              >
+                保存
+              </ha-button>
+            </div>
+          </template>
+
+          <template #empty>
+            <div class="empty-state">
+              <div class="empty-title">暂无会员等级数据</div>
+              <div class="empty-description">
+                请检查会员等级接口是否已正确返回数据。
+              </div>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+    </section>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/level_new.js?v=arco-desc-1"></script>

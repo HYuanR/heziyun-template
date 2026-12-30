@@ -1,0 +1,1 @@
+import{d as r}from"./CBF1TxRe.js";var e=r({name:"RenderFunction",props:{renderFunc:{type:Function,required:!0}},render(){return this.renderFunc(this.$attrs)}});export{e as R};

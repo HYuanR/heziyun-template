@@ -1,0 +1,443 @@
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/site_content_new.css?v=controls-1219-10">
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/statistics_new.css?v=arco-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="document newscreat statistics-page" v-cloak>
+  <ha-content class="statistics-content">
+
+    <!-- 访问记录 -->
+    <section class="content-panel">
+      <div class="panel-toolbar">
+        <div class="huixin-page-heading">
+          <ha-home-back></ha-home-back>
+          <div>
+            <div class="panel-title">访问明细</div>
+            <div class="panel-description">
+              按访问记录核对页面和终端。当前数据不包含渠道转化、咨询点击或下单成功次数。
+            </div>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <ha-button
+            theme="default"
+            variant="outline"
+            @click="openSettings"
+          >
+            统计设置
+          </ha-button>
+  
+          <ha-button
+            theme="primary"
+            variant="outline"
+            @click="openProvinceMap"
+          >
+            地区分布
+          </ha-button>
+  
+          <ha-button
+            theme="primary"
+            :loading="loading"
+            @click="refreshList"
+          >
+            刷新数据
+          </ha-button>
+        </div>
+      </div>
+
+      <div class="table-shell visit-filter" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;overflow:visible">
+        <ha-input v-model="visitFilter" clearable aria-label="筛选本页访问记录"
+          placeholder="筛选本页的页面、浏览器或系统" style="flex:1 1 210px;min-width:0;max-width:340px"></ha-input>
+        <span class="panel-meta" role="status" style="white-space:nowrap">匹配 {{filteredVisits.length}} / {{visitList.length}} 条</span>
+      </div>
+      <div class="table-shell">
+        <ha-table
+          row-key="_rowKey"
+          :data="filteredVisits"
+          :columns="columns"
+          :loading="loading"
+          lazy-load
+        >
+          <template #id="slotProps">
+            <span class="id-text">
+              {{ slotProps.row.id || '--' }}
+            </span>
+          </template>
+
+          <template #page="slotProps">
+            <div class="page-cell">
+              <span class="page-badge">
+                {{ slotProps.row.page || '未知页面' }}
+              </span>
+
+              <span
+                v-if="slotProps.row.page_name"
+                class="page-name"
+                :title="slotProps.row.page_name"
+              >
+                {{ slotProps.row.page_name }}
+              </span>
+            </div>
+          </template>
+
+          <template #address="slotProps">
+            <div class="address-cell">
+              <div
+                class="country-flag"
+                :title="getIsoText(slotProps.row.iso)"
+              >
+                <img
+                  v-if="slotProps.row.iso && !flagErrors[slotProps.row._rowKey]"
+                  :src="getCountryFlag(slotProps.row.iso)"
+                  :alt="getIsoText(slotProps.row.iso) + ' 国旗'"
+                  loading="lazy"
+                  @error="markFlagError(slotProps.row._rowKey)"
+                >
+
+                <span v-else class="country-flag__fallback" aria-hidden="true">
+                  --
+                </span>
+              </div>
+
+              <div class="address-text">
+                <div
+                  class="address-main"
+                  :title="slotProps.row.address || ''"
+                >
+                  {{ slotProps.row.address || '--' }}
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <template #user="slotProps">
+            <span
+              v-if="!hasUser(slotProps.row.user)"
+              class="empty-value"
+            >
+              游客
+            </span>
+
+            <ha-button
+              v-else
+              theme="primary"
+              variant="text"
+              size="small"
+              @click="userUrls(slotProps.row.user)"
+            >
+              用户 {{ slotProps.row.user }}
+            </ha-button>
+          </template>
+
+          <template #client="slotProps">
+            <div class="client-cell">
+              <div class="client-main">
+                {{ slotProps.row.browser || '未知浏览器' }}
+              </div>
+
+              <div class="client-sub">
+                {{ slotProps.row.system || '未知系统' }}
+              </div>
+            </div>
+          </template>
+
+          <template #time="slotProps">
+            <span class="time-text">
+              {{ slotProps.row.create_time || '--' }}
+            </span>
+          </template>
+
+          <template #op="slotProps">
+            <ha-button
+              theme="primary"
+              variant="text"
+              size="small"
+              :disabled="!slotProps.row.ua"
+              :loading="analyzingUa === slotProps.row.ua"
+              @click="analyzeUa(slotProps.row.ua)"
+            >
+              UA 分析
+            </ha-button>
+          </template>
+
+          <template #empty>
+            <div class="empty-state">
+              <div class="empty-title">暂无访问记录</div>
+              <div class="empty-description">
+                请确认访问统计已经开启，或稍后刷新列表。
+              </div>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+
+      <div class="pagination-wrap">
+        <ha-pagination
+          :current="currentPage"
+          :total="count"
+          :page-size="pageSize"
+          :page-size-options="[10, 20, 50, 100]"
+          show-jumper
+          show-page-size
+          @change="changePage"
+        ></ha-pagination>
+      </div>
+    </section>
+
+    <!-- 访问统计设置 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="settingsVisible"
+      header="访问统计设置"
+      width="660px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="closeSettings"
+    >
+      <ha-loading
+        :loading="settingsLoading"
+        text="加载设置中..."
+      >
+        <div class="settings-form">
+          <section class="settings-group">
+            <div class="settings-group-title">基础设置</div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-label">统计开关</div>
+                <div class="setting-description">
+                  开启后，访问盒子云模板页面时会记录访问信息。
+                </div>
+              </div>
+
+              <ha-radio-group
+                v-model="settingsDraft.status"
+                variant="primary-filled"
+              >
+                <ha-radio-button :value="1">开启</ha-radio-button>
+                <ha-radio-button :value="0">关闭</ha-radio-button>
+              </ha-radio-group>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-label">存储位置</div>
+                <div class="setting-description">
+                  数据库适合长期保存；缓存读取更快，但清理缓存后数据会丢失。
+                </div>
+              </div>
+
+              <ha-radio-group
+                v-model="settingsDraft.storage_set"
+                variant="primary-filled"
+              >
+                <ha-radio-button :value="0">缓存</ha-radio-button>
+                <ha-radio-button :value="1">数据库</ha-radio-button>
+              </ha-radio-group>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <div class="settings-group-title">存储限制</div>
+
+            <div class="setting-field">
+              <label class="field-label">
+                相同 IP、相同页面最大记录数
+              </label>
+
+              <ha-input
+                v-model.trim="settingsDraft.single_ip_num"
+                placeholder="请输入记录数量"
+              ></ha-input>
+
+              <div class="field-help">
+                用于避免同一个 IP 重复访问同一页面时产生过多记录。
+              </div>
+            </div>
+
+            <div class="setting-field">
+              <label class="field-label">缓存最大保留条数</label>
+
+              <ha-input
+                v-model.trim="settingsDraft.cache_retain_num"
+                placeholder="请输入缓存保留条数"
+              ></ha-input>
+
+              <div class="field-help">
+                仅缓存存储模式生效，建议控制在 5000 条以内。
+              </div>
+            </div>
+          </section>
+
+          <section class="quota-panel">
+            <div>
+              <div class="quota-title">IP 地址库额度</div>
+              <div class="quota-description">
+                地址解析会消耗额度，额度不足时仍会保留基础访问记录。
+              </div>
+            </div>
+
+            <div class="quota-action">
+              <strong v-if="quota !== null">
+                {{ formatNumber(quota) }} 次
+              </strong>
+              <span v-else class="empty-value">尚未获取</span>
+
+              <ha-button
+                theme="primary"
+                variant="outline"
+                size="small"
+                :loading="quotaLoading"
+                @click="getQuotas"
+              >
+                获取额度
+              </ha-button>
+            </div>
+
+            <a
+              class="quota-link"
+              href="https://cloud.divcloud.cn/announcement/31.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              查看额度说明
+            </a>
+          </section>
+        </div>
+
+        <div class="dialog-footer">
+          <ha-button
+            theme="default"
+            variant="outline"
+            :disabled="settingsSaving"
+            @click="settingsVisible = false"
+          >
+            取消
+          </ha-button>
+
+          <ha-button
+            theme="primary"
+            :loading="settingsSaving"
+            @click="updateStatisticsSettings"
+          >
+            保存设置
+          </ha-button>
+        </div>
+      </ha-loading>
+    </ha-dialog>
+
+    <!-- UA 分析详情 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="uaVisible"
+      header="UA 分析详情"
+      width="820px"
+      :footer="false"
+    >
+      <div v-if="uaDetailList.length" class="ua-detail">
+        <div class="ua-toolbar">
+          <div>
+            <div class="ua-title">终端识别结果</div>
+            <div class="ua-description">
+              共解析 {{ uaDetailList.length }} 个字段。
+            </div>
+          </div>
+
+          <ha-button
+            v-if="uaDetail.ua"
+            theme="default"
+            variant="outline"
+            size="small"
+            @click="copyText(uaDetail.ua)"
+          >
+            复制原始 UA
+          </ha-button>
+        </div>
+
+        <ha-table
+          row-key="key"
+          :data="uaDetailList"
+          :columns="uaColumns"
+          size="small"
+        ></ha-table>
+      </div>
+
+      <div v-else class="dialog-empty">
+        暂无可显示的 UA 信息
+      </div>
+    </ha-dialog>
+
+    <!-- 中国地区访问统计 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="mapVisible"
+      header="中国地区访问统计"
+      width="1120px"
+      :footer="false"
+      @opened="renderProvinceMap"
+    >
+      <ha-loading
+        :loading="mapRendering"
+        text="加载地图数据中..."
+      >
+        <div class="map-summary">
+          <div>
+            <span>已记录地区</span>
+            <strong>{{ provinceRankList.length }}</strong>
+          </div>
+
+          <div>
+            <span>地区访问总量</span>
+            <strong>{{ formatNumber(provinceVisitTotal) }}</strong>
+          </div>
+        </div>
+
+        <div class="province-layout">
+          <div class="map-panel">
+            <div id="province-stat-map" ref="provinceMap"></div>
+
+            <div
+              v-if="!provinceRankList.length && !mapRendering"
+              class="map-empty"
+            >
+              暂无可用于地图展示的地区数据
+            </div>
+          </div>
+
+          <aside class="province-ranking">
+            <div class="ranking-header">
+              <span>地区排行</span>
+              <span>访问量</span>
+            </div>
+
+            <div
+              v-if="provinceRankList.length"
+              class="ranking-list"
+            >
+              <div
+                v-for="(item, index) in provinceRankList"
+                :key="item.name"
+                class="ranking-item"
+              >
+                <span class="ranking-index">{{ index + 1 }}</span>
+                <span class="ranking-name">{{ item.name }}</span>
+                <strong>{{ formatNumber(item.value) }}</strong>
+              </div>
+            </div>
+
+            <div v-else class="ranking-empty">
+              暂无地区数据
+            </div>
+          </aside>
+        </div>
+      </ha-loading>
+    </ha-dialog>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/hx_help.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/statistics_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/legacy_help.js?v=controls-1219-10" data-page="statistics"></script>

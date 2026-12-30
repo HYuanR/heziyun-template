@@ -1,0 +1,38 @@
+[data-hx-standalone][v-cloak]{display:none}
+.hx-editor .hx-toolbar{margin-bottom:14px;display:flex;align-items:center}
+.hx-panel>.hx-line {margin-bottom:16px}
+.hx-panel .arco-tabs{margin-block:10px 18px}
+.hx-panel .hx-help {margin:6px 0;font-size:13px;color:#4b6380}
+.hx-popup {max-height:72vh;overflow:auto;min-width:0}
+.hx-popup .hx-panel {border:0;padding:0 8px}
+.hx-editor .hx-local-button {display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap}
+.hx-editor:has(>.hx-local-button) {display:inline-flex;align-items:center;vertical-align:middle}
+.hx-panel .hx-note {word-break:break-word}
+.hx-field>label {display:flex;align-items:center;flex-wrap:wrap;line-height:22px;gap:2px}
+.hx-panel .hx-actions {background:#fff;padding-block:12px;margin-top:20px}
+.hx-fieldset .hx-field .arco-select{min-width:0}
+.hx-editor .hx-panel>.hx-line a{font-size:13px}
+@media(max-width:980px){.hx-panel{padding:16px}.hx-fieldset{grid-template-columns:1fr}}
+@media(max-width:740px){.hx-editor .hx-toolbar,.hx-panel{padding:14px}.hx-actions{gap:6px}.hx-actions .hx-grow{display:none}}
+
+.hx-fieldset .hx-meta { display:inline-flex; align-items:center; flex-flow:row nowrap; gap:8px; white-space:nowrap; }
+.hx-fieldset .hx-meta > * { flex-shrink:0; }
+.hx-fieldset .hx-row-state { min-width:max-content; vertical-align:middle; }
+.hx-fieldset .hx-row-state small { display:inline; font-size:13px; line-height:1.4; }
+.hx-confirm-message { font-size:14px; line-height:1.7; overflow-wrap:anywhere; white-space:pre-line; }
+.hx-list .hx-cell .hx-note { display:block; margin-top:3px; }
+
+.hx-placement-guide{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:16px 0;background:#f2f7ff;border:1px solid #dbe9fe;border-radius:8px;color:#1d3d70}
+.hx-placement-guide p{color:#536b8c;font-size:13px;line-height:1.6;padding-top:3px}
+.hx-places{display:grid;gap:3px;align-content:center;font-size:13px;white-space:normal}
+.hx-places>div{display:flex;gap:6px;flex-wrap:wrap}
+.hx-places>div .arco-btn-text:first-child{margin-left:-6px}
+
+.hx-editor .hx-section-tabs { margin:0 0 14px; background:var(--color-bg-2,#fff); padding:0 16px }
+.hx-section-tabs .arco-tabs-content { display:none }
+
+/* Arco locks the body to the opening width. Keep the backdrop inside a resized window. */
+body:has([data-huixin-admin]):has(.arco-modal-wrapper) {
+  max-width:-webkit-fill-available;
+  max-width:stretch;
+}

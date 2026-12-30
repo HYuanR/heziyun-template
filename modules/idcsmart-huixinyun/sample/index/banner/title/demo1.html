@@ -1,0 +1,38 @@
+<div class="cloud-power-title">
+    <span class="cloud-power-title__main">
+        云端算力，<strong>即刻启航</strong>
+    </span>
+</div>
+
+<style>
+    .cloud-power-title {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        max-width: 100%;
+    }
+
+    .cloud-power-title__main {
+        color: #14213d;
+        font-size: clamp(32px, 4.6vw, 58px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+    }
+
+    .cloud-power-title__main strong {
+        color: transparent;
+        background: linear-gradient(110deg, #246bfd, #34a8ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        font-weight: 900;
+    }
+
+    @media (max-width: 600px) {
+        .cloud-power-title__main {
+            font-size: 34px;
+            letter-spacing: -1px;
+        }
+    }
+</style>

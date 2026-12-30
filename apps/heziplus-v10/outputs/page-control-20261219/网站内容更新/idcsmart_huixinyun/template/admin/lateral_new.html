@@ -1,0 +1,593 @@
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/site_content_new.css?v=controls-1219-10">
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/lateral_new.css?v=diy-scroll-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="document newscreat lateral-page" v-cloak>
+  <ha-content class="lateral-content">
+
+    <!-- 列表区域 -->
+    <section class="content-panel">
+      <div class="panel-toolbar">
+        <div class="huixin-page-heading">
+          <ha-home-back></ha-home-back>
+          <div>
+            <div class="panel-title">侧边浮窗列表</div>
+            <div class="panel-subtitle">
+              拖动调整显示顺序；不同交互方式使用不同状态标识。
+            </div>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <hx-config section="siteSidebar" label="添加客服入口" mode="modal" page="lateral" only="items" ref="hxPage"></hx-config>
+          <ha-button
+            theme="primary"
+            @click="openVisible"
+          >
+            添加侧边浮窗
+          </ha-button>
+        </div>
+      </div>
+
+      <div class="sort-notice">
+        <span class="sort-notice-label">排序说明</span>
+        <span>
+          拖动只会改变浮窗本身的展示顺序，不会修改标题、图片、跳转方式或弹窗内容。
+        </span>
+      </div>
+
+      <div class="table-shell">
+        <ha-table
+          :key="'lateral-table-' + tableKey"
+          row-key="id"
+          :columns="columns"
+          :data="lateralList"
+          drag-sort="row-handler"
+          :loading="tableLoading"
+          lazy-load
+          @drag-sort="onDragSort"
+        >
+          <template #drag-col>
+            <span class="drag-handle" title="按住拖动排序">⋮⋮</span>
+          </template>
+
+          <template #title="slotProps">
+            <div class="title-cell">
+              <div class="title-main">{{ slotProps.row.title || '-' }}</div>
+              <div class="title-sub">ID：{{ slotProps.row.id }}</div>
+            </div>
+          </template>
+
+          <template #smallimg="slotProps">
+            <div class="thumbnail-box">
+              <img
+                v-if="slotProps.row.small_img && !brokenImages[slotProps.row.id]"
+                :src="slotProps.row.small_img"
+                :alt="slotProps.row.title || '缩略图'"
+                @error="markImageBroken(slotProps.row.id)"
+              >
+              <span v-else>无图</span>
+            </div>
+          </template>
+
+          <template #mode="slotProps">
+            <span
+              class="mode-tag"
+              :class="Number(slotProps.row.switch) === 1 ? 'direct' : 'popup'"
+            >
+              {{
+                Number(slotProps.row.switch) === 1
+                  ? '直接跳转'
+                  : '展开弹窗'
+              }}
+            </span>
+          </template>
+
+          <template #url="slotProps">
+            <a
+              v-if="slotProps.row.url"
+              class="link-cell"
+              :href="slotProps.row.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :title="slotProps.row.url"
+            >
+              {{ slotProps.row.url }}
+            </a>
+            <span v-else class="empty-text">未设置</span>
+          </template>
+
+          <template #op="slotProps">
+            <div class="table-actions">
+              <ha-button
+                theme="primary"
+                variant="text"
+                size="small"
+                @click="detailsLaterals(slotProps.row.id)"
+              >
+                编辑
+              </ha-button>
+
+              <ha-popconfirm
+                content="删除后无法恢复，确认删除吗？"
+                @confirm="delLaterals(slotProps.row.id)"
+              >
+                <ha-button
+                  theme="danger"
+                  variant="text"
+                  size="small"
+                  :loading="Boolean(deletingIds[slotProps.row.id])"
+                >
+                  删除
+                </ha-button>
+              </ha-popconfirm>
+            </div>
+          </template>
+
+          <template #empty>
+            <div class="empty-state">
+              <div class="empty-title">暂无侧边浮窗</div>
+              <div class="empty-description">
+                点击“添加侧边浮窗”创建第一条配置。
+              </div>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+
+      <div class="table-footer">
+        <ha-pagination
+          :current="pages"
+          :total="pagination"
+          :page-size="pageSize"
+          :page-size-options="[5, 10, 20, 50]"
+          show-jumper
+          show-page-size
+          @change="page"
+        ></ha-pagination>
+      </div>
+    </section>
+
+    <!-- 添加 / 编辑弹窗 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="visible"
+      :header="dialogTitle"
+      width="760px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="beforeDialog"
+    >
+      <ha-loading v-if="detailLoading" text="正在读取浮窗…"></ha-loading>
+      <template v-else>
+
+      <div class="dialog-intro">
+        先选择交互方式：直接跳转只需要缩略图和地址；展开弹窗可继续配置大图、联系方式和 DIY 客服内容。
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">基础信息</div>
+
+        <div class="form-grid">
+          <div class="form-item">
+            <label class="form-label is-required">浮窗标题</label>
+            <div class="form-control">
+              <ha-input
+                v-model.trim="param.title"
+                placeholder="请输入侧边浮窗标题"
+              ></ha-input>
+            </div>
+          </div>
+
+          <div class="form-item">
+            <label class="form-label">跳转地址</label>
+            <div class="form-control">
+              <ha-input
+                v-model.trim="param.url"
+                placeholder="例如：https://www.example.com"
+              ></ha-input>
+              <div class="form-help">
+                直接跳转模式下必须填写，地址不能包含空格。
+              </div>
+            </div>
+          </div>
+
+          <div class="form-item form-item-full">
+            <label class="form-label">交互方式</label>
+            <div class="form-control">
+              <ha-radio-group
+                v-model="param.switch"
+                variant="primary-filled"
+              >
+                <ha-radio-button :value="1">直接跳转</ha-radio-button>
+                <ha-radio-button :value="0">展开弹窗</ha-radio-button>
+              </ha-radio-group>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">图片素材</div>
+
+        <div class="upload-grid">
+          <div class="upload-card">
+            <div class="upload-title">
+              浮窗缩略图
+              <span class="required-mark">*</span>
+            </div>
+            <div class="upload-description">
+              显示在页面侧边的入口图标，建议使用正方形透明图片。
+            </div>
+
+            <ha-upload
+              v-model="param.small_img_list"
+              :max="1"
+              theme="image"
+              :multiple="false"
+              :action="uploadUrl"
+              :headers="uploadHeaders"
+              accept="image/*"
+              @success="uploadSuccess"
+              @remove="removeUpload('small')"
+            >
+              <ha-button theme="primary" variant="outline">
+                上传缩略图
+              </ha-button>
+            </ha-upload>
+          </div>
+
+          <div
+            v-if="Number(param.switch) === 0"
+            class="upload-card"
+          >
+            <div class="upload-title">弹窗大图</div>
+            <div class="upload-description">
+              展开弹窗后显示的大图，可作为二维码、宣传图或说明图。
+            </div>
+
+            <ha-upload
+              v-model="param.img_list"
+              :max="1"
+              theme="image"
+              :multiple="false"
+              :action="uploadUrl"
+              :headers="uploadHeaders"
+              accept="image/*"
+              @success="uploadLargeSuccess"
+              @remove="removeUpload('large')"
+            >
+              <ha-button theme="primary" variant="outline">
+                上传弹窗大图
+              </ha-button>
+            </ha-upload>
+          </div>
+        </div>
+      </div>
+
+      <div
+        v-if="Number(param.switch) === 0"
+        class="form-section"
+      >
+        <div class="form-section-heading">
+          <div>
+            <div class="form-section-title">弹窗内容</div>
+            <div class="form-section-description">
+              可直接填写 JSON，也可以通过可视化 DIY 编辑器生成。
+            </div>
+          </div>
+
+          <ha-button
+            theme="primary"
+            variant="outline"
+            size="small"
+            @click="openDiyEditor"
+          >
+            打开 DIY 编辑器 (JSON专属)
+          </ha-button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-item form-item-full">
+            <label class="form-label">联系方式列表</label>
+            <div class="form-control">
+              <ha-input
+                v-model="param.contact"
+                placeholder="请输入联系方式说明或列表内容"
+              ></ha-input>
+            </div>
+          </div>
+
+          <div class="form-item form-item-full">
+            <label class="form-label">自定义 JSON</label>
+            <div class="form-control">
+              <ha-textarea
+                v-model="param.html"
+                :autosize="{ minRows: 5, maxRows: 10 }"
+                placeholder="可手动填写 JSON，或使用 DIY 编辑器自动生成"
+              ></ha-textarea>
+
+              <div class="json-toolbar">
+                <span class="form-help">
+                  DIY 内容会保存为 JSON 字符串，提交前会自动校验格式。
+                </span>
+
+                <ha-button
+                  theme="default"
+                  variant="text"
+                  size="small"
+                  @click="formatJson"
+                >
+                  格式化 JSON
+                </ha-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      </template>
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          :disabled="confirmLoading"
+          @click="visible = false"
+        >
+          取消
+        </ha-button>
+
+        <ha-button
+          theme="primary"
+          :loading="confirmLoading"
+          :disabled="detailLoading"
+          @click="updateLaterals"
+        >
+          {{ detailLoading || param.id ? '保存修改' : '确认添加' }}
+        </ha-button>
+      </div>
+    </ha-dialog>
+
+    <!-- DIY 编辑器 -->
+    <ha-dialog class="huixin-admin-dialog lateral-diy-dialog"
+      v-model:visible="showSecondDialog"
+      header="弹窗内容 DIY 编辑器"
+      width="1180px"
+      :close-on-overlay-click="false"
+    >
+      <div class="diy-intro">
+        设置联系方式和在线客服。点击「应用到当前浮窗」后，回到上一层保存。
+      </div>
+
+      <div class="diy-grid">
+        <!-- 联系方式 -->
+        <section class="diy-section contact-section">
+          <div class="diy-section-header">
+            <div>
+              <div class="diy-section-title">联系方式</div>
+              <div class="diy-section-description">
+                电话、QQ、邮箱或其他快捷联系方式。
+              </div>
+            </div>
+
+            <div class="diy-header-actions">
+              <span class="diy-count">
+                {{ diyRoot.columns.length }} 项
+              </span>
+
+              <ha-button
+                theme="success"
+                variant="outline"
+                size="small"
+                @click="addNewColumn('columns')"
+              >
+                添加联系方式
+              </ha-button>
+            </div>
+          </div>
+
+          <div v-if="diyRoot.columns.length" class="diy-list">
+            <article
+              v-for="(item, index) in diyRoot.columns"
+              :key="'contact-' + index"
+              class="diy-item"
+            >
+              <div class="diy-item-header">
+                <span>联系方式 {{ index + 1 }}</span>
+
+                <ha-button
+                  theme="danger"
+                  variant="text"
+                  size="small"
+                  @click="deleteNewColumn(index, 'columns')"
+                >
+                  删除
+                </ha-button>
+              </div>
+
+              <div class="diy-form-grid">
+                <div class="mini-form-item">
+                  <label>联系方式</label>
+                  <ha-input
+                    v-model="item.contact_number"
+                    placeholder="例如：400-000-0000"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item">
+                  <label>图标地址</label>
+                  <ha-input
+                    v-model="item.img_icon"
+                    placeholder="请输入图标 URL"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item mini-form-full">
+                  <label>跳转链接</label>
+                  <ha-input
+                    v-model="item.link"
+                    :title="item.link"
+                    placeholder="请输入跳转链接"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item mini-form-full switch-item">
+                  <label>新窗口打开</label>
+                  <ha-switch
+                    :value="Number(item.is_new_page) === 1"
+                    @change="item.is_new_page = $event ? 1 : 0"
+                  ></ha-switch>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div v-else class="diy-empty">
+            暂无联系方式，点击右上角按钮添加。
+          </div>
+        </section>
+
+        <!-- 在线客服 -->
+        <section class="diy-section service-section">
+          <div class="diy-section-header">
+            <div>
+              <div class="diy-section-title">在线客服</div>
+              <div class="diy-section-description">
+                设置客服头像、名称、服务时间和跳转链接。
+              </div>
+            </div>
+
+            <div class="diy-header-actions">
+              <span class="diy-count">
+                {{ diyRoot.online_service.length }} 项
+              </span>
+
+              <ha-button
+                theme="success"
+                variant="outline"
+                size="small"
+                @click="addNewColumn('online_service')"
+              >
+                添加客服
+              </ha-button>
+            </div>
+          </div>
+
+          <div v-if="diyRoot.online_service.length" class="diy-list">
+            <article
+              v-for="(item, index) in diyRoot.online_service"
+              :key="'service-' + index"
+              class="diy-item"
+            >
+              <div class="diy-item-header">
+                <span>在线客服 {{ index + 1 }}</span>
+
+                <ha-button
+                  theme="danger"
+                  variant="text"
+                  size="small"
+                  @click="deleteNewColumn(index, 'online_service')"
+                >
+                  删除
+                </ha-button>
+              </div>
+
+              <div class="diy-form-grid">
+                <div class="mini-form-item">
+                  <label>客服名称</label>
+                  <ha-input
+                    v-model="item.customer_name"
+                    placeholder="请输入客服名称"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item">
+                  <label>头像地址</label>
+                  <ha-input
+                    v-model="item.img_headPortrait"
+                    :title="item.img_headPortrait"
+                    placeholder="请输入头像 URL"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item">
+                  <label>上班说明</label>
+                  <ha-input
+                    v-model="item.online_time"
+                    placeholder="例如：工作日在线"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item">
+                  <label>上班时间</label>
+                  <ha-input
+                    v-model="item.online_time_number"
+                    placeholder="例如：09:00-18:00"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item">
+                  <label>休息时间</label>
+                  <ha-input
+                    v-model="item.rest_time"
+                    placeholder="例如：周六、周日"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item mini-form-full">
+                  <label>跳转链接</label>
+                  <ha-input
+                    v-model="item.link"
+                    :title="item.link"
+                    placeholder="请输入客服链接"
+                  ></ha-input>
+                </div>
+
+                <div class="mini-form-item mini-form-full switch-item">
+                  <label>新窗口打开</label>
+                  <ha-switch
+                    :value="Number(item.is_new_page) === 1"
+                    @change="item.is_new_page = $event ? 1 : 0"
+                  ></ha-switch>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div v-else class="diy-empty">
+            暂无在线客服，点击右上角按钮添加。
+          </div>
+        </section>
+      </div>
+
+      <template #footer>
+        <div class="diy-footer">
+          <ha-button
+            theme="default"
+            variant="outline"
+            @click="showSecondDialog = false"
+          >
+            取消
+          </ha-button>
+
+          <ha-button
+            theme="primary"
+            @click="saveDIY"
+          >
+            应用到当前浮窗
+          </ha-button>
+        </div>
+      </template>
+    </ha-dialog>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/hx_help.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/site_content_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/lateral_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/legacy_help.js?v=controls-1219-10" data-page="lateral"></script>

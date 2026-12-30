@@ -1,0 +1,14 @@
+{
+  "name": "huixin-admin",
+  "private": true,
+  "scripts": {
+    "build:arco": "node build-arco.cjs"
+  },
+  "dependencies": {
+    "@arco-design/web-vue": "2.57.0",
+    "vue": "3.5.25"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

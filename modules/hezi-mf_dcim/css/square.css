@@ -1,0 +1,30 @@
+/* Apply straight edges across module content and detached Element overlays. */
+@layer hezi-square {
+  :where(
+    [data-hezi-module="mf_dcim"]:not(body),
+    [data-hezi-module-overlay="mf_dcim"]:not(body),
+    body.hezi-migrated:has(:is(#cloudList, #product_detail_cloud)[data-hezi-module="mf_dcim"])
+      > :is(
+        .v-modal, .el-dialog__wrapper, .el-message-box__wrapper, .el-drawer__wrapper, .el-image-viewer__wrapper,
+        .viewer-container.viewer-fixed, .product-upgrade-mask, .el-popover, .el-select-dropdown,
+        .el-dropdown-menu, .el-tooltip__popper, .el-picker-panel, .el-cascader__dropdown, .el-message, .el-notification
+      )
+  ) {
+    &,
+    & :not(:where(
+      .hezi-status-dot, .dot, .help, .hezi-spec-icon, .hezi-heading-icon, .hezi-card-heading > i,
+      .el-radio__inner, .el-avatar--circle, .el-badge__content.is-dot
+    )),
+    &::before,
+    &::after,
+    & :not(:where(.host-status, .hezi-spec-card, .select-item-info, .el-table__cell.required > div))::before,
+    & :not(:where(.el-radio__inner, .select-item-info))::after {
+      border-radius: 0 !important;
+    }
+
+    &::-webkit-scrollbar-thumb,
+    & ::-webkit-scrollbar-thumb {
+      border-radius: 0 !important;
+    }
+  }
+}

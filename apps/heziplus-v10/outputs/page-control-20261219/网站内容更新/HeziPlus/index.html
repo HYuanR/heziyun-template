@@ -1,0 +1,27 @@
+  {include file="header"}
+  <!-- {:hui_statistics_web('index')} -->
+  <script type="module">import "/web/HeziPlus/assets/js/-zHy7OZl.js";</script>
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BMGoMVun.js">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/grPPc7QU.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BxAuA2W4.css">
+</head>
+
+<body>
+
+  <div id="app"></div>
+  <noscript>{$data.seo_content|default=''|raw}</noscript>
+
+  {php}
+    $homeBanners = [];
+    foreach ($data['banner'] ?? [] as $banner) {
+        $slide = [];
+        foreach (['id', 'img', 'title', 'details', 'url', 'time', 'small'] as $field) {
+            $slide[$field] = (string) ($banner[$field] ?? '');
+        }
+        $homeBanners[] = $slide;
+    }
+    $homeBannerPayload = json_encode($homeBanners, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?: '[]';
+  {/php}
+  <script id="hezi-home-banners" type="application/json">{$homeBannerPayload|raw}</script>
+
+  {include file="footer"}

@@ -1,0 +1,82 @@
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/site_content_new.css?v=controls-1219-10">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/theme_new.css?v=globe-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+
+<div id="content" data-huixin-admin class="document theme theme-page" v-cloak>
+  <ha-content class="theme-content">
+    <header class="theme-toolbar">
+      <div class="theme-heading huixin-page-heading">
+        <ha-home-back></ha-home-back>
+        <h1>模板主题管理</h1>
+      </div>
+      <span v-if="!loading && sections.length" class="theme-save-status" :class="{ 'is-dirty': hasUnsavedChanges }" role="status">
+        {{ saving || memberSaving ? '正在保存' : hasUnsavedChanges ? '有未保存的修改' : '已保存' }}
+      </span>
+    </header>
+
+    <div v-if="showSavedMessage" class="theme-save-popup" aria-hidden="true">
+      <ha-message theme="success" placement="top" :duration="2000" @duration-end="showSavedMessage = false">已自动保存</ha-message>
+    </div>
+    <ha-dialog class="huixin-admin-dialog" :visible="!!saveError" header="自动保存失败" theme="warning" width="min(420px, calc(100vw - 32px))"
+      confirm-btn="重新保存" cancel-btn="撤销修改" :close-btn="false"
+      :close-on-overlay-click="false" :close-on-esc-keydown="false"
+      @confirm="saveTheme" @cancel="restoreSavedTheme">
+      {{ saveError }}
+    </ha-dialog>
+
+    <ha-loading :loading="loading" text="正在读取主题…">
+      <div>
+        <div v-if="sections.length" class="theme-groups">
+          <section v-for="group in sectionGroups" :key="group.area" class="theme-section" :data-area="group.area">
+            <h2>{{ group.name }}</h2>
+            <div v-for="item in group.items" :key="item.key" class="theme-row">
+              <div class="theme-row-heading">
+                <span :id="'theme-name-' + item.key" :title="item.description" class="theme-row-title">{{ item.name }}</span>
+                <a v-if="item.id === 8" class="theme-node-link" href="map_new.htm" target="_blank" rel="noopener">编辑节点</a>
+                <span aria-hidden="true" class="theme-current" :class="{ 'is-off': !item.member && !item.itemin, 'is-violet': item.member ? item.itemin === 1 : item.itemin > 1 }">
+                  {{ item.member ? (memberError ? '读取失败' : memberLoading ? '读取中' : '主题 ' + (item.itemin + 1)) : item.itemin ? '风格 ' + item.itemin : '已关闭' }}
+                </span>
+              </div>
+              <ha-button v-if="item.member && memberError" variant="outline" @click="loadMember">重新读取</ha-button>
+              <div v-else class="theme-slider"
+                :class="{ 'is-off': !item.member && !item.itemin && !(drag && drag.key === item.key && drag.moved), 'is-violet': item.member ? item.itemin === 1 : item.itemin > 1, 'is-busy': loading, 'is-pressed': drag && drag.key === item.key, 'is-dragging': drag && drag.key === item.key && drag.moved }"
+                :style="{ '--theme-stops': item.maxStyles + 1, '--theme-shine-delay': -(item.id % 5) * .57 + 's' }"
+                v-theme-motion="sliderMotion(item)">
+                <span class="theme-slider-rail" aria-hidden="true">
+                  <span class="theme-slider-fill">
+                    <span class="theme-slider-stars"></span>
+                    <span class="theme-slider-sheen"></span>
+                  </span>
+                </span>
+                <ha-radio-group class="theme-slider-options" :slider="false" :value="item.itemin" variant="outline" :name="'theme-' + item.key"
+                  :disabled="loading || (item.member && (memberLoading || memberSaving))" :aria-labelledby="'theme-name-' + item.key"
+                  @change="selectStyle(item, $event)">
+                  <ha-radio-button :value="0">{{ item.member ? '主题 1' : '关闭' }}</ha-radio-button>
+                  <ha-radio-button v-for="styleIndex in item.maxStyles" :key="styleIndex" :value="styleIndex">
+                    {{ item.member ? '主题 2' : item.id === 8 ? (styleIndex === 1 ? '平面地图' : '3D 地球') : '风格' + styleIndex }}
+                  </ha-radio-button>
+                </ha-radio-group>
+                <span class="theme-slider-thumb" aria-hidden="true"></span>
+                <span v-if="pointerDrag && !loading && !(item.member && (memberLoading || memberSaving))" class="theme-slider-gesture" aria-hidden="true"
+                  @pointerdown="startSliderDrag($event, item)" @pointermove="moveSliderDrag($event)"
+                  @pointerup="endSliderDrag($event, item, true)" @pointercancel="endSliderDrag($event, item, false)"
+                  @lostpointercapture="endSliderDrag($event, item, false)"></span>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div v-else-if="!loading" class="theme-empty">
+          <p>{{ loadError || '未能加载首页风格配置' }}</p>
+          <ha-button variant="outline" @click="reloadTheme">重新加载</ha-button>
+        </div>
+      </div>
+    </ha-loading>
+  </ha-content>
+</div>
+
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/hx_help.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/theme_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/legacy_help.js?v=controls-1219-10" data-page="theme"></script>

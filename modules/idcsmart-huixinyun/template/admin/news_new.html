@@ -1,0 +1,137 @@
+<!-- =======样式区域======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/news_new.css?v=arco-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=home-back-2">
+<!-- =======内容区域======= -->
+<div id="content" data-huixin-admin class="document newscreat news-list-page" v-cloak>
+    <ha-content class="seo-content">
+        <div class="news-list-heading">
+          <div class="huixin-page-heading">
+            <ha-home-back></ha-home-back>
+            <div class="title">新闻管理</div>
+          </div>
+          <div class="news-list-actions">
+              <ha-button @click="typeVisibles">新闻分类</ha-button>
+              <ha-button @click="openVisible">添加标签</ha-button>
+              <ha-button @click="AddNews">添加新闻</ha-button>
+          </div>
+        </div>
+        <div class="headers">
+            <ha-table
+              row-key="id"
+              :columns="columns"
+              drag-sort="row"
+              :data="newsData"
+              @drag-sort="onDragSort"
+              :loading="tableLoading"
+              lazy-load
+            >
+            <template #img="slotProps">
+              <img class="preview_img" :src="slotProps.row.img" alt="">
+            </template>
+            <template #op="slotProps">
+              <div class="Hui-hover" style="display:flex;gap: 10px;">
+                <ha-button theme="primary" variant="text" size="small" @click="jumpAddNews(slotProps.row.id)">编辑</ha-button>
+                <ha-popconfirm content="确认删除吗" @confirm="deleteNewss(slotProps.row.id)">
+                  <ha-button theme="danger" variant="text" size="small">删除</ha-button>
+                </ha-popconfirm>
+              </div>
+              
+            </template>
+            </ha-table>
+            
+        </div><br/>
+        <div><ha-pagination :total="pagination" :current="pages" :page-size="pageSize" @change="page"></ha-pagination></div>
+        <!-- <div class="keyword">
+            <input type="file" id="upload" accept="image/*" ref="upImg" @change="uploadImg"/>
+        </div> -->
+        <!-- <img :src="data.img" alt="" class="imggg"> -->
+
+        <!-- <p class="tips">Tips：带*号全部为必填项</p> -->
+        <!-- <template>
+            <ha-button @click="submitBlock">确定</ha-button>&nbsp;
+            <ha-button theme="default" variant="outline" @click="close">取消</ha-button>
+        </template> -->
+    </ha-content>
+    <ha-dialog class="huixin-admin-dialog" v-model:visible="visible" header="新闻标签" width="500px" :footer="false">
+      <div>
+        <ha-table
+          row-key="id"
+          :data="newsLabelList"
+          :columns="columns2"
+        > 
+           <template #op="slotProps">
+                <div style="display:flex;">
+                    <ha-button v-if="!slotProps.row.isEditor" theme="primary" variant="text" size="small" @click="setIsEditorLabel(slotProps.row.id)">编辑</ha-button>
+                    <ha-button v-else theme="primary" variant="text" size="small" @click="updateNewsLabel(slotProps.row)">保存</ha-button>
+                    <ha-popconfirm content="确认删除吗" @confirm="delShopTypes(slotProps.row.id)">
+                      <ha-button theme="danger" variant="text" size="small">删除</ha-button>
+                    </ha-popconfirm>
+                </div>
+           </template>
+
+           <template #title="slotProps">
+                <div v-if="slotProps.row.isEditor"><ha-input v-model="slotProps.row.title"></ha-input></div>
+                <div v-else>{{ slotProps.row.title }}</div>
+           </template>
+
+           <template #bgcolor="slotProps">
+            <div v-if="slotProps.row.isEditor"><ha-input v-model="slotProps.row.bgColor"></ha-input></div>
+            <div v-else>{{ slotProps.row.bgColor }}</div>
+           </template>
+
+           <template #fontcolor="slotProps">
+            <div v-if="slotProps.row.isEditor"><ha-input v-model="slotProps.row.fontColor"></ha-input></div>
+            <div v-else>{{ slotProps.row.fontColor }}</div>
+           </template>
+          
+        </ha-table>
+      </div>
+      <div>
+        <ha-pagination :total="labelCount" :page-size="labelPageSize" :current="labelPages" @change="labelPage"></ha-pagination>
+      </div>
+      <div style="display:flex;justify-content: flex-end;">
+        <ha-button theme="default" variant="outline" @click="addNewsLabelRow">添加标签</ha-button>&nbsp;
+        <ha-button @click="visible = false">确定</ha-button>
+      </div>
+    </ha-dialog>
+
+    <ha-dialog class="huixin-admin-dialog" v-model:visible="typeVisible" header="新闻分类" :footer="false">
+      <div>
+        <ha-table
+          row-key="id"
+          :data="typeShopList"
+          :columns="columns1"
+        > 
+           <template #op="slotProps">
+                <div style="display:flex;">
+                    <ha-button v-if="!slotProps.row.isEditor" theme="primary" variant="text" size="small" @click="setIsEditorFalse(slotProps.row.id)">编辑</ha-button>
+                    <ha-button v-else theme="primary" variant="text" size="small" @click="updateShopType(slotProps.row)">保存</ha-button>
+                    <ha-popconfirm content="确认删除吗" @confirm="delShopTypess(slotProps.row.id)">
+                      <ha-button theme="danger" variant="text" size="small">删除</ha-button>
+                    </ha-popconfirm>
+                </div>
+           </template>
+
+           <template #title="slotProps">
+                <div v-if="slotProps.row.isEditor"><ha-input v-model="slotProps.row.title"></ha-input></div>
+                <div v-else>{{ slotProps.row.title }}</div>
+           </template>
+        </ha-table>
+      </div>
+      <div>
+        <ha-pagination :total="count" :page-size="typePageSize" :current="typePages" @change="typePage"></ha-pagination>
+      </div>
+      <div style="display:flex;justify-content: flex-end;">
+        <ha-button theme="default" variant="outline" @click="addNewRow">添加分类</ha-button>
+        <ha-button @click="typeVisibles">确定</ha-button>
+      </div>
+    </ha-dialog>
+</div>
+
+
+<!-- =======js区域======= -->
+
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/news_new.js?v=arco-desc-1"></script>

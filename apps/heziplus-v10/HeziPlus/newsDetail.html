@@ -1,0 +1,28 @@
+  {php}
+  if (class_exists(\template\HeziPlus\controller\Seo::class)) {
+      $data = \template\HeziPlus\controller\Seo::articleTemplate($data ?? []);
+  }
+  {/php}
+  {include file="$header_path"}
+  
+  <!-- {:hui_statistics_web('newsDetail')} -->
+  <script type="module" crossorigin src="/web/HeziPlus/assets/js/CPJaT2Rk.js"></script>
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Dl3QEH9R.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/B51q7XRY.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CEI608n1.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/C5S-F9K5.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/CjQhxpb8.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/PFCbQJBc.js">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/Cn7yBiOR.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/_KNCGGlj.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/DJ09e1LN.css">
+</head>
+
+<body>
+  
+  <div id="app">{$data.seo_content|default=''|raw}</div>
+  {if condition="!empty($data['seo_payload'])"}
+  <script id="hezi-seo-news" type="application/json">{$data.seo_payload|raw}</script>
+  {/if}
+
+  {include file="$footer_path"}

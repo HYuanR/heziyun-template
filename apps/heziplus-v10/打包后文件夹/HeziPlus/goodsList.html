@@ -1,0 +1,7 @@
+  {include file="header"}
+  <script type="module" crossorigin src="/web/HeziPlus/assets/js/goodsList.js"></script>
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/goodsList.css">
+</head>
+<body>
+  <div id="app" data-home-theme="{:function_exists('hui_set_theme') && in_array(hui_set_theme('client_url'), [0, '0'], true) ? '0' : '1'}">{$data.seo_content|default=''|raw}</div>
+  {include file="footer"}

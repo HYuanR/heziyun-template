@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="hezi-cart-url" content="{:hui_set_theme('cart_url')}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {php}
+  $seoTitle = ($data['seo']['title'] ?? $data['title'] ?? '') ?: '新闻与公告';
+  $seoDescription = $data['seo']['description'] ?? $data['description'] ?? '';
+  {/php}
+  <title>{$seoTitle}</title>
+  <meta name="description" content="{$seoDescription}">
+  <meta name="robots" content="{$data.seo.robots|default='index, follow'}">
+  {if condition="!empty($data['seo']['canonical'])"}
+  <link rel="canonical" href="{$data.seo.canonical}">
+  <meta property="og:url" content="{$data.seo.canonical}">
+  {/if}
+  <meta property="og:type" content="{$data.seo.type|default='website'}">
+  <meta property="og:title" content="{$seoTitle}">
+  <meta property="og:description" content="{$seoDescription}">
+  <meta property="og:site_name" content="{$data.footer.webname|default=''}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{$seoTitle}">
+  <meta name="twitter:description" content="{$seoDescription}">
+  {if condition="!empty($data['seo']['image'])"}
+  <meta property="og:image" content="{$data.seo.image}">
+  <meta name="twitter:image" content="{$data.seo.image}">
+  {/if}
+  {if condition="!empty($data['seo']['json_ld'])"}
+  <script type="application/ld+json">{$data.seo.json_ld|raw}</script>
+  {/if}
+  <!--  全局添加代码  -->
+  {$data.globalcode.statistics_code|raw}
+
+  <!-- {:hui_statistics_web('new_Smell')} -->
+
+   <script type="module" crossorigin src="/web/HeziPlus/assets/js/CWN4gz6X.js"></script>
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DLziUiQs.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BlXl7OSt.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/kdsfJmNY.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/bQUe9efp.js">
+    <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DXuwTXAu.js">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/wdj9nfCl.css">
+    <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/CbkTwv5B.css">
+
+  <script type="module" crossorigin src="/web/HeziPlus/assets/js/De8iYl3W.js"></script>
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DLziUiQs.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BlXl7OSt.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/kdsfJmNY.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Cg0GBu2v.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/Caq4i6dh.js">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/wdj9nfCl.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/DZDjmJ9n.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/C8cY7_IN.css">
+</head>
+
+<body>
+  <div id="header"></div>
+
+  <div id="app">{$data.seo_content|default=''|raw}</div>
+  {if condition="!empty($data['seo_payload'])"}
+  <script id="hezi-seo-news" type="application/json">{$data.seo_payload|raw}</script>
+  {/if}
+
+  {include file="footer"}

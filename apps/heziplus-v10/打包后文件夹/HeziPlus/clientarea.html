@@ -1,0 +1,24 @@
+{php}if (input('get.view') === 'cart'):{/php}
+  {include file="header"}
+{php}else:{/php}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="hezi-cart-url" content="{:hui_set_theme('cart_url')}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会员中心</title>
+{php}endif;{/php}
+  <meta name="robots" content="noindex, follow">
+  <script type="module" crossorigin src="/web/HeziPlus/assets/js/clientarea.js"></script>
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/clientarea.css">
+</head>
+<body>
+  <div id="addons_js" addons_js='{:json_encode($addons, 15)}' data-guest-pages='{$data.guest_pages_json|raw}' data-home-theme="{:function_exists('hui_set_theme') && in_array(hui_set_theme('client_url'), [0, '0'], true) ? '0' : '1'}"></div>
+  <div id="app"></div>
+{php}if (input('get.view') === 'cart'):{/php}
+  {include file="footer"}
+{php}else:{/php}
+</body>
+</html>
+{php}endif;{/php}

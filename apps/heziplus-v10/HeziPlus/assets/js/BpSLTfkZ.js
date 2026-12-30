@@ -1,0 +1,1 @@
+import{r as e,ad as t}from"./CBF1TxRe.js";const n=e(!1);let a,o=0;const d=()=>{n.value=a.matches};function i(){return"undefined"==typeof window?e(!1):(1===++o&&(a=window.matchMedia("(max-width: 768px)"),d(),a.addListener(d)),t(()=>{--o||a.removeListener(d)}),n)}export{i as u};

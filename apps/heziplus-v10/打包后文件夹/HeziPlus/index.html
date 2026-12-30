@@ -1,0 +1,30 @@
+  {include file="header"}
+  <!-- {:hui_statistics_web('index')} -->
+  <script type="module" crossorigin src="/web/HeziPlus/assets/js/C9apPReW.js"></script>
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DLziUiQs.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/BlXl7OSt.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/DXuwTXAu.js">
+  <link rel="modulepreload" crossorigin href="/web/HeziPlus/assets/js/4tdTl3ii.js">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/wdj9nfCl.css">
+  <link rel="stylesheet" crossorigin href="/web/HeziPlus/assets/css/BeJSjT8V.css">
+</head>
+
+<body>
+
+  <div id="app"></div>
+  <noscript>{$data.seo_content|default=''|raw}</noscript>
+
+  {php}
+    $homeBanners = [];
+    foreach ($data['banner'] ?? [] as $banner) {
+        $slide = [];
+        foreach (['id', 'img', 'title', 'details', 'url', 'time', 'small'] as $field) {
+            $slide[$field] = (string) ($banner[$field] ?? '');
+        }
+        $homeBanners[] = $slide;
+    }
+    $homeBannerPayload = json_encode($homeBanners, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?: '[]';
+  {/php}
+  <script id="hezi-home-banners" type="application/json">{$homeBannerPayload|raw}</script>
+
+  {include file="footer"}

@@ -1,0 +1,565 @@
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/site_content_new.css?v=layout-1220-1">
+<!-- ======= 样式区域 ======= -->
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.css?v=1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/shop_new.css?v=arco-1">
+<link rel="stylesheet" href="/plugins/addon/idcsmart_huixinyun/template/admin/css/admin_ui_new.css?v=layout-1220-1">
+
+<!-- ======= 内容区域 ======= -->
+<div id="content" data-huixin-admin class="huixin-module-page document newscreat" v-cloak>
+  <ha-content class="shop-content">
+
+    <!-- 商品列表 -->
+    <section class="content-panel">
+      <div class="panel-toolbar">
+        <div class="huixin-page-heading">
+          <ha-home-back></ha-home-back>
+          <div>
+            <div class="panel-title">推荐产品列表</div>
+            <div class="panel-subtitle">
+              支持分页管理和拖动排序，排序完成后会重新读取服务端最新数据。
+            </div>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <hx-config section="homeGoods" label="栏目标题" mode="modal" page="shop" only="title,subtitle" ref="hxPage"></hx-config>
+          <ha-button
+            theme="default"
+            variant="outline"
+            @click="openTypeVisible"
+          >
+            产品分类
+          </ha-button>
+  
+          <ha-button
+            theme="primary"
+            @click="openVisible"
+          >
+            添加商品
+          </ha-button>
+        </div>
+      </div>
+
+      <div class="sort-notice">
+        <span class="sort-notice-label">排序说明</span>
+        <span>
+          拖动只会改变推荐产品本身的展示顺序，不会改变所属分类、产品配置和其他内容。
+        </span>
+      </div>
+
+      <div class="table-shell">
+        <ha-table
+          :key="'shop-table-' + shopTableKey"
+          row-key="id"
+          :columns="columns"
+          :data="shopData"
+          drag-sort="row-handler"
+          :loading="shopLoading"
+          lazy-load
+          @drag-sort="onDragSort"
+        >
+          <template #drag-col>
+            <span class="drag-handle" title="按住拖动排序">⋮⋮</span>
+          </template>
+
+          <template #title="slotProps">
+            <div class="product-title-cell">
+              <div class="product-title">{{ slotProps.row.title || '-' }}</div>
+              <div v-if="slotProps.row.tips" class="product-subtitle">
+                {{ slotProps.row.tips }}
+              </div>
+            </div>
+          </template>
+
+          <template #configuration="slotProps">
+            <div class="configuration-list">
+              <span class="configuration-item">
+                CPU {{ displayValue(slotProps.row.cpu, '核') }}
+              </span>
+              <span class="configuration-item">
+                内存 {{ displayValue(slotProps.row.ram, 'GB') }}
+              </span>
+              <span class="configuration-item">
+                带宽 {{ displayValue(slotProps.row.internet, 'MB') }}
+              </span>
+              <span class="configuration-item">
+                防御 {{ displayValue(slotProps.row.defense, 'GB') }}
+              </span>
+            </div>
+          </template>
+
+          <template #money="slotProps">
+            <div class="price-cell">
+              <span class="price-symbol">¥</span>
+              <span class="price-value">{{ formatMoney(slotProps.row.money) }}</span>
+            </div>
+            <div v-if="slotProps.row.discount" class="discount-text">
+              折扣：{{ slotProps.row.discount }}
+            </div>
+          </template>
+
+          <template #typeid="slotProps">
+            <span class="category-tag">
+              {{ getCategoryName(slotProps.row) }}
+            </span>
+          </template>
+
+          <template #status="slotProps">
+            <div class="status-list">
+              <span
+                class="status-tag"
+                :class="{ active: Number(slotProps.row.isRecommend) === 1 }"
+              >
+                {{ Number(slotProps.row.isRecommend) === 1 ? '已推荐' : '未推荐' }}
+              </span>
+
+              <span
+                class="status-tag activity"
+                :class="{ active: Number(slotProps.row.isActivity) === 1 }"
+              >
+                {{ Number(slotProps.row.isActivity) === 1 ? '活动页显示' : '活动页隐藏' }}
+              </span>
+            </div>
+          </template>
+
+          <template #url="slotProps">
+            <a
+              v-if="slotProps.row.url"
+              class="link-cell"
+              :href="slotProps.row.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :title="slotProps.row.url"
+            >
+              {{ slotProps.row.url }}
+            </a>
+            <span v-else class="empty-text">未设置</span>
+          </template>
+
+          <template #op="slotProps">
+            <div class="table-actions">
+              <ha-button
+                theme="primary"
+                variant="text"
+                size="small"
+                @click="details(slotProps.row.id)"
+              >
+                编辑
+              </ha-button>
+
+              <ha-popconfirm
+                content="删除后无法恢复，确认删除吗？"
+                @confirm="delShops(slotProps.row.id)"
+              >
+                <ha-button
+                  theme="danger"
+                  variant="text"
+                  size="small"
+                  :loading="Boolean(deletingShopIds[slotProps.row.id])"
+                >
+                  删除
+                </ha-button>
+              </ha-popconfirm>
+            </div>
+          </template>
+
+          <template #empty>
+            <div class="empty-state">
+              <div class="empty-title">暂无推荐产品</div>
+              <div class="empty-description">
+                点击“添加商品”创建第一条推荐产品。
+              </div>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+
+      <div class="table-footer">
+        <ha-pagination
+          :current="pages"
+          :total="pagination"
+          :page-size="pageSize"
+          :page-size-options="[5, 10, 20, 50]"
+          show-jumper
+          show-page-size
+          @change="page"
+        ></ha-pagination>
+      </div>
+    </section>
+
+    <!-- 添加 / 编辑商品弹窗 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="visible"
+      :header="shopDialogTitle"
+      width="760px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="closeVisible"
+    >
+      <ha-loading :loading="editShopLoading"></ha-loading>
+
+      <div class="dialog-intro">
+        请填写产品基础信息和配置参数。输入框不设置 maxlength，不限制输入字符类型。
+      </div>
+
+      <div class="form-grid">
+        <div class="form-item form-item-full">
+          <label class="form-label is-required">产品标题</label>
+          <div class="form-control">
+            <ha-input
+              v-model.trim="editShop.title"
+              placeholder="例如：轻量云服务器"
+            ></ha-input>
+          </div>
+        </div>
+
+        <div class="form-item form-item-full">
+          <label class="form-label">产品提示</label>
+          <div class="form-control">
+            <ha-textarea
+              v-model.trim="editShop.tips"
+              :autosize="{ minRows: 2, maxRows: 4 }"
+              placeholder="请输入产品副标题或简短说明"
+            ></ha-textarea>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">CPU</label>
+          <div class="form-control">
+            <ha-input-adornment append="核">
+              <ha-input
+                v-model="editShop.cpu"
+                placeholder="请输入 CPU 大小"
+              ></ha-input>
+            </ha-input-adornment>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">内存</label>
+          <div class="form-control">
+            <ha-input-adornment append="GB">
+              <ha-input
+                v-model="editShop.ram"
+                placeholder="请输入内存大小"
+              ></ha-input>
+            </ha-input-adornment>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">带宽</label>
+          <div class="form-control">
+            <ha-input-adornment append="MB">
+              <ha-input
+                v-model="editShop.internet"
+                placeholder="请输入带宽大小"
+              ></ha-input>
+            </ha-input-adornment>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">防御</label>
+          <div class="form-control">
+            <ha-input-adornment append="GB">
+              <ha-input
+                v-model="editShop.defense"
+                placeholder="请输入防御大小"
+              ></ha-input>
+            </ha-input-adornment>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">系统盘</label>
+          <div class="form-control">
+            <ha-input-adornment append="GB">
+              <ha-input
+                v-model="editShop.rom"
+                placeholder="请输入系统盘大小"
+              ></ha-input>
+            </ha-input-adornment>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">数据盘</label>
+          <div class="form-control">
+            <ha-input-adornment append="GB">
+              <ha-input
+                v-model="editShop.data_rom"
+                placeholder="请输入数据盘大小"
+              ></ha-input>
+            </ha-input-adornment>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">产品金额</label>
+          <div class="form-control">
+            <ha-input-adornment append="元">
+              <ha-input
+                v-model="editShop.money"
+                placeholder="请输入产品金额"
+              ></ha-input>
+            </ha-input-adornment>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">折扣比例</label>
+          <div class="form-control">
+            <ha-input
+              v-model.trim="editShop.discount"
+              placeholder="例如：8.8折"
+            ></ha-input>
+          </div>
+        </div>
+
+        <div class="form-item form-item-full">
+          <label class="form-label">跳转地址</label>
+          <div class="form-control">
+            <ha-input
+              v-model.trim="editShop.url"
+              placeholder="站内地址如 /product，或完整 https:// 地址"
+            ></ha-input>
+            <div class="form-help">不需要跳转时可填写“/”或留空。</div>
+          </div>
+        </div>
+
+        <!--<div class="form-item">-->
+        <!--  <label class="form-label">显示在活动页</label>-->
+        <!--  <div class="form-control">-->
+        <!--    <ha-radio-group-->
+        <!--      v-model="editShop.isActivity"-->
+        <!--      variant="primary-filled"-->
+        <!--    >-->
+        <!--      <ha-radio-button :value="1">是</ha-radio-button>-->
+        <!--      <ha-radio-button :value="2">否</ha-radio-button>-->
+        <!--    </ha-radio-group>-->
+        <!--  </div>-->
+        <!--</div>-->
+
+        <!--<div class="form-item">-->
+        <!--  <label class="form-label">是否推荐</label>-->
+        <!--  <div class="form-control">-->
+        <!--    <ha-radio-group-->
+        <!--      v-model="editShop.isRecommend"-->
+        <!--      variant="primary-filled"-->
+        <!--    >-->
+        <!--      <ha-radio-button :value="1">是</ha-radio-button>-->
+        <!--      <ha-radio-button :value="0">否</ha-radio-button>-->
+        <!--    </ha-radio-group>-->
+        <!--  </div>-->
+        <!--</div>-->
+
+        <div class="form-item form-item-full">
+          <label class="form-label is-required">所属分类</label>
+          <div class="form-control">
+            <ha-tree-select
+              v-model="editShop.typeid"
+              :data="selectType"
+              placeholder="请选择产品分类"
+            ></ha-tree-select>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <ha-button
+          theme="default"
+          variant="outline"
+          :disabled="confirmLoading"
+          @click="visible = false"
+        >
+          取消
+        </ha-button>
+
+        <ha-button
+          theme="primary"
+          :loading="confirmLoading"
+          @click="addShops"
+        >
+          {{ editShop.id ? '保存修改' : '确认添加' }}
+        </ha-button>
+      </div>
+    </ha-dialog>
+
+    <!-- 产品分类弹窗 -->
+    <ha-dialog class="huixin-admin-dialog"
+      v-model:visible="typeVisible"
+      header="产品分类管理"
+      width="760px"
+      :footer="false"
+      :close-on-overlay-click="false"
+      @close="closeTypeVisible"
+    >
+      <div class="dialog-intro">
+        分类用于组织推荐产品。支持新增、编辑分类名称、上传分类图标和拖动排序。
+      </div>
+
+      <div class="sort-notice type-sort-notice">
+        <span class="sort-notice-label">注意</span>
+        <span>
+          调整排序只会改变产品分类本身的显示顺序，分类旗下产品的顺序和所属关系保持不变。
+        </span>
+      </div>
+
+      <div class="type-toolbar">
+        <span class="type-count">共 {{ count }} 个分类</span>
+
+        <ha-button
+          theme="default"
+          variant="outline"
+          size="small"
+          @click="addNewRow"
+        >
+          添加分类
+        </ha-button>
+      </div>
+
+      <div class="type-table-shell">
+        <ha-table
+          :key="'type-table-' + typeTableKey"
+          row-key="id"
+          :data="typeShopList"
+          :columns="columns1"
+          drag-sort="row-handler"
+          :loading="typeLoading"
+          lazy-load
+          @drag-sort="onDragSort2"
+        >
+          <template #drag-col>
+            <span class="drag-handle" title="按住拖动排序">⋮⋮</span>
+          </template>
+
+          <template #title="slotProps">
+            <ha-input
+              v-if="slotProps.row.isEditor"
+              v-model.trim="slotProps.row.title"
+              placeholder="请输入分类名称"
+            ></ha-input>
+
+            <span v-else class="type-title">
+              {{ slotProps.row.title || '-' }}
+            </span>
+          </template>
+
+          <template #img="slotProps">
+            <div v-if="slotProps.row.isEditor" class="type-upload">
+              <ha-upload
+                theme="custom"
+                :before-upload="beforeUpload"
+                :action="uploadUrl"
+                :headers="uploadHeaders"
+                :multiple="false"
+                :max="1"
+                accept="image/*"
+                @success="uploadSuccess($event, slotProps.row)"
+                @fail="uploadFail"
+              >
+                <ha-button theme="default" variant="outline" size="small">
+                  上传图标
+                </ha-button>
+              </ha-upload>
+
+              <img
+                v-if="slotProps.row.img"
+                class="type-image-preview"
+                :src="slotProps.row.img"
+                alt="分类图标"
+              >
+            </div>
+
+            <div v-else class="type-image">
+              <img
+                v-if="slotProps.row.img"
+                :src="slotProps.row.img"
+                alt="分类图标"
+              >
+              <span v-else>无图标</span>
+            </div>
+          </template>
+
+          <template #op="slotProps">
+            <div class="table-actions">
+              <template v-if="slotProps.row.isEditor">
+                <ha-button
+                  theme="primary"
+                  variant="text"
+                  size="small"
+                  :loading="Boolean(savingTypeRows[getTypeRowKey(slotProps.row)])"
+                  @click="updateShopType(slotProps.row)"
+                >
+                  保存
+                </ha-button>
+
+                <ha-button
+                  theme="default"
+                  variant="text"
+                  size="small"
+                  @click="cancelTypeEdit(slotProps.row)"
+                >
+                  取消
+                </ha-button>
+              </template>
+
+              <ha-button
+                v-else
+                theme="primary"
+                variant="text"
+                size="small"
+                @click="setIsEditorFalse(slotProps.row)"
+              >
+                编辑
+              </ha-button>
+
+              <ha-popconfirm
+                v-if="slotProps.row.id"
+                content="删除分类不会自动删除旗下产品，确认删除吗？"
+                @confirm="delShopTypes(slotProps.row.id)"
+              >
+                <ha-button
+                  theme="danger"
+                  variant="text"
+                  size="small"
+                  :loading="Boolean(deletingTypeIds[slotProps.row.id])"
+                >
+                  删除
+                </ha-button>
+              </ha-popconfirm>
+            </div>
+          </template>
+        </ha-table>
+      </div>
+
+      <div class="type-footer">
+        <ha-pagination
+          :current="typePages"
+          :total="count"
+          :page-size="typePageSize"
+          :page-size-options="[5, 10, 20]"
+          show-page-size
+          @change="typePage"
+        ></ha-pagination>
+
+        <ha-button
+          theme="primary"
+          @click="typeVisible = false"
+        >
+          完成
+        </ha-button>
+      </div>
+    </ha-dialog>
+  </ha-content>
+</div>
+
+<!-- API 必须先于业务脚本加载 -->
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/assets/arco/admin.js?v=home-back-1"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/api/api_new.js"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/hx_help.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/site_content_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/shop_new.js?v=controls-1219-10"></script>
+<script src="/plugins/addon/idcsmart_huixinyun/template/admin/js/legacy_help.js?v=controls-1219-10" data-page="shop"></script>

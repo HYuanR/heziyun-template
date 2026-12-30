@@ -1,0 +1,11 @@
+{
+  "profile": "product-admin",
+  "sourceRoots": ["src/views/commerce", "src/views/goods", "src/views/shoppingCar", "src/views/settlement"],
+  "locale": "zh-CN",
+  "canonicalMap": "UX-CONTRACT.md",
+  "requiredCapabilities": ["Table Selection", "Select/Listbox", "Form", "Scrollbar", "Toast", "CRUD"],
+  "ownership": {"Table Selection": "authored", "Select/Listbox": "authored", "Form": "authored", "Scrollbar": "authored", "Toast": "authored", "CRUD": "authored"},
+  "requiredCommands": ["unit", "e2e"],
+  "commands": {"unit": "node src/views/settlement/tests/verify.mjs", "e2e": "node src/views/commerce/tests/verify.mjs"},
+  "evidence": {"crudFullFlow": "src/views/commerce/tests/verify.mjs", "failurePaths": "src/views/settlement/tests/verify.mjs"}
+}

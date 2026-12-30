@@ -1,0 +1,127 @@
+<div class="sale-tag">
+    <span class="sale-tag__badge">年中大促</span>
+
+    <span class="sale-tag__content">
+        <span class="sale-tag__label">模板活动价</span>
+
+        <strong class="sale-tag__price">
+            <small>¥</small>666
+        </strong>
+
+        <span class="sale-tag__original">原价 ¥800</span>
+
+        <span class="sale-tag__divider"></span>
+
+        <span class="sale-tag__tip">限时优惠</span>
+    </span>
+</div>
+
+<style>
+    .sale-tag {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        min-height: 40px;
+        padding: 4px 14px 4px 4px;
+
+        color: #475467;
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: nowrap;
+
+        background: #ffffff;
+        border: 1px solid #e4e7ec;
+        border-radius: 6px;
+    }
+
+    /* 活动名称 */
+    .sale-tag__badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        height: 32px;
+        padding: 0 12px;
+
+        color: #b42318;
+        font-size: 14px;
+        font-weight: 600;
+
+        background: #fef3f2;
+        border-radius: 4px;
+    }
+
+    /* 右侧内容 */
+    .sale-tag__content {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding-left: 12px;
+    }
+
+    .sale-tag__label {
+        color: #344054;
+        font-weight: 500;
+    }
+
+    /* 活动价格 */
+    .sale-tag__price {
+        display: inline-flex;
+        align-items: baseline;
+
+        color: #d92d20;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .sale-tag__price small {
+        margin-right: 2px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* 原价 */
+    .sale-tag__original {
+        color: #98a2b3;
+        font-size: 13px;
+        text-decoration: line-through;
+    }
+
+    /* 分隔线 */
+    .sale-tag__divider {
+        width: 1px;
+        height: 13px;
+        background: #e4e7ec;
+    }
+
+    /* 优惠说明 */
+    .sale-tag__tip {
+        color: #667085;
+        font-size: 13px;
+    }
+
+    /* 移动端 */
+    @media (max-width: 600px) {
+        .sale-tag {
+            align-items: flex-start;
+            padding: 5px;
+            white-space: normal;
+        }
+
+        .sale-tag__content {
+            flex-wrap: wrap;
+            gap: 5px 8px;
+            padding: 5px 8px;
+        }
+
+        .sale-tag__price {
+            font-size: 20px;
+        }
+
+        .sale-tag__divider {
+            display: none;
+        }
+    }
+</style>
